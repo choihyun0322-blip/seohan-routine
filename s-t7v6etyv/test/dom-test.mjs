@@ -26,8 +26,13 @@ const iData = HTML.indexOf('./speaking/speaking.data.js');
 const iJs = HTML.indexOf('./speaking/speaking.js');
 t.ok('순서 css → data → js', iCss > 0 && iCss < iData && iData < iJs);
 t.ok('</body> 바로 앞에 들어감(맨 끝)', HTML.lastIndexOf('</body>') - iJs < 300, 'gap=' + (HTML.lastIndexOf('</body>') - iJs));
-t.ok('앱 버전 v5.8.0', HTML.indexOf("APP_VERSION = '5.8.0'") >= 0);
+t.ok('앱 버전 v5.8.1', HTML.indexOf("APP_VERSION = '5.8.1'") >= 0);
 t.ok('모듈 버전 0.2.0', HTML.indexOf("VERSION = '0.2.0'") < 0, '모듈은 파일 분리');
+/* 🕐 시계 — 분침을 더 길게, 시 숫자 바깥에 작은 분 숫자(00~55) */
+t.ok('시계 분 숫자 CSS', HTML.indexOf('.analog-svg .cl-min-num') > 0);
+t.ok('분침 길이 y2=16 (시침 26보다 길게)', HTML.indexOf('class="cl-min" x1="50" y1="52" x2="50" y2="16"') > 0);
+t.ok('분 숫자 12개 생성 코드', HTML.indexOf("'cl-min-num'") > 0 && HTML.indexOf('i * 5 < 10') > 0);
+t.ok('헤더 미니 시계는 분 숫자 숨김', HTML.indexOf('#analogClock .cl-min-num{display:none}') > 0);
 
 /* ------------------------------------------------------------
    2. jsdom 에서 앱 띄우기
@@ -61,7 +66,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(
 /* ------------------------------------------------------------
    3. 기존 기능이 그대로인지
 ------------------------------------------------------------ */
-t.ok('앱이 그대로 뜸(v5.8.0)', !!APP && APP.version === '5.8.0', APP && APP.version);
+t.ok('앱이 그대로 뜸(v5.8.1)', !!APP && APP.version === '5.8.1', APP && APP.version);
 t.ok('기존 탭 3개 그대로', d.querySelectorAll('#weekdayTabbar .tab-btn').length === 3);
 t.ok('Sight Words 단어 목록 그대로(15단어)', APP.sight.list().length >= 15, String(APP.sight.list().length));
 t.ok('단어 놀이 판이 그대로 그려짐', d.querySelectorAll('#sightOptions .opt-btn').length === 4);

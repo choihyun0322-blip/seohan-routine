@@ -88,7 +88,9 @@ ul{padding:0; list-style:none}
 .analog-svg .cl-sec{stroke:#f472b6; stroke-width:1.4; stroke-linecap:round}
 .analog-svg .cl-pin{fill:#2a2a3c}
 .analog-svg .cl-pin2{fill:#fff}
-.analog-svg text{font-family:var(--font); font-size:12.5px; font-weight:900; fill:#2a2a3c}
+.analog-svg text{font-family:var(--font); font-size:11.5px; font-weight:900; fill:#2a2a3c}
+.analog-svg .cl-min-num{font-size:5.2px; font-weight:800; fill:#2563eb}
+#analogClock .cl-min-num{display:none}   /* 헤더 미니 시계는 작아서 분 숫자를 숨겨요 */
 .icon-btn{
   width:3rem; height:3rem; border-radius:16px; border:none; cursor:pointer;
   background:#fff; color:var(--ink); display:grid; place-items:center;
@@ -2786,7 +2788,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
         <span class="leg min"><i aria-hidden="true"></i><span data-i18n="clockLegMin">분침 · 길고 파랑</span></span>
       </div>
       <button class="primary-btn" id="btnClockSay" type="button" data-i18n="clockSay">🔊 지금 시각 읽어 줘</button>
-      <p class="hint" id="clockHint" data-i18n="clockHint">짧은 빨간 시침이 가리키는 숫자가 ‘시’, 긴 파란 분침이 가리키는 숫자가 ‘분’이에요.</p>
+      <p class="hint" id="clockHint" data-i18n="clockHint">짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 파란 숫자가 ‘분’이에요.</p>
     </div>
   </div>
 </div>
@@ -14370,8 +14372,8 @@ function iconSVG(key) {
   ============================================================ */
   var STORAGE_KEY = 'seohan-numberblocks-routine-v1';
   var STORAGE_VERSION = 7;            /* v7: 📖 북클럽 책 읽기 — 방과 후 숙제 6개 */
-  var APP_VERSION = '5.8.0';          /* v5.8.0: 🔤 Sight Words 12월 15개 + 월별 탭 · 📖 북클럽 12월 1주(Dora's Opposites) */
-  var APP_BUILT = '2026-11-28';
+  var APP_VERSION = '5.8.1';          /* v5.8.1: 🕐 시계 — 분침 더 길게 + 작은 파란 분 숫자(00~55) */
+  var APP_BUILT = '2026-12-01';
   var CELEBRATE_UNDO_MS = 10000;      /* 전체 완료 후 10초 안에 취소하면 축하·도감 해금을 되돌려요 */
   var UNDO_TTL = 90 * 1000;           /* 방금 취소한 체크는 90초 동안 원격 상태보다 우선해요 */
   var AUTO_TAB_MIN = 15 * 60;         /* 오후 3시부터는 방과 후 탭을 먼저 보여줘요 */
@@ -14655,7 +14657,7 @@ function iconSVG(key) {
       clockOpenAria: '시계 크게 보기',
       clockAria: '바늘시계',
       clockTitle: '🕐 시계 놀이',
-      clockHint: '짧은 빨간 시침이 가리키는 숫자가 ‘시’, 긴 파란 분침이 가리키는 숫자가 ‘분’이에요.',
+      clockHint: '짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 파란 숫자가 ‘분’이에요.',
       clockLegHour: '시침 · 짧고 빨강',
       clockLegMin: '분침 · 길고 파랑',
       clockSay: '🔊 지금 시각 읽어 줘',
@@ -15004,7 +15006,7 @@ function iconSVG(key) {
       clockOpenAria: 'Open the big clock',
       clockAria: 'Analog clock',
       clockTitle: '🕐 Clock Play',
-      clockHint: 'The short red hand shows the hour; the long blue hand shows the minutes.',
+      clockHint: 'The short red hand points to the big hour number; the long blue hand points to the small blue minute number.',
       clockLegHour: 'Hour · short & red',
       clockLegMin: 'Minute · long & blue',
       clockSay: '🔊 Read the time to me',
@@ -16713,9 +16715,17 @@ function iconSVG(key) {
     }
     for (i = 1; i <= 12; i++) {
       var a = i * 30 * Math.PI / 180;
-      var x = 50 + 32 * Math.sin(a);
-      var y = 50 - 32 * Math.cos(a);
+      var x = 50 + 30.5 * Math.sin(a);
+      var y = 50 - 30.5 * Math.cos(a);
       s += '<text x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" dy="0.35em" text-anchor="middle">' + i + '</text>';
+    }
+    /* 분 숫자(00·05·…·55) — 시 숫자 바깥쪽에 작게, 분침과 같은 파랑 */
+    for (i = 0; i < 12; i++) {
+      var am = i * 30 * Math.PI / 180;
+      var mx = 50 + 40 * Math.sin(am);
+      var my = 50 - 40 * Math.cos(am);
+      s += '<text class="cl-min-num" x="' + mx.toFixed(2) + '" y="' + my.toFixed(2) + '" dy="0.35em" text-anchor="middle">' +
+        (i * 5 < 10 ? '0' : '') + (i * 5) + '</text>';
     }
     CLOCK_FACE = s;
     return s;
@@ -16723,7 +16733,7 @@ function iconSVG(key) {
 
   var CLOCK_HANDS =
     '<line class="cl-hour" x1="50" y1="52" x2="50" y2="26"/>' +
-    '<line class="cl-min" x1="50" y1="52" x2="50" y2="21.5"/>' +
+    '<line class="cl-min" x1="50" y1="52" x2="50" y2="16"/>' +
     '<line class="cl-sec" x1="50" y1="54" x2="50" y2="23"/>' +
     '<circle class="cl-pin2" cx="50" cy="50" r="4.8"/>' +
     '<circle class="cl-pin" cx="50" cy="50" r="2.3"/>';
