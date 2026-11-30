@@ -740,6 +740,27 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 }
 
 /* ===== 🔤 Sight Words (11월 EOS 복습 놀이) ===== */
+/* 📅 월 선택 알약 탭 — [12월 (15)] [11월 (15)] */
+.sight-months{
+  display:flex; align-items:center; gap:.4rem; flex-wrap:wrap;
+  width:100%; max-width:1500px; margin:0 auto .45rem; padding:0 .1rem;
+  justify-content:flex-end;
+}
+.sight-months[hidden]{display:none}
+.sight-month{
+  padding:.42rem .9rem; border-radius:999px; cursor:pointer;
+  background:#fff; color:#8d8da6; font-size:.82rem; font-weight:900;
+  border:1.5px solid #ece9f7; box-shadow:0 1px 2px rgba(42,42,60,.05);
+  font-variant-numeric:tabular-nums; line-height:1.1;
+  transition:background .16s ease, color .16s ease, border-color .16s ease, transform .1s ease;
+}
+.sight-month:hover{background:#fff7fb; color:#a01a5f; border-color:#ffd3e6}
+.sight-month:active{transform:translateY(1px)}
+.sight-month.is-on{background:#ffe6f1; color:#a01a5f; border-color:#ffc7e2; box-shadow:0 2px 0 rgba(160,26,95,.12)}
+@media (max-width:620px){
+  .sight-months{justify-content:center; gap:.35rem; margin-bottom:.35rem}
+  .sight-month{padding:.38rem .8rem; font-size:.78rem}
+}
 .tab-btn[data-tab="sight"] .tab-count{background:#ffe6f1; color:#a01a5f}
 .tab-btn.is-on[data-tab="sight"]{
   border-color:#ffd0e4; background:linear-gradient(180deg,#fff,#ffe8f3); color:#a01a5f;
@@ -1526,7 +1547,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 }
 .card-morning .check-list{grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr)}
 .card-evening .check-list{grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr)}
-.card-homework .check-list{grid-template-columns:repeat(6,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr)}
+.card-homework .check-list{grid-template-columns:repeat(7,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr)}
 
 .card-morning .check-row, .card-evening .check-row, .card-homework .check-row{
   display:grid; align-items:center; justify-items:center; gap:.25rem;
@@ -1567,7 +1588,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 
 /* 📚 방과 후 숙제 섹션 (v5.6.3): 루틴과 같은 큰 타일 + 큼직한 제목 */
 .card-homework .card-head h2{font-size:1.06rem}
-.card-homework .check-row .label{font-size:clamp(.82rem,1.16vw,1.06rem)}
+.card-homework .check-row .label{font-size:clamp(.74rem,0.98vw,.98rem); line-height:1.22; word-break:normal; overflow-wrap:break-word; hyphens:auto}
 .card-homework .count-pill{font-size:.9rem; padding:.26rem .72rem; background:#ffe9d6; color:#b4530a}
 .card-homework .mini-progress{height:.5rem}
 
@@ -1726,6 +1747,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
   .panel-evening .card-homework .mini-progress{height:.4rem; margin-bottom:.3rem}
   .panel-evening .card-homework .check-list{gap:.45rem}
   .panel-evening .card-homework .check-row{padding:.35rem .35rem .3rem}
+  .card-homework .check-row .label{font-size:.68rem; line-height:1.18}
 }
 
 /* 태블릿 세로: 타일 2열 */
@@ -2365,6 +2387,8 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 
     <!-- ===== Sight Words 탭 ===== -->
     <div class="panel panel-sight" id="panelSight" role="tabpanel" aria-labelledby="tabSight" hidden>
+      <!-- 📅 월 선택 — 12월(기본) · 11월(복습) -->
+      <div class="sight-months" id="sightMonths" role="tablist" aria-label="월별 단어 고르기" data-i18n-aria="sightMonthsAria"></div>
       <div class="board" id="sightBoard">
 
         <div class="col col-a">
@@ -12988,9 +13012,255 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
    - pics : 교재 오른쪽 'Sight Words' 보조 그림 단어 5개 [단어, 그림]
    - ex   : 교재 예문 8개 [문장, 보조 그림 단어, 그림]
    ============================================================ */
+/* ============================================================
+   EOS 2026 Sight Words · 월별 묶음 (Monthly Binder Level C)
+   · months[0] 이 기본으로 열리는 달 (가장 최근 달 = 12월)
+   · 최현 님이 직접 찍어 보내신 교재 페이지를 그대로 옮겼어요.
+   - w    : sight word
+   - ko   : 부모님용 짧은 뜻
+   - st   : 처음 숙달 상태 (weak = 연습 필요 / known = 읽을 수 있음)
+   - qr   : 교재 QR 코드가 가리키는 EOS 원어민 녹음 mp3 (Google Drive)
+   - note : 교재 학습 날짜
+   - pics : 교재 오른쪽 'Sight Words' 보조 그림 단어 5개 [단어, 그림]
+   - ex   : 교재 예문 8개 [문장, 보조 그림 단어, 그림]
+   ============================================================ */
 window.SIGHT_DATA = {
-  title: '2026 Sight Words Monthly Binder · Level C · 11월',
-  words: [
+  months: [
+    {
+      id: '2026-12', label: '12월', labelEn: 'December',
+      title: '2026 Sight Words Monthly Binder · Level C · 12월',
+      words: [
+        {
+          w: 'seven', ko: '일곱', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1iwaV-OJU7jNtXf1oIiXu-nnQwmBj5CI1/view?usp=drive_link',
+          pics: [['bird', '🐦'], ['shell', '🐚'], ['apple', '🍎'], ['star', '⭐'], ['sleep', '😴']],
+          ex: [
+            ['There are seven days.', 'days', '📅'],
+            ['I have seven apples.', 'apples', '🍎'],
+            ['She counted to seven.', 'counted', '🔢'],
+            ['We found seven shells.', 'shells', '🐚'],
+            ['It shows seven o\'clock.', 'clock', '🕖'],
+            ['They drew seven stars.', 'stars', '⭐'],
+            ['I slept for seven hours.', 'hours', '⏰'],
+            ['Seven birds flew away.', 'birds', '🐦']
+          ]
+        },
+        {
+          w: 'across', ko: '~을 가로질러', st: 'weak', note: '',
+          qr: '',
+          pics: [['corner', '🧊'], ['yard', '🏡'], ['wind', '🌬️'], ['car', '🚗'], ['cat', '🐱']],
+          ex: [
+            ['The dog ran across the road.', 'road', '🛣️'],
+            ['A bird flew across the sky.', 'sky', '🌤️'],
+            ['The river flows across the field.', 'field', '🌾'],
+            ['We walked across the bridge.', 'bridge', '🌉'],
+            ['Look across the street.', 'street', '🏙️'],
+            ['The ball rolled across the floor.', 'floor', '🏠'],
+            ['A shadow moved across the wall.', 'shadow', '🌑'],
+            ['The wind blew across the lake.', 'lake', '🏞️']
+          ]
+        },
+        {
+          w: 'pick', ko: '고르다 · 줍다', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1BZ2jpcBmmaRCT9q_7EiHFsPc1fkZvHKh/view?usp=drive_link',
+          pics: [['flower', '🌸'], ['oranges', '🍊'], ['card', '🃏'], ['beach', '🏖️'], ['garden', '🌷']],
+          ex: [
+            ['Pick a flower from the garden.', 'flower', '🌸'],
+            ['I will pick some oranges.', 'oranges', '🍊'],
+            ['Let\'s pick up the trash.', 'trash', '🗑️'],
+            ['Pick your favorite color.', 'color', '🎨'],
+            ['She helped pick the toys.', 'toys', '🧸'],
+            ['Pick one card from the deck.', 'card', '🃏'],
+            ['He will pick me up later.', 'pick me up', '🚗'],
+            ['We pick up shells on the beach.', 'shells', '🐚']
+          ]
+        },
+        {
+          w: 'always', ko: '항상', st: 'weak', note: '',
+          qr: '',
+          pics: [['twinkle', '✨'], ['teacher', '👩‍🏫'], ['hand', '✋'], ['early', '🌅'], ['help', '🤝']],
+          ex: [
+            ['I always brush my teeth.', 'teeth', '🦷'],
+            ['The sun always shines.', 'sun', '☀️'],
+            ['He always helps others.', 'helps', '🤝'],
+            ['We always say thank you.', 'thank you', '🙏'],
+            ['The teacher is always kind.', 'teacher', '👩‍🏫'],
+            ['I always wash my hands.', 'wash', '🧼'],
+            ['They always come early.', 'early', '🌅'],
+            ['The stars always twinkle.', 'twinkle', '✨']
+          ]
+        },
+        {
+          w: 'light', ko: '빛 · 가벼운', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1jYEYN1pvCyahwutH_Zx4dTD6B09coOH3/view?usp=drive_link',
+          pics: [['sun', '☀️'], ['candle', '🕯️'], ['window', '🪟'], ['on', '🔆'], ['bulb', '💡']],
+          ex: [
+            ['Turn on the light.', 'light', '💡'],
+            ['The sun gives us light.', 'sun', '☀️'],
+            ['The light is very bright.', 'bright', '🔆'],
+            ['A candle gives a soft light.', 'candle', '🕯️'],
+            ['Hold the light higher.', 'higher', '⬆️'],
+            ['I saw light from the window.', 'window', '🪟'],
+            ['The light bulb went out.', 'bulb', '💡'],
+            ['Shine the light this way.', 'shine', '🌟']
+          ]
+        },
+        {
+          w: 'carry', ko: '나르다 · 들다', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1-hQby_zNLbQCIM5qS1aliVOPFZHY9EaU/view?usp=drive_link',
+          pics: [['box', '📦'], ['picnic', '🧺'], ['books', '📚'], ['food', '🍱'], ['table', '🪑']],
+          ex: [
+            ['I can carry the box.', 'box', '📦'],
+            ['Carry your backpack.', 'backpack', '🎒'],
+            ['He helps carry the table.', 'table', '🪑'],
+            ['We carry food to the picnic.', 'picnic', '🧺'],
+            ['She can carry more things.', 'things', '🎁'],
+            ['Don\'t carry it too far.', 'far', '🏃'],
+            ['I carry my books every day.', 'books', '📚'],
+            ['They carry toys in a bag.', 'bag', '👜']
+          ]
+        },
+        {
+          w: 'laugh', ko: '웃다', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1mdQJf7hN3yWWjDg5k2yJQmk9y6sNxr3s/view?usp=drive_link',
+          pics: [['joke', '😂'], ['lunch', '🍱'], ['happy', '😄'], ['story', '📖'], ['baby', '👶']],
+          ex: [
+            ['I laugh at funny jokes.', 'jokes', '😂'],
+            ['They laugh together at lunch.', 'lunch', '🍱'],
+            ['The baby began to laugh.', 'baby', '👶'],
+            ['Don\'t laugh too loud.', 'loud', '📢'],
+            ['We laugh when we\'re happy.', 'happy', '😄'],
+            ['Her story made me laugh.', 'story', '📖'],
+            ['I can\'t stop laughing.', 'laughing', '🤣'],
+            ['She tried not to laugh.', 'laugh', '😆']
+          ]
+        },
+        {
+          w: 'better', ko: '더 나은', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1LPbhI8wFzESRTAhaxKdSLKOzQ19HHhZP/view?usp=drive_link',
+          pics: [['cake', '🍰'], ['score', '💯'], ['shoes', '👟'], ['share', '🤝'], ['green', '🟩']],
+          ex: [
+            ['I feel better today.', 'feel', '😊'],
+            ['The cake tastes better.', 'cake', '🍰'],
+            ['It\'s better to share.', 'share', '🤝'],
+            ['She runs better now.', 'runs', '🏃'],
+            ['Try again for a better score.', 'score', '💯'],
+            ['We can do better next time.', 'better', '👍'],
+            ['The new shoes are better.', 'shoes', '👟'],
+            ['It looks better in green.', 'green', '🟩']
+          ]
+        },
+        {
+          w: 'kind', ko: '친절한', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1fSkegnyGgpX0Z436xLjHMndFl-CGP8Z9/view?usp=drive_link',
+          pics: [['smile', '😊'], ['heart', '❤️'], ['strong', '💪'], ['people', '👨‍👩‍👦'], ['friends', '👫']],
+          ex: [
+            ['Be kind to others.', 'others', '👥'],
+            ['A kind word helps a lot.', 'word', '💬'],
+            ['He gave a kind smile.', 'smile', '😊'],
+            ['She did a kind thing.', 'thing', '💗'],
+            ['Kind people share.', 'people', '👨‍👩‍👦'],
+            ['A kind heart is strong.', 'heart', '❤️'],
+            ['It was kind of you to share.', 'share', '🤝'],
+            ['Kind hands help friends.', 'friends', '👫']
+          ]
+        },
+        {
+          w: 'before', ko: '~전에', st: 'weak', note: '',
+          qr: '',
+          pics: [['class', '🏫'], ['bell', '🔔'], ['think', '🤔'], ['storm', '⛈️'], ['eat', '🍽️']],
+          ex: [
+            ['Wash your hands before eating.', 'eating', '🍽️'],
+            ['I finished before lunch.', 'lunch', '🍱'],
+            ['Sit down before class starts.', 'class', '🏫'],
+            ['I read a book before bed.', 'bed', '🛏️'],
+            ['They came before the bell rang.', 'bell', '🔔'],
+            ['Think before you speak.', 'think', '🤔'],
+            ['We arrived before the storm.', 'storm', '⛈️'],
+            ['It turned off before dark.', 'dark', '🌙']
+          ]
+        },
+        {
+          w: 'full', ko: '가득한', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1JiW0bIwdk7AkG-FGNWmPSUg_FP8jz3Xw/view?usp=drive_link',
+          pics: [['fruit', '🍎'], ['sky', '🌤️'], ['milk', '🥛'], ['bowl', '🥣'], ['bag', '👜']],
+          ex: [
+            ['The cup is full of milk.', 'milk', '🥛'],
+            ['My bag is full of books.', 'books', '📚'],
+            ['It is full of toys.', 'toys', '🧸'],
+            ['The sky is full of stars.', 'stars', '⭐'],
+            ['It\'s full of food.', 'food', '🍱'],
+            ['A room is full of people.', 'people', '👥'],
+            ['The bowl is full of fruit.', 'fruit', '🍎'],
+            ['Her heart is full of joy.', 'joy', '😊']
+          ]
+        },
+        {
+          w: 'bring', ko: '가져오다', st: 'weak', note: '',
+          qr: '',
+          pics: [['pencil', '✏️'], ['water', '💧'], ['homework', '📝'], ['party', '🎉'], ['gift', '🎁']],
+          ex: [
+            ['Please bring your bag.', 'bag', '👜'],
+            ['I will bring my lunch.', 'lunch', '🍱'],
+            ['Bring a pencil to class.', 'pencil', '✏️'],
+            ['They bring water to the game.', 'water', '💧'],
+            ['Don\'t forget to bring your coat.', 'coat', '🧥'],
+            ['Bring the ball outside.', 'ball', '⚽'],
+            ['I can bring my homework.', 'homework', '📝'],
+            ['We bring gifts to the party.', 'gifts', '🎁']
+          ]
+        },
+        {
+          w: 'draw', ko: '그리다', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1ah0Qg6RK2UTaeIBp5X1O8FOFGizGPEp2/view?usp=drive_link',
+          pics: [['circle', '⭕'], ['line', '➖'], ['picture', '🖼️'], ['paper', '📄'], ['animals', '🦁']],
+          ex: [
+            ['I like to draw animals.', 'animals', '🦁'],
+            ['Draw a big circle.', 'circle', '⭕'],
+            ['She can draw very well.', 'well', '👍'],
+            ['Let\'s draw a house.', 'house', '🏠'],
+            ['I draw with colored pencils.', 'pencils', '✏️'],
+            ['He draws pictures for fun.', 'pictures', '🖼️'],
+            ['Draw a line on a paper.', 'line', '➖'],
+            ['We draw together every day.', 'together', '👫']
+          ]
+        },
+        {
+          w: 'around', ko: '주위에 · 둘레로', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1oBJrSHCGGdGcA8VbRBfjWtkkpjCztzwR/view?usp=drive_link',
+          pics: [['corner', '🧊'], ['yard', '🏡'], ['wind', '🌬️'], ['car', '🚗'], ['cat', '🐱']],
+          ex: [
+            ['The cat ran around the chair.', 'chair', '🪑'],
+            ['We looked around the park.', 'park', '🌳'],
+            ['There are flowers around it.', 'flowers', '🌸'],
+            ['They ran around the yard.', 'yard', '🏡'],
+            ['Look around and see.', 'look', '👀'],
+            ['The wind blew around the house.', 'wind', '🌬️'],
+            ['The car drove around the corner.', 'corner', '🧊'],
+            ['I turned around to look.', 'turned', '🔄']
+          ]
+        },
+        {
+          w: 'clean', ko: '깨끗한 · 청소하다', st: 'weak', note: '',
+          qr: 'https://drive.google.com/file/d/1PnlUGI1dGF4mfiLkH7qkvldu3Yw-7CMW/view?usp=drive_link',
+          pics: [['desk', '🪑'], ['dishes', '🍽️'], ['door', '🚪'], ['floor', '🟫'], ['classroom', '🏫']],
+          ex: [
+            ['Please clean your desk.', 'desk', '🪑'],
+            ['I clean my shoes often.', 'shoes', '👟'],
+            ['The floor looks clean now.', 'floor', '🟫'],
+            ['Clean up after lunch.', 'lunch', '🍱'],
+            ['Let\'s clean the classroom.', 'classroom', '🏫'],
+            ['The dishes are clean and dry.', 'dishes', '🍽️'],
+            ['She likes to clean the door.', 'door', '🚪'],
+            ['I will clean my room later.', 'room', '🛏️']
+          ]
+        }
+      ]
+    },
+    {
+      id: '2026-11', label: '11월', labelEn: 'November',
+      title: '2026 Sight Words Monthly Binder · Level C · 11월',
+      words: [
     {
       w: 'even', ko: '~조차 · 평평한', st: 'known', note: '11/07',
       qr: 'https://drive.google.com/file/d/1tkjYSzyMrNLTjB0luzX9h6LqjeymadkC/view?usp=drive_link',
@@ -13216,8 +13486,12 @@ window.SIGHT_DATA = {
         ['She made the right choice.', 'choice', '✅']
       ]
     }
+      ]
+    }
   ]
 };
+/* 예전 코드 호환 — 기본 달(12월) 단어 목록 */
+window.SIGHT_DATA.words = window.SIGHT_DATA.months[0].words;
 
 /* 자동 생성 — src 를 고치지 말고 tools/audio-gen.py 로 다시 만들어요.
    key: "역할|문장(소문자·공백 정리)" → audio/<파일>.mp3 */
@@ -13830,7 +14104,7 @@ window.VOICE_AUDIO = {
 var ICON_ORDER = [
   'bed', 'water', 'wash', 'tooth', 'toilet', 'meal', 'dinner', 'hands', 'toys', 'bath', 'shower',
   'bottle', 'prep', 'sleep', 'bag', 'dress', 'book', 'abc', 'math', 'shapes', 'puzzle',
-  'uniform', 'indoor', 'ballet', 'gym', 'sneakers', 'bookclub', 'star'
+  'uniform', 'indoor', 'ballet', 'gym', 'sneakers', 'bookclub', 'speaking', 'star'
 ];
 
 var ICON_BG = {
@@ -13840,7 +14114,7 @@ var ICON_BG = {
   bottle: '#FFF6DA', prep: '#FFF0F6',
   sleep: '#F0ECFF', bag: '#FFF0DE', dress: '#FFF0F4', book: '#FFF4E6', abc: '#FFF7DA',
   math: '#E6F4FF', shapes: '#FFF0F6', puzzle: '#F2EBFF', uniform: '#EEF3FA', indoor: '#F0F8FF',
-  ballet: '#FFF0F6', gym: '#E9F0FA', sneakers: '#EBFAF2', bookclub: '#FFF3E6', star: '#FFF7DA'
+  ballet: '#FFF0F6', gym: '#E9F0FA', sneakers: '#EBFAF2', bookclub: '#FFF3E6', speaking: '#E6F7FF', star: '#FFF7DA'
 };
 
 /* 신발 한 짝 (실내화·운동화 공용, 오른쪽을 향한 옆모습) */
@@ -14051,6 +14325,14 @@ var ICONS = {
     '<rect x="20" y="9.6" width="20.4" height="7.4" rx="2.6" fill="#52B788"/>' +
     '<path d="M34.6 11.4v3.8M31.6 18.4v3.8M30.6 25.4v3.8M29.6 32.4v3.8" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" opacity=".85"/>',
 
+  /* ❄️ 스피킹 — 마이크 */
+  speaking: '<rect x="19.4" y="6.4" width="9.2" height="17" rx="4.6" fill="#7FA8E0"/>' +
+    '<rect x="21.4" y="9" width="2.6" height="11" rx="1.3" fill="#FFFFFF" opacity=".7"/>' +
+    '<path d="M14.6 20.4a9.4 9.4 0 0 0 18.8 0" stroke="#5C7FBF" stroke-width="3.2" stroke-linecap="round" fill="none"/>' +
+    '<path d="M24 29.8v5" stroke="#5C7FBF" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<path d="M18.6 35.4h10.8" stroke="#5C7FBF" stroke-width="3.2" stroke-linecap="round"/>' +
+    '<path d="M35.4 8.6l2.6-2.6M38 11.6h3.2M12.6 8.6L10 6" stroke="#9DC4F0" stroke-width="2.2" stroke-linecap="round"/>',
+
   /* 샤워기 — 물줄기와 거품 */
   shower: '<path d="M24 4.4v7.6" stroke="#9FB0C4" stroke-width="3.6" stroke-linecap="round"/>' +
     '<path d="M13.6 13.4h20.8a3.4 3.4 0 0 1 3.4 3.4v1.2H10.2v-1.2a3.4 3.4 0 0 1 3.4-3.4z" fill="#C6D3E0" stroke="#9FB0C4" stroke-width="1.4"/>' +
@@ -14088,7 +14370,7 @@ function iconSVG(key) {
   ============================================================ */
   var STORAGE_KEY = 'seohan-numberblocks-routine-v1';
   var STORAGE_VERSION = 7;            /* v7: 📖 북클럽 책 읽기 — 방과 후 숙제 6개 */
-  var APP_VERSION = '5.7.0';          /* v5.7.0: 🗣️ 따라 말하기에 ❄️ 12월 겨울 Q&A 10문항 + 🔤 단어 파닉스 */
+  var APP_VERSION = '5.8.0';          /* v5.8.0: 🔤 Sight Words 12월 15개 + 월별 탭 · 📖 북클럽 12월 1주(Dora's Opposites) */
   var APP_BUILT = '2026-11-28';
   var CELEBRATE_UNDO_MS = 10000;      /* 전체 완료 후 10초 안에 취소하면 축하·도감 해금을 되돌려요 */
   var UNDO_TTL = 90 * 1000;           /* 방금 취소한 체크는 90초 동안 원격 상태보다 우선해요 */
@@ -14383,7 +14665,9 @@ function iconSVG(key) {
       sightGameTitle: '단어 놀이',
       modeListen: '듣고 단어 콕!',
       modeFill: '문장 빈칸 놀이',
-      sightBoardTitle: '11월 단어 {n}개',
+      sightBoardTitle: '{m} 단어 {n}개',
+      sightMonthsAria: '월별 단어 고르기',
+      toastSpeakingRetry: '따라 말하기를 여는 중이에요 — 잠시 뒤 다시 눌러 주세요',
       sightBoardHint: '단어를 누르면 소리가 나고, 교재 문장 8개가 펼쳐져요.',
       sightMasterChip: '⭐ {m} / {t}',
       sightSubIdle: '한 세트는 5문제 — 틀린 단어는 다시 연습 큐로 돌아가요.',
@@ -14730,7 +15014,9 @@ function iconSVG(key) {
       sightGameTitle: 'Word Game',
       modeListen: 'Listen & Tap',
       modeFill: 'Fill the Sentence',
-      sightBoardTitle: 'November Words ({n})',
+      sightBoardTitle: '{m} Words ({n})',
+      sightMonthsAria: 'Choose month',
+      toastSpeakingRetry: 'Opening Say It — please tap again in a moment',
       sightBoardHint: 'Tap a word to hear it. Its 8 book sentences open below.',
       sightMasterChip: '⭐ {m} / {t}',
       sightSubIdle: 'A set is 5 questions — missed words come back to practice.',
@@ -14907,7 +15193,9 @@ function iconSVG(key) {
     { id: 'ws1', num: 8, icon: 'abc', ko: 'Sight word 1장', en: 'Sight Words (1p)' },
     { id: 'ws2', num: 9, icon: 'math', ko: '소마셈 1장', en: 'Soma Math (1p)' },
     { id: 'ws3', num: 10, icon: 'shapes', ko: '소마도형 1장', en: 'Soma Shapes (1p)' },
-    { id: 'ws4', num: 1, icon: 'puzzle', ko: '팩토슐레 1장', en: 'Facto Schule (1p)' }
+    { id: 'ws4', num: 1, icon: 'puzzle', ko: '팩토슐레 1장', en: 'Facto Schule (1p)' },
+    /* v8: ❄️ 12월 스피킹 — 주말 Study 에서도 바로 따라 말하기로 */
+    { id: 'ws5', num: 6, icon: 'speaking', ko: '12월 스피킹', en: 'Speaking List' }
   ];
   var WK_KINDS = ['wm', 'wl', 'we', 'ws'];
   var WD_KINDS = ['morning', 'evening', 'homework'];
@@ -14935,8 +15223,18 @@ function iconSVG(key) {
     { id: 'h4', num: 1, icon: 'shapes', ko: '소마도형 1장', en: 'Soma Shapes (1p)' },
     { id: 'h5', num: 2, icon: 'puzzle', ko: '팩토슐레 1장', en: 'Facto Schule (1p)' },
     /* v7: 📖 북클럽 책 읽기 — 책 더미 아이콘 · 넘버블럭스 3 */
-    { id: 'h6', num: 3, icon: 'bookclub', ko: '북클럽 책 읽기', en: 'Book Club' }
+    { id: 'h6', num: 3, icon: 'bookclub', ko: '북클럽 책 읽기', en: 'Book Club' },
+    /* v8: ❄️ 12월 스피킹 — 12월 Speaking List (따라 말하기 winter 세트) */
+    { id: 'h7', num: 6, icon: 'speaking', ko: '12월 스피킹', en: 'Speaking List' }
   ];
+  /* ❄️ 12월 스피킹 타일 — 언제나 보이고, 누르면 따라 말하기(winter)가 열려요 */
+  var SPEAKING_ITEM = { id: 'h7', num: 6, icon: 'speaking', ko: '12월 스피킹', en: 'Speaking List' };
+  function isSpeakingItem(it) {
+    if (!it) return false;
+    if (String(it.id || '') === 'h7') return true;
+    var t = String(it.ko || it.label || it.en || '').replace(/\s+/g, '').toLowerCase();
+    return t.indexOf('스피킹') >= 0 || t.indexOf('speakinglist') >= 0;
+  }
   /* v6 까지의 숙제 5개 — 저장된 예전 데이터를 알아보는 데만 써요 */
   var OLD_DEFAULT_HOMEWORK = DEFAULT_HOMEWORK.slice(0, 5).map(function (it) { return clone(it); });
   var DEFAULT_SUPPLIES = {
@@ -15626,7 +15924,7 @@ function iconSVG(key) {
 
   /* 🔤 Sight Words 진행 기록 (기본 단어는 데이터 파일이, 여기엔 숙달도만 저장해요) */
   function sanitizeSight(raw) {
-    var out = { words: {}, extra: [], mode: 'listen', qr: {} };
+    var out = { words: {}, extra: [], mode: 'listen', qr: {}, month: '' };
     if (!raw || typeof raw !== 'object') return out;
     if (raw.words && typeof raw.words === 'object') {
       for (var w in raw.words) {
@@ -15661,7 +15959,8 @@ function iconSVG(key) {
         if (!/^https?:\/\/[^\s]+$/i.test(eqr)) eqr = '';
         out.extra.push({
           w: ew, ko: String(e.ko || '').slice(0, 24),
-          st: e.st === 'known' ? 'known' : 'weak', note: '', pics: [], ex: ex, qr: eqr
+          st: e.st === 'known' ? 'known' : 'weak', note: '', pics: [], ex: ex, qr: eqr,
+          m: String(e.m || '').slice(0, 16)
         });
       }
     }
@@ -15675,6 +15974,7 @@ function iconSVG(key) {
       }
     }
     out.mode = raw.mode === 'fill' ? 'fill' : 'listen';
+    out.month = String(raw.month || '').slice(0, 16);
     return out;
   }
 
@@ -15809,6 +16109,69 @@ function iconSVG(key) {
   /* ============================================================
      유틸 / 지표
   ============================================================ */
+  /* ============================================================
+     ❄️ 12월 스피킹 — 따라 말하기(winter 세트) 바로 열기
+     · 방과 후 숙제 · 주말 Study 타일을 누르면 모달이 바로 뜨고
+     · 겨울 Q&A/파닉스를 한 장이라도 하면 숙제가 자동으로 체크돼요
+  ============================================================ */
+  function openSpeakingSet(setId) {
+    var want = setId || 'winter';
+    var sp = window.SEOHAN_SPEAKING;
+    if (sp && sp.open) {
+      try { sp.open(want); return true; } catch (e) { /* 아래에서 다시 시도 */ }
+    }
+    /* 모듈이 아직 준비되지 않았으면 잠깐 기다렸다 다시 (눌러도 아무 일 없이 끝나지 않게) */
+    var tries = 0;
+    (function retry() {
+      tries++;
+      var m = window.SEOHAN_SPEAKING;
+      if (m && m.open) {
+        try { m.open(want); return; } catch (e) { /* 무시 */ }
+      }
+      if (tries < 24) setTimeout(retry, 250);
+      else toast(L('toastSpeakingRetry'));
+    })();
+    return false;
+  }
+
+  function speakingPracticedCards() {
+    var sp = window.SEOHAN_SPEAKING;
+    if (!sp || !sp.done) return 0;
+    var d = null;
+    try { d = sp.done(); } catch (e) { d = null; }
+    if (!d || typeof d !== 'object') return 0;
+    var n = 0;
+    for (var k in d) {
+      if (!Object.prototype.hasOwnProperty.call(d, k)) continue;
+      if (k.indexOf('winter|') === 0 || k.indexOf('phonics|') === 0) n++;
+    }
+    return n;
+  }
+
+  function syncSpeakingHomework() {
+    if (!speakingPracticedCards()) return;
+    var kinds = ['homework', 'ws'];
+    for (var i = 0; i < kinds.length; i++) {
+      var kind = kinds[i];
+      var list = itemsOf(kind), found = null, j;
+      for (j = 0; j < list.length; j++) if (isSpeakingItem(list[j])) found = list[j];
+      if (!found) continue;
+      if (!state.daily[kind]) state.daily[kind] = {};
+      if (!state.daily[kind][found.id]) toggleItem(kind, found.id);
+    }
+  }
+
+  function watchSpeakingHomework() {
+    var modal = $('spModal');
+    if (!modal || !window.MutationObserver) return;
+    try {
+      new MutationObserver(function () {
+        if (!modal.hidden) return;
+        setTimeout(syncSpeakingHomework, 150);
+      }).observe(modal, { attributes: true, attributeFilter: ['hidden'] });
+    } catch (e) { /* 무시 */ }
+  }
+
   function itemsOf(kind) {
     if (kind === 'wm') return DEFAULT_W_MORNING;
     if (kind === 'wl') return DEFAULT_W_LUNCH;
@@ -15816,11 +16179,23 @@ function iconSVG(key) {
     if (kind === 'ws') return DEFAULT_W_STUDY;
     if (kind === 'evening') return state.settings.evening;
     if (kind === 'homework') {
-      /* 📖 북클럽 책 읽기는 늘 마지막에 있어요 (구름 상태에 없어도 보이게) */
+      /* 📖 북클럽 책 읽기 · ❄️ 12월 스피킹은 늘 보여요 (저장된 목록에 없어도) */
       var hwList = state.settings.homework;
       if (!hwList || !hwList.length) return clone(DEFAULT_HOMEWORK);
-      for (var hwi = 0; hwi < hwList.length; hwi++) if (isBookClubItem(hwList[hwi])) return hwList;
-      return hwList.concat([clone(DEFAULT_HOMEWORK[DEFAULT_HOMEWORK.length - 1])]);
+      var hwOut = hwList.slice();
+      var hasClub = false, hasSpk = false, i2;
+      for (i2 = 0; i2 < hwOut.length; i2++) {
+        if (isBookClubItem(hwOut[i2])) hasClub = true;
+        if (isSpeakingItem(hwOut[i2])) hasSpk = true;
+      }
+      if (!hasSpk) {
+        /* 북클럽 바로 앞에 ❄️ 12월 스피킹 */
+        var at = hwOut.length;
+        for (i2 = 0; i2 < hwOut.length; i2++) if (isBookClubItem(hwOut[i2])) { at = i2; break; }
+        hwOut.splice(at, 0, clone(SPEAKING_ITEM));
+      }
+      if (!hasClub) hwOut.push({ id: 'h6', num: 3, icon: 'bookclub', ko: '북클럽 책 읽기', en: 'Book Club' });
+      return hwOut;
     }
     /* 등원 준비 '물통·수저통 챙기기'는 언제나 마지막에 있어요 (구름 상태에 없어도 보이게) */
     var list = state.settings.morning;
@@ -16620,14 +16995,17 @@ function iconSVG(key) {
   /* 주말·공휴일 Study 탭에서는 Sight Words 보드를 Study 아래로 옮겨 이어 보여 줘요.
      평일에는 다시 🔤 Sight Words 탭 안으로 되돌립니다. */
   function syncSightMount() {
-    var board = $('sightBoard'), mount = $('wkSightInline'), host = $('panelSight');
+    var bar = $('sightMonths'), board = $('sightBoard'), mount = $('wkSightInline'), host = $('panelSight');
     if (!board || !mount || !host) return;
     var wk = weekendMode();
     mount.hidden = !wk;
     if (wk) {
+      /* 월 선택 탭도 보드와 함께 Study 아래로 */
+      if (bar && bar.parentNode !== mount) mount.insertBefore(bar, mount.firstChild);
       if (board.parentNode !== mount) mount.appendChild(board);
-    } else if (board.parentNode !== host) {
-      host.appendChild(board);
+    } else {
+      if (bar && bar.parentNode !== host) host.insertBefore(bar, board);
+      if (board.parentNode !== host) host.appendChild(board);
     }
   }
 
@@ -18670,7 +19048,33 @@ function iconSVG(key) {
      · 3번 연속 맞히면 Mastered!, 틀리면 다시 연습 큐로
      · 5문제(1세트)마다 축하 + 오늘 도장 1개 보너스
   ============================================================ */
-  var SIGHT_DEF = (window.SIGHT_DATA && window.SIGHT_DATA.words) ? window.SIGHT_DATA.words : [];
+  /* ---- 📅 월별 묶음(12월 · 11월) ----
+     · months[0] 이 기본으로 열리는 달 — 12월
+     · 학습 기록(state.sight.words)은 단어 이름으로 저장되므로 달을 바꿔도 그대로 남아요 */
+  var SIGHT_MONTHS = (function () {
+    var d = window.SIGHT_DATA || {};
+    var list = [], i, m;
+    if (d.months && d.months.length) {
+      for (i = 0; i < d.months.length; i++) {
+        m = d.months[i];
+        if (!m || !m.words || !m.words.length) continue;
+        list.push({
+          id: String(m.id || ('m' + i)),
+          label: String(m.label || ''),
+          labelEn: String(m.labelEn || m.label || ''),
+          title: String(m.title || ''),
+          words: m.words
+        });
+      }
+    }
+    if (!list.length && d.words && d.words.length) {
+      list.push({ id: 'default', label: '', labelEn: '', title: String(d.title || ''), words: d.words });
+    }
+    return list;
+  })();
+  var SIGHT_MONTH_DEFAULT = SIGHT_MONTHS.length ? SIGHT_MONTHS[0].id : '';
+  var SIGHT_MONTH_LEGACY = SIGHT_MONTHS.length ? SIGHT_MONTHS[SIGHT_MONTHS.length - 1].id : '';
+  var SIGHT_DEF = SIGHT_MONTHS.length ? SIGHT_MONTHS[0].words : [];
   var SIGHT_SET = 5;
   var sightQ = null;
   var sightOpen = '';
@@ -18678,18 +19082,47 @@ function iconSVG(key) {
   var sightTimer = null;
 
   /* 기본 단어 카드에 실린 교재 QR — 저장된 목록의 qr이 비어 있어도 이 값을 따라가요 */
+  function sightMonthById(id) {
+    var q = String(id == null ? '' : id);
+    for (var i = 0; i < SIGHT_MONTHS.length; i++) if (SIGHT_MONTHS[i].id === q) return SIGHT_MONTHS[i];
+    return null;
+  }
+  /* 지금 고른 달 — 저장값이 없거나 이상하면 기본 달(12월) */
+  function sightMonthId() {
+    var id = (state.sight && state.sight.month) ? String(state.sight.month) : '';
+    return sightMonthById(id) ? id : SIGHT_MONTH_DEFAULT;
+  }
+  function sightMonthCur() {
+    return sightMonthById(sightMonthId()) || { id: '', label: '', labelEn: '', title: '', words: [] };
+  }
+  function sightMonthLabel(m) {
+    if (!m) return '';
+    var en = !!(state.settings && state.settings.lang === 'en');
+    return en ? (m.labelEn || m.label || '') : (m.label || m.labelEn || '');
+  }
+  function sightMonthWords(m) { return (m && m.words) ? m.words : []; }
+  /* 새로 추가한 단어의 달 — 예전에 넣은 단어(달 표시 없음)는 가장 오래된 달(11월)에 붙어요 */
+  function sightExtraMonth(e) {
+    return String((e && e.m) || SIGHT_MONTH_LEGACY);
+  }
   function sightDefQr(key) {
     var k = String(key == null ? '' : key).toLowerCase();
-    for (var i = 0; i < SIGHT_DEF.length; i++) {
-      var d = SIGHT_DEF[i];
-      if (String(d.w == null ? '' : d.w).toLowerCase() === k) return sightQrValid(d.qr);
+    for (var m = 0; m < SIGHT_MONTHS.length; m++) {
+      var words = sightMonthWords(SIGHT_MONTHS[m]);
+      for (var i = 0; i < words.length; i++) {
+        var d = words[i];
+        if (String(d.w == null ? '' : d.w).toLowerCase() === k) return sightQrValid(d.qr);
+      }
     }
     return '';
   }
+  /* 지금 고른 달의 단어 + 그 달에 추가한 내 단어 */
   function sightAll() {
     var out = [], i;
-    for (i = 0; i < SIGHT_DEF.length; i++) {
-      var d = SIGHT_DEF[i];
+    var mid = sightMonthId();
+    var defs = sightMonthWords(sightMonthCur());
+    for (i = 0; i < defs.length; i++) {
+      var d = defs[i];
       out.push({
         w: d.w, ko: d.ko || '', note: d.note || '',
         pics: d.pics || [], ex: d.ex || [],
@@ -18700,6 +19133,7 @@ function iconSVG(key) {
     var extra = (state.sight && state.sight.extra) || [];
     for (i = 0; i < extra.length; i++) {
       var e = extra[i];
+      if (sightExtraMonth(e) !== mid) continue;
       out.push({
         w: e.w, ko: e.ko || '', note: '',
         pics: e.pics || [], ex: e.ex || [],
@@ -18708,6 +19142,50 @@ function iconSVG(key) {
       });
     }
     return out;
+  }
+  /* 달 하나의 단어 수 (기본 단어 + 그 달에 추가한 단어) */
+  function sightMonthCount(id) {
+    var q = String(id == null ? '' : id);
+    var n = sightMonthWords(sightMonthById(q)).length;
+    var extra = (state.sight && state.sight.extra) || [];
+    for (var i = 0; i < extra.length; i++) if (sightExtraMonth(extra[i]) === q) n++;
+    return n;
+  }
+  /* 달 바꾸기 — 12월 기본, 11월은 복습용 */
+  function setSightMonth(id, opts) {
+    var m = sightMonthById(String(id == null ? '' : id));
+    if (!m) return;
+    if (!state.sight) state.sight = { words: {}, extra: [], mode: 'listen', qr: {} };
+    if (sightMonthId() === m.id) { if (!state.sight.month) state.sight.month = m.id; renderSightMonths(); return; }
+    state.sight.month = m.id;
+    if (sightTimer) { clearTimeout(sightTimer); sightTimer = null; }
+    sightQ = null;
+    sightLastKey = '';
+    sightOpen = '';
+    save();
+    renderSight();
+    renderTabCounts();
+    if (!opts || opts.sound !== false) beep('tab');
+  }
+  /* 월 선택 알약 탭 [12월 (15)] [11월 (15)] */
+  function renderSightMonths() {
+    var bar = $('sightMonths');
+    if (!bar) return;
+    if (SIGHT_MONTHS.length < 2) { bar.hidden = true; bar.innerHTML = ''; return; }
+    var mid = sightMonthId();
+    bar.hidden = false;
+    bar.innerHTML = '';
+    for (var i = 0; i < SIGHT_MONTHS.length; i++) {
+      var m = SIGHT_MONTHS[i];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sight-month' + (m.id === mid ? ' is-on' : '');
+      b.setAttribute('data-month', m.id);
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', m.id === mid ? 'true' : 'false');
+      b.textContent = sightMonthLabel(m) + ' (' + sightMonthCount(m.id) + ')';
+      bar.appendChild(b);
+    }
   }
 
   /* ---------- 🔗 교재 QR = EOS 원어민 녹음 ---------- */
@@ -18846,6 +19324,7 @@ function iconSVG(key) {
     if (!sightQ) nextSightQuestion();
     renderSightHero();
     renderSightQuestion();
+    renderSightMonths();
     renderWordGrid();
     renderWordDetail();
     var tg = $('btnToggleAdd'), tf = $('sightAddForm');
@@ -19200,7 +19679,7 @@ function iconSVG(key) {
     var cnt = $('sightBoardCount');
     if (cnt) cnt.textContent = all.length + ' · ⭐' + sightMastered();
     var ttl = $('sightBoardTitle');
-    if (ttl) ttl.textContent = Lf('sightBoardTitle', { n: all.length });
+    if (ttl) ttl.textContent = Lf('sightBoardTitle', { m: sightMonthLabel(sightMonthCur()), n: all.length });
   }
 
   function renderWordDetail() {
@@ -19357,7 +19836,7 @@ function iconSVG(key) {
     if (!Array.isArray(state.sight.extra)) state.sight.extra = [];
     state.sight.extra.push({
       w: w, ko: String(ko == null ? '' : ko).trim().slice(0, 24),
-      st: 'weak', note: '', pics: [], ex: ex, qr: qrUrl
+      st: 'weak', note: '', pics: [], ex: ex, qr: qrUrl, m: sightMonthId()
     });
     if (qrUrl) sightSetQr(w, qrUrl);
     var r = sightRec(w, 'weak');
@@ -19416,6 +19895,12 @@ function iconSVG(key) {
     if (modes) modes.addEventListener('click', function (ev) {
       var b = ev.target.closest ? ev.target.closest('.mode-btn') : null;
       if (b) setSightMode(b.getAttribute('data-mode'));
+    });
+    /* 📅 12월 ↔ 11월 월 선택 */
+    var monthBar = $('sightMonths');
+    if (monthBar) monthBar.addEventListener('click', function (ev) {
+      var b = ev.target.closest ? ev.target.closest('.sight-month') : null;
+      if (b) setSightMonth(b.getAttribute('data-month'));
     });
     var grid = $('wordGrid');
     if (grid) grid.addEventListener('click', function (ev) {
@@ -21873,6 +22358,7 @@ function iconSVG(key) {
     bindCloudEvents();
     initCloud();
     dexCheckMilestones(true);   /* 예전에 모은 친구가 있으면 쿠폰부터 정리 */
+    watchSpeakingHomework();    /* ❄️ 스피킹을 하면 숙제 타일이 자동 체크 */
   }
 
   /* ============================================================
@@ -21887,7 +22373,11 @@ function iconSVG(key) {
         if (e.target.closest && e.target.closest('.talk-btn')) return;
         var row = e.target.closest ? e.target.closest('.check-row') : null;
         if (!row) return;
-        toggleItem(kind, row.getAttribute('data-id'), row);
+        var id = row.getAttribute('data-id');
+        var it = itemById(kind, id);
+        /* ❄️ 12월 스피킹 타일 — 체크 대신 따라 말하기(winter)를 바로 열어요 */
+        if (it && isSpeakingItem(it)) { openSpeakingSet('winter'); return; }
+        toggleItem(kind, id, row);
       };
     }
     var wmL = $('wmList'), wlL = $('wlList'), weL = $('weList'), wsL = $('wsList');
@@ -21904,7 +22394,10 @@ function iconSVG(key) {
         var row = e.target.closest ? e.target.closest('.check-row') : null;
         if (!row) return;
         e.preventDefault();
-        toggleItem(pair[0], row.getAttribute('data-id'), row);
+        var kid = row.getAttribute('data-id');
+        var kit = itemById(pair[0], kid);
+        if (kit && isSpeakingItem(kit)) { openSpeakingSet('winter'); return; }
+        toggleItem(pair[0], kid, row);
       });
     });
 
@@ -22389,6 +22882,15 @@ function iconSVG(key) {
       next: function () { nextSightQuestion(); },
       mode: function () { return state.sight.mode; },
       setMode: function (m) { setSightMode(m); },
+      month: function () { return sightMonthId(); },
+      months: function () {
+        var out = [];
+        for (var i = 0; i < SIGHT_MONTHS.length; i++) {
+          out.push({ id: SIGHT_MONTHS[i].id, label: SIGHT_MONTHS[i].label, count: sightMonthCount(SIGHT_MONTHS[i].id) });
+        }
+        return out;
+      },
+      setMonth: function (id) { setSightMonth(id, { sound: false }); },
       toggle: function (w) { toggleSightStatus(w); },
       open: function (w) { openSightWord(w); },
       add: function (w, ko, ex) { return addSightWordData(w, ko, ex || []); },

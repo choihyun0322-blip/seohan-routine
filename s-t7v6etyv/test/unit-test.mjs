@@ -211,14 +211,26 @@ t.ok('겨울 칩이 켜져 있음', d.querySelector('#spSets [data-sp-set="winte
 t.eq('1단계부터', SP.stage(), 'echo');
 const q1 = SP.card();
 t.ok('질문이 화면에 보임', !$('#spQ').hidden && $('#spQ').textContent.indexOf('Is it cold today?') >= 0, $('#spQ').textContent);
-t.eq('1단계는 첫 대답 문장이 보임', $('#spSent').textContent, 'Yes, it is very cold.');
+/* 💡 대답은 기본으로 숨기고, [답 보기]를 눌렀을 때만 펼쳐요 */
+t.ok('1단계 대답은 기본으로 숨김', $('#spSent').textContent.indexOf('Yes, it is very cold.') < 0, $('#spSent').textContent);
+t.ok('💡 답 보기 버튼이 보임', !$('#spPeek').hidden && $('#spPeek').textContent.indexOf('답 보기') >= 0, $('#spPeek').textContent);
+$('#spPeek').click();
+await sleep(20);
+t.eq('💡 답 보기 → 대답이 펼쳐짐', $('#spSent').textContent, 'Yes, it is very cold.');
+$('#spPeek').click();
+await sleep(20);
+t.ok('💡 다시 누르면 가려짐', $('#spSent').textContent.indexOf('Yes, it is very cold.') < 0, $('#spSent').textContent);
 await sleep(30);
 const saidQ = spoken(w).map(x => x.text);
 t.ok('질문을 먼저 들려줌', saidQ.indexOf('Is it cold today?') >= 0, JSON.stringify(saidQ));
 t.ok('이어서 대답 문장', saidQ.indexOf('Yes, it is very cold.') >= 0, JSON.stringify(saidQ));
 t.ok('질문 → 대답 순서', saidQ.indexOf('Is it cold today?') < saidQ.indexOf('Yes, it is very cold.'));
 t.ok('❓ 질문만 듣기 버튼이 보임', !$('#spQPlay').hidden);
-t.eq('대답 보기 칩 수(1번)', d.querySelectorAll('#spChoices .sp-choice').length, 3);
+/* 1단계는 대답 후보 글씨도 숨김 — [💡 답 보기] 를 눌러야 보여요 */
+t.ok('1단계는 대답 보기 후보도 숨김', $('#spChoices').hidden === true, String($('#spChoices').querySelectorAll('.sp-choice').length));
+$('#spPeek').click();
+await sleep(20);
+t.eq('💡 답 보기 → 대답 후보 칩 3개', d.querySelectorAll('#spChoices .sp-choice').length, 3);
 
 await sleep(120);
 t.ok('쉼 뒤 "이제 따라 말해 봐!"', SP.pauseDone() && !$('#spTurn').hidden);

@@ -132,6 +132,10 @@
 .sp-big[hidden] { display: none; }
 .sp-big.is-listen { border-color: #f3a8cd; color: #a01a5f; background: #fff7fb; }
 .sp-big.is-listen .sp-dot { animation: spBreathe 1s ease-in-out infinite; }
+/* 💡 답 보기 — 대답/힌트는 기본으로 숨기고 눌렀을 때만 */
+.sp-big.sp-peek { flex: 1 1 0; border-color: #ffe0a8; color: #a05a00; background: #fffaf0; }
+.sp-big.sp-peek.is-on { border-color: #f9c74f; color: #7c4300; background: #fff3d6; }
+.sp-sent.is-hidden-answer { font-size: .96rem; font-weight: 800; color: #8d8da6; letter-spacing: 0; }
 .sp-check { display: flex; gap: .45rem; width: 100%; }
 .sp-ok {
   flex: 1.35 1 0; cursor: pointer; padding: .7rem .5rem; border-radius: 16px; border: none;

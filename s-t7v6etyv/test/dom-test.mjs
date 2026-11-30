@@ -6,6 +6,7 @@
 // ============================================================
 import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import {
   inlineForJsdom, assertIncludes, installStubs, makeRunner, loadJsdom, jsdomModule,
   repoDir, sleep
@@ -25,7 +26,7 @@ const iData = HTML.indexOf('./speaking/speaking.data.js');
 const iJs = HTML.indexOf('./speaking/speaking.js');
 t.ok('순서 css → data → js', iCss > 0 && iCss < iData && iData < iJs);
 t.ok('</body> 바로 앞에 들어감(맨 끝)', HTML.lastIndexOf('</body>') - iJs < 300, 'gap=' + (HTML.lastIndexOf('</body>') - iJs));
-t.ok('앱 버전 v5.7.0', HTML.indexOf("APP_VERSION = '5.7.0'") >= 0);
+t.ok('앱 버전 v5.8.0', HTML.indexOf("APP_VERSION = '5.8.0'") >= 0);
 t.ok('모듈 버전 0.2.0', HTML.indexOf("VERSION = '0.2.0'") < 0, '모듈은 파일 분리');
 
 /* ------------------------------------------------------------
@@ -60,7 +61,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(
 /* ------------------------------------------------------------
    3. 기존 기능이 그대로인지
 ------------------------------------------------------------ */
-t.ok('앱이 그대로 뜸(v5.7.0)', !!APP && APP.version === '5.7.0', APP && APP.version);
+t.ok('앱이 그대로 뜸(v5.8.0)', !!APP && APP.version === '5.8.0', APP && APP.version);
 t.ok('기존 탭 3개 그대로', d.querySelectorAll('#weekdayTabbar .tab-btn').length === 3);
 t.ok('Sight Words 단어 목록 그대로(15단어)', APP.sight.list().length >= 15, String(APP.sight.list().length));
 t.ok('단어 놀이 판이 그대로 그려짐', d.querySelectorAll('#sightOptions .opt-btn').length === 4);
@@ -70,8 +71,7 @@ t.eq('JS 오류 0', errors.length, 0, errors.join(' | '));
 
 /* 기존 놀이 동작 */
 APP.sight.setMode('listen');
-APP.sight.next();
-const q0 = APP.sight.question();
+APP.sight.next();const q0 = APP.sight.question();
 APP.sight.answer(q0.key);
 t.ok('기존 [듣고 단어 콕] 정답 처리 그대로', APP.sight.question().answered === true);
 APP.sight.next();
@@ -219,7 +219,118 @@ SP.close();
 t.ok('닫기', !SP.isOpen() && $('#spModal').hidden);
 
 /* ------------------------------------------------------------
-   6. 앱을 건드리지 않았는지 (탭 전환 후에도 버튼 유지)
+   6. 🔤 12월 Sight Words 15개 + 월별 탭(12월 기본 / 11월 복습)
+------------------------------------------------------------ */
+APP.setTab('sight');
+await sleep(200);
+{
+  const months = APP.sight.months();
+  t.eq('월 탭은 2개(12월·11월)', months.length, 2);
+  t.eq('기본 선택은 12월', APP.sight.month(), '2026-12');
+  t.eq('12월 단어 수', months[0].count, 15);
+  t.eq('11월 단어 수', months[1].count, 15);
+
+  const w12 = APP.sight.list().map(x => x.w);
+  t.eq('12월 단어 15개 그대로', w12.length, 15);
+  t.ok('12월 단어에 seven·clean·across 포함',
+    w12.indexOf('seven') >= 0 && w12.indexOf('clean') >= 0 && w12.indexOf('across') >= 0, JSON.stringify(w12));
+  t.ok('12월에는 11월 단어(even) 없음', w12.indexOf('even') < 0, JSON.stringify(w12));
+
+  const pills = [...d.querySelectorAll('#sightMonths .sight-month')].map(b => b.textContent);
+  t.eq('월 알약 2개', pills.length, 2);
+  t.ok('알약에 단어 수 (15) 표시', pills[0].indexOf('(15)') >= 0 && pills[1].indexOf('(15)') >= 0, JSON.stringify(pills));
+  t.eq('12월 알약이 켜져 있음', d.querySelectorAll('#sightMonths .sight-month')[0].classList.contains('is-on'), true);
+  t.ok('단어판 제목이 12월', /12월|December/.test($('#sightBoardTitle').textContent), $('#sightBoardTitle').textContent);
+  t.ok('단어 카드 15장이 그려짐', d.querySelectorAll('#wordGrid .w-card').length === 15, String(d.querySelectorAll('#wordGrid .w-card').length));
+
+  /* 단어 놀이가 12월 단어로 도는지 */
+  APP.sight.setMode('listen');
+  APP.sight.next();
+  const q12 = APP.sight.question();
+  t.ok('12월 놀이 문제도 12월 단어', w12.indexOf(q12.key) >= 0, q12.key);
+  t.ok('12월 보기 4개 모두 12월 단어', q12.options.every(k => w12.indexOf(k) >= 0), JSON.stringify(q12.options));
+
+  /* 11월로 전환 — 기존 단어·진행도 보존 */
+  APP.sight.setMonth('2026-11');
+  await sleep(120);
+  t.eq('11월 탭으로 전환', APP.sight.month(), '2026-11');
+  const w11 = APP.sight.list().map(x => x.w);
+  t.eq('11월 단어 15개 그대로', w11.length, 15);
+  t.ok('11월 단어(even·right) 그대로', w11.indexOf('even') >= 0 && w11.indexOf('right') >= 0, JSON.stringify(w11));
+  t.ok('11월에는 12월 단어(seven) 없음', w11.indexOf('seven') < 0, JSON.stringify(w11));
+  t.ok('11월 단어판 제목', /11월|November/.test($('#sightBoardTitle').textContent), $('#sightBoardTitle').textContent);
+
+  /* 11월 학습 상태를 바꿔 두고 12월 ↔ 11월을 오가도 유지되는지 */
+  APP.sight.toggle('right');
+  const known11 = APP.sight.list().find(x => x.w === 'right').st;
+  t.eq('11월에서 right를 알아요로 바꿈', known11, 'known');
+  APP.sight.setMonth('2026-12');
+  await sleep(100);
+  t.ok('12월로 갔다 와도 12월 단어 15개', APP.sight.list().length === 15);
+  APP.sight.setMonth('2026-11');
+  await sleep(100);
+  t.eq('11월 학습 상태 보존(known)', APP.sight.list().find(x => x.w === 'right').st, 'known');
+
+  /* 11월 놀이도 11월 단어로 */
+  APP.sight.setMode('fill');
+  APP.sight.next();
+  const q11 = APP.sight.question();
+  t.ok('11월 빈칸 놀이도 11월 단어', w11.indexOf(q11.key) >= 0, q11.key);
+  t.ok('11월 빈칸 놀이 문장 있음', q11.sentence.length > 0, q11.sentence);
+
+  /* 다시 12월로 되돌려 두기 */
+  APP.sight.setMonth('2026-12');
+  await sleep(100);
+  t.eq('마지막에 12월로 복귀', APP.sight.month(), '2026-12');
+}
+
+/* ------------------------------------------------------------
+   7. 📖 북클럽 — 12월 1주(W49) · Dora's Opposites
+------------------------------------------------------------ */
+{
+  /* bookclub.data.js 는 <script src> 라 jsdom 이 받아오지 못해요 — 파일을 직접 읽어 확인 */
+  const bcSrc = fs.readFileSync(path.join(repoDir(), 'bookclub/bookclub.data.js'), 'utf8');
+  const sandbox = { window: {} };
+  vm.runInNewContext(bcSrc, sandbox);
+  const TB = sandbox.window.BOOKCLUB_WEEKS || {};
+  const w48 = TB['2026-W48'], w49 = TB['2026-W49'];
+  t.ok('2026-W49 주차가 있음', !!w49 && w49.from === '2026-11-30' && w49.to === '2026-12-06', w49 && (w49.from + '~' + w49.to));
+  t.eq('12월 1주 책 3권', w49 ? w49.books.length : -1, 3);
+  t.ok('12월 1주에 Dora\'s Opposites', !!w49 && w49.books.some(b => b.title === "Dora's Opposites"));
+  t.ok('W48에서 Floppy\'s Bath 빠짐', !!w48 && !w48.books.some(b => /Floppy/i.test(b.title)), w48 && w48.books.map(b => b.title).join('/'));
+  t.ok('W48에도 Dora\'s Opposites', !!w48 && w48.books.some(b => b.title === "Dora's Opposites"));
+  const dora = (w49 ? w49.books : []).find(b => b.title === "Dora's Opposites") || {};
+  t.eq('Dora 반대말 질문 3개', (dora.questions || []).length, 3);
+  t.ok('Dora 질문에 big/small·hot/cold·happy/sad',
+    (dora.questions || []).every(q => q.en && q.ko && Array.isArray(q.choices) && q.choices.length === 2),
+    JSON.stringify((dora.questions || []).map(q => q.en)));
+}
+
+/* ------------------------------------------------------------
+   8. ❄️ 12월 스피킹 숙제 타일 → 따라 말하기(winter)
+------------------------------------------------------------ */
+{
+  const rows = [...d.querySelectorAll('#homeworkList .check-row')];
+  t.eq('방과 후 숙제 타일 7개', rows.length, 7);
+  const spRow = rows.find(r => /12월 ?스피킹|Speaking List/.test(r.textContent));
+  t.ok('❄️ 12월 스피킹 타일이 있음', !!spRow, rows.map(r => r.textContent.trim().slice(0, 12)).join('|'));
+  const prows = [...d.querySelectorAll('#wsList .check-row')];
+  t.ok('주말 Study에도 12월 스피킹 타일', prows.some(r => /12월 ?스피킹|Speaking List/.test(r.textContent)), prows.length + '개');
+  if (spRow) {
+    spRow.click();
+    await sleep(200);
+    t.ok('타일을 누르면 따라 말하기 모달이 열림', SP.isOpen() && !$('#spModal').hidden);
+    t.eq('겨울 Q&A 세트가 선택됨', SP.set(), 'winter');
+    t.ok('겨울 질문이 실제로 보임', !$('#spQ').hidden && $('#spQ').textContent.indexOf('❓') >= 0, $('#spQ').textContent);
+    t.ok('대답은 기본으로 숨김', $('#spSent').textContent.indexOf('Yes, it is very cold.') < 0, $('#spSent').textContent);
+    t.ok('💡 답 보기 버튼 노출', !$('#spPeek').hidden);
+    SP.close();
+    await sleep(120);
+  }
+}
+
+/* ------------------------------------------------------------
+   9. 앱을 건드리지 않았는지 (탭 전환 후에도 버튼 유지)
 ------------------------------------------------------------ */
 APP.setTab('evening');
 await sleep(150);

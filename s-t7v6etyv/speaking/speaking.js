@@ -370,6 +370,13 @@
   ============================================================ */
   function isQA(card) { return !!(card && card.qa); }
   function isWord(card) { return !!(card && card.type === 'word'); }
+  /* 💡 답 보기 — 대답(모범 답안)·힌트가 숨겨져 있는 카드인지 */
+  function peekAvailable(card) {
+    if (!card) return false;
+    if (isQA(card)) return SP.stage === 'echo';
+    if (isWord(card) || SP.set === 'phonics') return false;
+    return SP.stage === 'card' && !!opt('stage2Hint', true);
+  }
 
   /* 빈칸 문장에 고른 보기를 넣어요 */
   function fillSentence(card, pick) {
@@ -812,6 +819,7 @@
     startGuard: null,
     pauseDone: false,
     revealed: false,
+    peek: false,
     pickAns: -1,
     pickOpt: '',
     phText: '',
@@ -978,6 +986,7 @@
           '<div class="sp-actions">' +
             '<button class="sp-big sp-qplay" id="spQPlay" type="button" hidden><span aria-hidden="true">❓</span> <span id="spQPlayText"></span></button>' +
             '<button class="sp-big" id="spPlay" type="button"><span aria-hidden="true">🔊</span> <span id="spPlayText"></span></button>' +
+            '<button class="sp-big sp-peek" id="spPeek" type="button" hidden aria-pressed="false"><span aria-hidden="true">💡</span> <span id="spPeekText"></span></button>' +
             '<button class="sp-big is-listen" id="spMic" type="button" hidden><span class="sp-dot" aria-hidden="true">🎙️</span> <span id="spMicText"></span></button>' +
           '</div>' +
           '<div class="sp-asrnote" id="spAsrNote" hidden></div>' +
@@ -1017,6 +1026,7 @@
     set('spOkText', T('잘했어요', 'Got it'));
     set('spAgainText', T('한 번 더', 'One more'));
     set('spPlayText', T('다시 듣기', 'Listen again'));
+    set('spPeekText', T('답 보기', 'Show answer'));
     set('spMicText', T('말해보기', 'Speak'));
     set('spCheerText', T('응원', 'Cheer'));
     set('spRecText', T('녹음', 'Record'));
@@ -1110,6 +1120,8 @@
     if (!box) return;
     if (!isQA(c)) { box.hidden = true; box.innerHTML = ''; return; }
     var list = qaChoices(c);
+    /* 1단계(듣고 따라 말하기)는 대답 후보 글씨도 숨겨요 — [💡 답 보기] 때만 */
+    if (SP.stage === 'echo' && !SP.peek) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = !list.length;
     box.innerHTML = '';
     for (var i = 0; i < list.length; i++) {
@@ -1199,6 +1211,18 @@
     /* 카드 */
     var pic = $('spPic'), sent = $('spSent'), hint = $('spHint'), ph = $('spPh'), wnode = $('spWord');
     if (pic) pic.textContent = c ? (c.pic || '🖼️') : '🖼️';
+    /* 💡 답 보기 — 대답/힌트는 기본으로 숨기고, 눌렀을 때만 펼쳐요 */
+    var peekable = peekAvailable(c);
+    var peeking = !!(peekable && SP.peek);
+    var peekBtn = $('spPeek');
+    if (peekBtn) {
+      peekBtn.hidden = !peekable;
+      peekBtn.classList.toggle('is-on', peeking);
+      peekBtn.setAttribute('aria-pressed', peeking ? 'true' : 'false');
+      var pt = $('spPeekText');
+      if (pt) pt.textContent = peeking ? T('답 가리기', 'Hide answer') : T('답 보기', 'Show answer');
+    }
+
     if (sent) {
       sent.classList.toggle('is-word', !!wd);
       if (!c) sent.textContent = '';
@@ -1207,14 +1231,17 @@
         if (SP.stage === 'fill') sent.textContent = SP.pickOpt ? fillSentence(c, SP.pickOpt) : String(c.tmpl || c.sentence || '');
         else if (SP.stage === 'card') sent.textContent = (SP.pickAns >= 0 && c.answers[SP.pickAns])
           ? c.answers[SP.pickAns] : T('아래에서 대답을 골라 봐요!', 'Pick an answer below!');
-        else sent.textContent = (SP.pickAns >= 0 && c.answers[SP.pickAns]) ? c.answers[SP.pickAns] : c.sentence;
+        else if (SP.pickAns >= 0 && c.answers[SP.pickAns]) sent.textContent = c.answers[SP.pickAns];
+        else if (peeking) sent.textContent = c.sentence;
+        else sent.textContent = T('🎧 잘 듣고 그대로 말해 봐요', '🎧 Listen, then say it the same way');
+        sent.classList.toggle('is-hidden-answer', !peeking && SP.stage === 'echo' && SP.pickAns < 0);
       }
       else if (SP.stage === 'echo') sent.textContent = c.sentence;
       else if (SP.stage === 'fill') sent.textContent = blankSentence(c.sentence, c.word);
       else sent.textContent = maskSentence(c.sentence, c.hint || c.word);
     }
     if (hint) {
-      if (c && !qa && !wd && SP.stage === 'card' && opt('stage2Hint', true)) {
+      if (c && !qa && !wd && SP.stage === 'card' && opt('stage2Hint', true) && peeking) {
         hint.hidden = false;
         hint.textContent = '🔑 ' + (c.hint || c.word);
       } else { hint.hidden = true; hint.textContent = ''; }
@@ -1416,6 +1443,7 @@
     SP.heard = '';
     SP.match = null;
     SP.revealed = false;
+    SP.peek = false;
     SP.pauseDone = false;
     SP.pickAns = -1;
     SP.pickOpt = '';
@@ -1658,6 +1686,7 @@
           break;
         case 'spMic': doListen(); break;
         case 'spOk': mark('ok'); break;
+        case 'spPeek': SP.peek = !SP.peek; render(); break;
         case 'spAgain': mark('again'); break;
         case 'spSkip': mark('skip'); break;
         case 'spPrev': go(SP.i - 1); break;

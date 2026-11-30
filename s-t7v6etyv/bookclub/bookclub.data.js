@@ -27,27 +27,106 @@ window.BOOKCLUB_WEEKS = {
 
     books: [
       {
-        id: "floppys-bath",
-        title: "Floppy's Bath",
-        tag: { ko: "목욕", en: "Bath" },
-        emoji: "🛁",
-        color: "#38bdf8",
+        /* 2026-11-27 반납·교체 — Floppy's Bath ➜ Dora's Opposites (반댓말) */
+        id: "doras-opposites",
+        title: "Dora's Opposites",
+        tag: { ko: "반댓말", en: "Opposites" },
+        emoji: "🔁",
+        color: "#22c55e",
         questions: [
           {
-            en: "Look! Is Floppy clean or dirty?",
-            ko: "이것 봐! Floppy는 깨끗해, 더러워?",
-            choices: ["Clean!", "Dirty!"]
+            en: "Is the elephant big or small?",
+            ko: "코끼리는 커, 작아?",
+            choices: ["Big!", "Small!"]
           },
           {
-            en: "What do we use to wash Floppy?",
-            ko: "Floppy를 씻을 때 뭐를 쓸까?",
-            answerEn: "Dog shampoo!",
-            answerKo: "강아지 샴푸!"
+            en: "Is the ice hot or cold?",
+            ko: "얼음은 뜨거워, 차가워?",
+            choices: ["Hot!", "Cold!"]
           },
           {
-            en: "Do you like taking a bath?",
-            ko: "서한이도 목욕 좋아해?",
+            en: "Does Dora look happy or sad?",
+            ko: "도라는 기뻐 보여, 슬퍼 보여?",
+            choices: ["Happy!", "Sad!"]
+          }
+        ]
+      },
+      {
+        id: "at-the-carnival",
+        title: "At the Carnival",
+        tag: { ko: "범퍼카", en: "Bumper car" },
+        emoji: "🎠",
+        color: "#f59e0b",
+        questions: [
+          {
+            en: "What color is his car?",
+            ko: "그 차는 무슨 색이지?",
+            answerEn: "Red!",
+            answerKo: "빨간색!"
+          },
+          {
+            en: "Does he look happy or sad?",
+            ko: "그는 행복해 보여, 슬퍼 보여?",
+            answerEn: "Happy!",
+            answerKo: "행복해 보여!"
+          },
+          {
+            en: "Do you want to ride a bumper car?",
+            ko: "타보고 싶어?",
+            choices: ["Yes, I do!", "So much!"]
+          }
+        ]
+      },
+      {
+        id: "where-is-teddy",
+        title: "Where is Teddy?",
+        tag: { ko: "테디 찾기", en: "Find Teddy" },
+        emoji: "🧸",
+        color: "#a78bfa",
+        questions: [
+          {
+            en: "Where is Teddy hiding?",
+            ko: "어디 숨었을까?",
+            choices: ["Under the bed!", "In the toy box!"]
+          },
+          {
+            en: "Do you have a favorite teddy bear?",
+            ko: "좋아하는 곰인형 있어?",
             choices: ["Yes, I do!", "No, I don't."]
+          }
+        ]
+      }
+    ]
+  },
+
+  /* ================= 이번 주 (2026-11-30 ~ 12-06) ================= */
+  "2026-W49": {
+    from: "2026-11-30",
+    to: "2026-12-06",
+    label: { ko: "12월 1주", en: "Dec · Week 1" },
+
+    books: [
+      {
+        id: "doras-opposites",
+        title: "Dora's Opposites",
+        tag: { ko: "반댓말", en: "Opposites" },
+        emoji: "🔁",
+        color: "#22c55e",
+        questions: [
+          {
+            en: "Is the elephant big or small?",
+            ko: "코끼리는 커, 작아?",
+            choices: ["Big!", "Small!"]
+          },
+          {
+            en: "Is the ice hot or cold?",
+            ko: "얼음은 뜨거워, 차가워?",
+            choices: ["Hot!", "Cold!"]
+          },
+          {
+            en: "Does Dora look happy or sad?",
+            ko: "도라는 기뻐 보여, 슬퍼 보여?",
+            choices: ["Happy!", "Sad!"]
           }
         ]
       },
