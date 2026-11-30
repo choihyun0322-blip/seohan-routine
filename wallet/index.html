@@ -217,6 +217,11 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A
 .qf input:focus,.qf select:focus{outline:0}
 .qf input::placeholder{color:#B7AC9C;font-weight:700}
 .qf.amt input{font-size:15px;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.qf.qdate{padding-right:4px}
+.qf.qdate input{flex:1;width:100%;max-width:100%;font-size:11.5px;letter-spacing:-.3px;font-variant-numeric:tabular-nums;-webkit-appearance:none;appearance:none;background:transparent;border:0}
+.qf.qdate input::-webkit-date-and-time-value{text-align:left}
+.qf.qdate input::-webkit-calendar-picker-indicator{opacity:.4;width:13px;height:13px;padding:0;margin:0 0 0 2px}
+.qf.qdate input::-webkit-datetime-edit{padding:0}
 .qf.seg{padding:2px}
 .qf.seg button{flex:1;font-size:11px;font-weight:800;color:#A9BB9F;border-radius:8px;padding:7px 4px;height:32px}
 .qf.seg button.on{background:var(--plum-soft);color:var(--plum)}
@@ -226,7 +231,7 @@ select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A
 .qchk input{width:15px;height:15px;accent-color:var(--sage);padding:0;border-radius:4px}
 .qchk small{font-size:9px;font-weight:700;color:#A9BB9F}
 .qadd{background:var(--sage);color:#fff;border-radius:10px;font-size:12px;font-weight:800;padding:10px 14px;box-shadow:0 2px 6px rgba(95,128,105,.22);flex:1;min-width:110px}
-@media(min-width:760px){.qrow{grid-template-columns:1.1fr 1.4fr .9fr .8fr 1fr}.qrow.one{grid-template-columns:1.1fr 1.4fr .9fr .8fr 1fr}}
+@media(min-width:760px){.qrow{grid-template-columns:1.1fr 1.4fr .9fr .8fr 1fr .85fr}.qrow.one{grid-template-columns:1.1fr 1.4fr .9fr .8fr 1fr .85fr}}
 
 .split{margin:12px 0 10px}
 .split-h{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:6px;gap:8px}
@@ -991,6 +996,7 @@ table.tbl tr.cx td{background:#FFFBF9}
             <button type="button" data-v="fix">고정</button>
           </div>
           <div class="qf"><select id="qCard" aria-label="결제수단"></select></div>
+          <div class="qf qdate"><span class="w">🗓</span><input type="date" id="qDate" aria-label="날짜"></div>
         </div>
         <div class="qsub">
           <div class="seg2 qtypeseg" id="qTypeWrap">
@@ -4258,8 +4264,47 @@ function fillSelects() {
 /* ---------- 빠른 입력 ---------- */
 let quickFixed = false;
 let quickType = "expense";
+let quickDateTouched = false;
+
+/* 오늘 날짜 (Asia/Seoul 기준) */
+function todaySeoulISO() {
+  try {
+    const s = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+    if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+  } catch (e) {}
+  return todayISO();
+}
+/* 보고 있는 달 기준 기본 날짜 (오늘은 Asia/Seoul 기준) */
+function dateForMonthKST(mk) {
+  const today = todaySeoulISO();
+  if (monthOf(today) === mk) return today;
+  const day = Math.min(Number(today.slice(8, 10)) || 1, lastDayOfMonth(mk));
+  return mk + "-" + pad2(day);
+}
+/* 날짜 칸에 담긴 값 (비었으면 보고 있는 달 기준으로 채운다) */
+function quickDateISO() {
+  const el = $("#qDate");
+  const v = el ? String(el.value || "") : "";
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : dateForMonthKST(uiMonth);
+}
+/* 날짜 칸 초기값 — 이번 달을 보고 있으면 오늘, 다른 달이면 그 달의 같은 날 */
+function syncQuickDate() {
+  const el = $("#qDate");
+  if (!el) return;
+  el.value = dateForMonthKST(uiMonth);
+  quickDateTouched = false;
+}
 
 function bindQuick() {
+  syncQuickDate();
+  const qd = $("#qDate");
+  if (qd) {
+    qd.min = "2000-01-01";
+    qd.max = "2099-12-31";
+    const mark = () => { quickDateTouched = true; };
+    qd.addEventListener("change", mark);
+    qd.addEventListener("input", mark);
+  }
   $$("#qFixedWrap button").forEach(b => {
     b.addEventListener("click", () => {
       quickFixed = b.getAttribute("data-v") === "fix";
@@ -4325,7 +4370,9 @@ function bindQuick() {
     const memo = ($("#qMemo").value || "").trim();
     if (!amount) { toast("금액을 넣어 주세요"); $("#qAmount").focus(); return; }
     if (!memo) { toast("내용을 넣어 주세요"); $("#qMemo").focus(); return; }
-    const date = dateForMonth(uiMonth);
+    const date = quickDateISO();
+    const dEl = $("#qDate");
+    if (dEl && !dEl.value) dEl.value = date;
     const t = addTxn({
       date: date, amount: amount, memo: memo, type: quickType,
       cat: $("#qCat").value, fixed: quickType === "income" ? false : quickFixed,
@@ -4334,8 +4381,14 @@ function bindQuick() {
     if (!t) { toast("같은 날 같은 내역이 이미 있어요"); return; }
     touch();
     $("#qAmount").value = ""; $("#qMemo").value = ""; $("#qInstallment").checked = false;
+    /* 다른 달 날짜로 기록했으면 그 달로 화면을 옮겨 바로 보이게 한다 */
+    const dm = monthOf(date);
+    if (dm !== uiMonth) { uiMonth = dm; rememberMonth(); }
+    /* 날짜를 직접 고른 게 아니면 오늘(보고 있는 달 기준)로 되돌리고, 고른 날짜는 다음 기록을 위해 그대로 둔다 */
+    if (!quickDateTouched) syncQuickDate();
     renderAll();
-    toast(t.type === "income" ? "수입 +" + won(amount) + " 기록했어요" : (t.fixed ? "고정비" : "변동비") + "로 " + won(amount) + " 기록했어요");
+    const dTag = Number(date.slice(5, 7)) + "/" + Number(date.slice(8, 10));
+    toast(dTag + " " + (t.type === "income" ? "수입 +" + won(amount) : (t.fixed ? "고정비" : "변동비") + " " + won(amount)) + " 기록했어요");
     $("#qMemo").focus();
   });
 }
@@ -4348,9 +4401,9 @@ function dateForMonth(mk) {
 
 /* ---------- 월 이동 ---------- */
 function bindMonthNav() {
-  $("#mPrev").addEventListener("click", () => { uiMonth = shiftMonth(uiMonth, -1); rememberMonth(); renderAll(); });
-  $("#mNext").addEventListener("click", () => { uiMonth = shiftMonth(uiMonth, 1); rememberMonth(); renderAll(); });
-  $("#mLabel").addEventListener("click", () => { uiMonth = monthOf(todayISO()); rememberMonth(); renderAll(); toast("이번 달로 왔어요"); });
+  $("#mPrev").addEventListener("click", () => { uiMonth = shiftMonth(uiMonth, -1); rememberMonth(); syncQuickDate(); renderAll(); });
+  $("#mNext").addEventListener("click", () => { uiMonth = shiftMonth(uiMonth, 1); rememberMonth(); syncQuickDate(); renderAll(); });
+  $("#mLabel").addEventListener("click", () => { uiMonth = monthOf(todayISO()); rememberMonth(); syncQuickDate(); renderAll(); toast("이번 달로 왔어요"); });
 }
 function rememberMonth() { try { localStorage.setItem(LS_MONTH, uiMonth); } catch (e) {} }
 
