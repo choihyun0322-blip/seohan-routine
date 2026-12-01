@@ -96,6 +96,13 @@ ul{padding:0; list-style:none}
 #analogClock .cl-tick-1{display:none}    /* 헤더 미니 시계는 1분 눈금도 숨겨요 */
 #analogClock .cl-badge{display:none}     /* 헤더 미니 시계는 배지가 3~4px 라 숫자만 크게 보여 줍니다 */
 #analogClock .cl-h-num{font-size:11.5px; fill:#2a2a3c}#analogClock .cl-min-num{display:none}   /* 헤더 미니 시계는 작아서 분 숫자를 숨겨요 */
+#analogClock .cl-cast{display:none}       /* 헤더 미니 시계에는 캐릭터를 넣지 않아요(46px) */
+/* v5.9.1 — 시계 판 친구들이 살아 움직이듯 살짝 오르내려요 */
+.analog-svg .cl-kid{animation:clKidBob 3.4s ease-in-out infinite}
+.analog-svg .cl-kid:nth-of-type(2){animation-delay:.5s}
+.analog-svg .cl-kid:nth-of-type(3){animation-delay:1s}
+@keyframes clKidBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-0.5px)}}
+@media (prefers-reduced-motion: reduce){.analog-svg .cl-kid{animation:none}}
 .icon-btn{
   width:3rem; height:3rem; border-radius:16px; border:none; cursor:pointer;
   background:#fff; color:var(--ink); display:grid; place-items:center;
@@ -581,7 +588,10 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 /* ---- 🕐 크게 보는 시계 놀이 ---- */
 .clock-panel{width:min(96vw,36rem)}
 .clock-body{align-items:center; gap:.75rem}
-#clockBig{width:min(70vmin,80vw,26rem); height:auto; aspect-ratio:1/1; flex:0 0 auto}
+#clockBig{width:min(88vw,26rem); height:auto; aspect-ratio:1/1; flex:0 0 auto}
+.clock-photo-bar{display:flex; gap:.4rem; flex-wrap:wrap; justify-content:center}
+.clock-photo-bar .ghost-btn{font-size:.8rem; font-weight:900; padding:.34rem .72rem; border-radius:12px}
+.clock-photo-hint{margin-top:-.15rem}
 .clock-read{text-align:center; line-height:1.15}
 #clockDigital{display:block; font-size:1.7rem; font-weight:900; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
 #clockWords{font-size:1rem; font-weight:800; color:var(--ink-soft); margin-top:.2rem}
@@ -1318,6 +1328,16 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
   color:#5b5470; opacity:.7; font-variant-numeric:tabular-nums;
 }
 .dex-name{font-size:.64rem; font-weight:900; color:#4b4560; letter-spacing:-.01em; line-height:1.1}
+/* v5.9.1 — 내 사진 (이 기기에만) */
+.dex-pic .dex-photo{width:100%; height:100%; object-fit:cover; display:block; border-radius:10px}
+.dex-detail-pic .dex-photo{width:100%; height:100%; object-fit:cover; display:block; border-radius:14px}
+.dex-cam{
+  position:absolute; right:.2rem; bottom:.2rem; width:1.2rem; height:1.2rem; border-radius:50%;
+  display:grid; place-items:center; font-size:.62rem; line-height:1;
+  background:#fff; border:1.5px solid #eae3fa; box-shadow:0 1px 2px rgba(42,42,60,.14);
+}
+.dex-cam:hover{border-color:#a78bfa}
+.dex-cam:focus-visible{outline:2.5px solid #a78bfa; outline-offset:1px}
 .dex-tile.locked{cursor:default; background:#f7f5fc; border-color:#e7e2f4}
 .dex-tile.locked:hover{transform:none; border-color:#e7e2f4}
 .dex-tile.locked .dex-pic svg *{fill:#3d3956 !important; stroke:none !important; opacity:1 !important}
@@ -2793,6 +2813,11 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
         <span class="leg min"><i aria-hidden="true"></i><span data-i18n="clockLegMin">분침 · 길고 파랑</span></span>
       </div>
       <button class="primary-btn" id="btnClockSay" type="button" data-i18n="clockSay">🔊 지금 시각 읽어 줘</button>
+      <div class="clock-photo-bar">
+        <button class="ghost-btn" type="button" id="btnClockPhoto" data-i18n="clockPhotoAdd">📷 내 사진 넣기</button>
+        <button class="ghost-btn" type="button" id="btnClockPhotoDel" data-i18n="clockPhotoDel" hidden>🗑️ 사진 지우기</button>
+      </div>
+      <p class="hint clock-photo-hint" data-i18n="clockPhotoHint">사진은 이 기기에만 저장되고 어디로도 올라가지 않아요.</p>
       <p class="hint" id="clockHint" data-i18n="clockHint">짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 숫자가 ‘분’이에요.</p>
     </div>
   </div>
@@ -14377,7 +14402,7 @@ function iconSVG(key) {
   ============================================================ */
   var STORAGE_KEY = 'seohan-numberblocks-routine-v1';
   var STORAGE_VERSION = 7;            /* v7: 📖 북클럽 책 읽기 — 방과 후 숙제 6개 */
-  var APP_VERSION = '5.9.0';          /* v5.9.0: 🕐 시계 — 12색 원형 숫자 배지 + 무지개 60분 눈금 (2026-12-01) */
+  var APP_VERSION = '5.9.1';          /* v5.9.1: 🕐 시계·도감에 넘버블럭스 블록 캐릭터 + 📷 내 사진(IndexedDB) (2026-12-01) */
   var APP_BUILT = '2026-12-01';
   var CELEBRATE_UNDO_MS = 10000;      /* 전체 완료 후 10초 안에 취소하면 축하·도감 해금을 되돌려요 */
   var UNDO_TTL = 90 * 1000;           /* 방금 취소한 체크는 90초 동안 원격 상태보다 우선해요 */
@@ -14666,6 +14691,15 @@ function iconSVG(key) {
       clockLegHour: '시침 · 짧고 빨강',
       clockLegMin: '분침 · 길고 파랑',
       clockSay: '🔊 지금 시각 읽어 줘',
+      clockPhotoAdd: '📷 내 사진 넣기',
+      clockPhotoDel: '🗑️ 사진 지우기',
+      clockPhotoHint: '사진은 이 기기에만 저장되고 어디로도 올라가지 않아요.',
+      dexPhotoAdd: '📷 내 사진 넣기',
+      dexPhotoDel: '🗑️ 사진 지우기',
+      dexPhotoAria: '내 사진 넣기',
+      toastPhotoSaved: '📷 사진을 넣었어요 — 이 기기에만 저장돼요',
+      toastPhotoDel: '사진을 지우고 기본 캐릭터로 돌렸어요',
+      toastPhotoFail: '사진을 넣지 못했어요. 다른 사진으로 해 볼까요?',
 
       /* ---- 🔤 Sight Words ---- */
       tabSight: 'Sight Words',
@@ -15015,6 +15049,15 @@ function iconSVG(key) {
       clockLegHour: 'Hour · short & red',
       clockLegMin: 'Minute · long & blue',
       clockSay: '🔊 Read the time to me',
+      clockPhotoAdd: '📷 Add my photo',
+      clockPhotoDel: '🗑️ Remove photo',
+      clockPhotoHint: 'Photos stay on this device only — nothing is uploaded.',
+      dexPhotoAdd: '📷 Add my photo',
+      dexPhotoDel: '🗑️ Remove photo',
+      dexPhotoAria: 'Add my photo',
+      toastPhotoSaved: '📷 Photo added — kept on this device only',
+      toastPhotoDel: 'Photo removed — back to the default character',
+      toastPhotoFail: 'Could not add that photo. Try another one?',
 
       /* ---- 🔤 Sight Words ---- */
       tabSight: 'Sight Words',
@@ -15468,61 +15511,70 @@ function iconSVG(key) {
   }
 
   /* 얼굴: 1 외눈 · 2 안경 · 3 장난스러운 · 4 네모 눈썹 · 8 슈퍼 가면 · 9 동그란 코 · 10 별눈 */
-  function nbFace(kind, fx, fy) {
-    var out = '', ex = 2.9, ey = -1.1, d = '#2b2b3a';
+  function nbFace(kind, fx, fy, bodyW) {
+    bodyW = bodyW || 12;
+    /* 몸이 여러 칸이면 눈 사이도 그만큼 벌려요 (칸 경계에 눈이 걸치지 않게) */
+    var out = '', ex = (bodyW >= 36 ? 3.6 : (bodyW >= 24 ? 3.2 : 2.8)), ey = -1.25, d = '#2b2b3a';
+    var my = fy + 3.2;   /* 입 높이 */
+    /* 큰 흰눈 + 검은 동공 + 반짝 하이라이트 (넘버블럭스 얼굴) */
+    function eyeAt(x, y, r) {
+      return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffffff" stroke="' + d + '" stroke-width="0.4"/>' +
+        '<circle cx="' + x + '" cy="' + (y + 0.16) + '" r="' + (r * 0.5).toFixed(2) + '" fill="' + d + '"/>' +
+        '<circle cx="' + (x - r * 0.3).toFixed(2) + '" cy="' + (y - r * 0.34).toFixed(2) + '" r="' + (r * 0.2).toFixed(2) + '" fill="#ffffff"/>';
+    }
     function eyes(r) {
-      return '<circle cx="' + (fx - ex) + '" cy="' + (fy + ey) + '" r="' + r + '" fill="' + d + '"/>' +
-        '<circle cx="' + (fx + ex) + '" cy="' + (fy + ey) + '" r="' + r + '" fill="' + d + '"/>';
+      r = r || (bodyW >= 36 ? 2.35 : (bodyW >= 24 ? 2.25 : 2.15));
+      return eyeAt(fx - ex, fy + ey, r) + eyeAt(fx + ex, fy + ey, r);
     }
     function smile(w, dy) {
-      return '<path d="M' + (fx - w) + ' ' + (fy + 1.1 + (dy || 0)) + ' q' + w + ' ' + (w * 1.05) + ' ' + (w * 2) +
-        ' 0" stroke="' + d + '" stroke-width="1.15" fill="none" stroke-linecap="round"/>';
+      w = w || 2.2;
+      return '<path d="M' + (fx - w) + ' ' + (my + (dy || 0)) + ' q' + w + ' ' + (w * 0.95) + ' ' + (w * 2) +
+        ' 0" stroke="' + d + '" stroke-width="1.05" fill="none" stroke-linecap="round"/>';
     }
     function openMouth(w) {
-      return '<path d="M' + (fx - w) + ' ' + (fy + 1) + ' q' + w + ' ' + (w * 1.7) + ' ' + (w * 2) + ' 0 z" fill="#8a3b3b"/>' +
-        '<path d="M' + (fx - w * 0.6) + ' ' + (fy + 1 + w * 0.62) + ' q' + (w * 0.6) + ' ' + (w * 0.55) + ' ' + (w * 1.2) + ' 0 z" fill="#f2728f"/>';
+      w = w || 2.3;
+      return '<path d="M' + (fx - w) + ' ' + (my - 1.1) + ' q' + w + ' ' + (w * 1.25) + ' ' + (w * 2) + ' 0 z" fill="#7a3232"/>' +
+        '<path d="M' + (fx - w * 0.66) + ' ' + (my - 1.1 + w * 0.5) + ' q' + (w * 0.66) + ' ' + (w * 0.5) + ' ' + (w * 1.32) + ' 0 z" fill="#f2728f"/>';
     }
     switch (kind) {
       case 'one':
-        out += '<circle cx="' + fx + '" cy="' + (fy - 0.3) + '" r="3" fill="#ffffff" stroke="' + d + '" stroke-width="1.1"/>' +
-          '<circle cx="' + fx + '" cy="' + (fy - 0.3) + '" r="1.35" fill="' + d + '"/>' +
-          '<circle cx="' + (fx - 0.6) + '" cy="' + (fy - 1) + '" r="0.45" fill="#ffffff"/>';
-        out += smile(2.4, 1.8);
+        out += '<circle cx="' + fx + '" cy="' + (fy - 0.7) + '" r="3.2" fill="#ffffff" stroke="' + d + '" stroke-width="1"/>' +
+          '<circle cx="' + fx + '" cy="' + (fy - 0.7) + '" r="1.5" fill="' + d + '"/>' +
+          '<circle cx="' + (fx - 0.7) + '" cy="' + (fy - 1.5) + '" r="0.5" fill="#ffffff"/>';
+        out += smile(2.4, 0);
         break;
       case 'glasses':
-        out += '<circle cx="' + (fx - ex) + '" cy="' + (fy + ey) + '" r="2.2" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.15"/>' +
-          '<circle cx="' + (fx + ex) + '" cy="' + (fy + ey) + '" r="2.2" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.15"/>' +
-          '<path d="M' + (fx - ex + 2.2) + ' ' + (fy + ey) + 'h' + (ex * 2 - 4.4) + '" stroke="#8b5cf6" stroke-width="1.05"/>' +
-          '<circle cx="' + (fx - ex) + '" cy="' + (fy + ey) + '" r="0.85" fill="' + d + '"/>' +
-          '<circle cx="' + (fx + ex) + '" cy="' + (fy + ey) + '" r="0.85" fill="' + d + '"/>';
-        out += smile(2.2, 1);
+        out += '<circle cx="' + (fx - ex) + '" cy="' + (fy + ey) + '" r="2.2" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.1"/>' +
+          '<circle cx="' + (fx + ex) + '" cy="' + (fy + ey) + '" r="2.2" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.1"/>' +
+          '<path d="M' + (fx - ex + 2.2) + ' ' + (fy + ey) + 'h' + (ex * 2 - 4.4) + '" stroke="#8b5cf6" stroke-width="1"/>' +
+          '<circle cx="' + (fx - ex) + '" cy="' + (fy + ey) + '" r="0.9" fill="' + d + '"/>' +
+          '<circle cx="' + (fx + ex) + '" cy="' + (fy + ey) + '" r="0.9" fill="' + d + '"/>';
+        out += smile(2.3, 0);
         break;
       case 'brow':
-        out += '<rect x="' + (fx - ex - 1.5) + '" y="' + (fy + ey - 3.7) + '" width="3" height="1.3" rx="0.4" fill="#166534"/>' +
-          '<rect x="' + (fx + ex - 1.5) + '" y="' + (fy + ey - 3.7) + '" width="3" height="1.3" rx="0.4" fill="#166534"/>';
-        out += eyes(1.15) + smile(2.4, 1);
+        out += '<rect x="' + (fx - ex - 1.6) + '" y="' + (fy + ey - 4.1) + '" width="3.2" height="1.3" rx="0.5" fill="#166534"/>' +
+          '<rect x="' + (fx + ex - 1.6) + '" y="' + (fy + ey - 4.1) + '" width="3.2" height="1.3" rx="0.5" fill="#166534"/>';
+        out += eyes() + smile(2.7, 0);
         break;
       case 'playful':
-        out += eyes(1.2) + openMouth(2.2);
+        out += eyes() + openMouth();
         break;
       case 'mask':
-        out += '<path d="M' + (fx - 6.4) + ' ' + (fy - 2.4) + 'c4.3-1.8 8.5-1.8 12.8 0-.9 2.8-3.5 4.4-6.4 4.4s-5.5-1.6-6.4-4.4z" fill="#7c3aed"/>' +
-          '<ellipse cx="' + (fx - ex) + '" cy="' + (fy - 0.4) + '" rx="1.5" ry="1.15" fill="#ffffff"/>' +
-          '<ellipse cx="' + (fx + ex) + '" cy="' + (fy - 0.4) + '" rx="1.5" ry="1.15" fill="#ffffff"/>';
-        out += smile(2, 2);
+        out += '<path d="M' + (fx - 6.4) + ' ' + (fy - 2.6) + 'c4.3-1.8 8.5-1.8 12.8 0-.9 2.8-3.5 4.4-6.4 4.4s-5.5-1.6-6.4-4.4z" fill="#7c3aed"/>' +
+          '<ellipse cx="' + (fx - ex) + '" cy="' + (fy - 0.6) + '" rx="1.6" ry="1.2" fill="#ffffff"/>' +
+          '<ellipse cx="' + (fx + ex) + '" cy="' + (fy - 0.6) + '" rx="1.6" ry="1.2" fill="#ffffff"/>';
+        out += smile(2.2, 0.6);
         break;
       case 'nose':
-        out += eyes(1.05) +
-          '<circle cx="' + fx + '" cy="' + (fy + 1.3) + '" r="1.8" fill="#e8eef5" stroke="#94a3b8" stroke-width="0.75"/>';
+        out += eyes() +
+          '<circle cx="' + fx + '" cy="' + (my - 0.9) + '" r="1.9" fill="#e8eef5" stroke="#94a3b8" stroke-width="0.7"/>';
         break;
       case 'star':
-        out += nbStar(fx - ex, fy + ey, 2.1, '#fbbf24') + nbStar(fx + ex, fy + ey, 2.1, '#fbbf24') + smile(2.3, 1.4);
+        out += nbStar(fx - ex, fy + ey, 2.2, '#fbbf24') + nbStar(fx + ex, fy + ey, 2.2, '#fbbf24') + smile(2.6, 0);
         break;
       default:
-        out += eyes(1.2) + smile(2.5, 0.7);
+        out += eyes() + smile(3, 0);
     }
-    out += '<circle cx="' + (fx - 5.7) + '" cy="' + (fy + 2.5) + '" r="1.1" fill="#ff8fa3" opacity="0.45"/>' +
-      '<circle cx="' + (fx + 5.7) + '" cy="' + (fy + 2.5) + '" r="1.1" fill="#ff8fa3" opacity="0.45"/>';
     return out;
   }
 
@@ -15547,10 +15599,13 @@ function iconSVG(key) {
     return out;
   }
 
-  function nbSVG(n) {
+  /* 캐릭터 한 마리를 그려요 — 도감·시계·브랜드가 모두 이 그림을 써요
+     opts.simple = 소품 없이 몸·얼굴만 (시계 판의 작은 친구) */
+  function nbBuild(n, opts) {
+    opts = opts || {};
     n = Math.max(1, Math.min(100, Math.round(Number(n) || 1)));
     var cells = nbUnits(n), i, k;
-    var U = 12, S = 11.3, R = 2.4;
+    var U = 12, R = 2.6;
     var minX = 0, minY = 0, maxX = 0, maxY = 0;
     for (i = 0; i < cells.length; i++) {
       if (cells[i].x < minX) minX = cells[i].x;
@@ -15594,15 +15649,20 @@ function iconSVG(key) {
       return false;
     }
 
+    /* 칸마다 [어두운 테두리 → 몸통 → 위 하이라이트 → 아래 그림자]
+       블록 칸 경계가 또렷하고 입체감이 살아나요 */
     var body = '';
     for (k = 0; k < cells.length; k++) {
-      var cx = cells[k].x * U + 0.35, cy = cells[k].y * U + 0.35;
+      var px = cells[k].x * U, py = cells[k].y * U;
       var isWhite = whiteCell(cells[k].y);
       var fill = rowFill(cells[k].y);
-      var stroke = isWhite ? '#ef4444' : 'rgba(30,25,50,.14)';
-      body += '<rect x="' + cx + '" y="' + cy + '" width="' + S + '" height="' + S + '" rx="' + R + '" fill="' + fill +
-        '" stroke="' + stroke + '" stroke-width="' + (isWhite ? 1.5 : 0.6) + '"/>';
-      body += '<rect x="' + (cx + 1.6) + '" y="' + (cy + 1.2) + '" width="' + (S - 3.6) + '" height="2" rx="1" fill="#fff" opacity="0.3"/>';
+      var edge = isWhite ? '#ef4444' : nbShade(fill, -0.24);
+      body += '<rect x="' + px + '" y="' + py + '" width="' + U + '" height="' + U +
+        '" rx="' + (R + 0.6) + '" fill="' + edge + '"/>' +
+        '<rect x="' + (px + 0.55) + '" y="' + (py + 0.55) + '" width="' + (U - 1.1) + '" height="' + (U - 1.1) +
+        '" rx="' + R + '" fill="' + fill + '"/>' +
+        '<rect x="' + (px + 2.3) + '" y="' + (py + 1.5) + '" width="' + (U - 4.6) + '" height="2.2" rx="1.1" fill="#ffffff" opacity="0.26"/>' +
+        '<rect x="' + (px + 1.8) + '" y="' + (py + U - 3) + '" width="' + (U - 3.6) + '" height="2" rx="1" fill="#000000" opacity="0.06"/>';
     }
 
     /* 얼굴은 맨 윗줄 가운데 */
@@ -15634,18 +15694,57 @@ function iconSVG(key) {
       else if (tensDigit === 7) acc += nbGlyph('rainbow', -7, 2, 10);
     }
     acc += nbSpecial(n, { w: w, h: h, faceX: faceX, U: U });
+    if (opts.simple) acc = '';   /* 시계 판처럼 작게 그릴 땐 소품을 빼요 */
 
-    /* 팔 · 다리 */
-    var armY = h / 2 - 1.1;
+    /* 팔 · 다리 — 팔 끝에 동그란 손, 발끝에 동그란 신발 */
+    var armY = h / 2 - 1.3;
     var armFill = rowFill(totalRows - 1);
-    var arms = '<rect x="-2.6" y="' + armY + '" width="3.2" height="2.2" rx="1.1" fill="' + armFill + '" opacity="0.95"/>' +
-      '<rect x="' + (w - 0.6) + '" y="' + armY + '" width="3.2" height="2.2" rx="1.1" fill="' + armFill + '" opacity="0.95"/>';
-    var legs = '<rect x="' + (w * 0.22) + '" y="' + (h - 0.4) + '" width="2.4" height="3.4" rx="1.1" fill="#4b4b63" opacity="0.55"/>' +
-      '<rect x="' + (w * 0.68) + '" y="' + (h - 0.4) + '" width="2.4" height="3.4" rx="1.1" fill="#4b4b63" opacity="0.55"/>';
+    var armEdge = nbShade(armFill, -0.24);
+    var arms = '<rect x="-3.6" y="' + armY + '" width="5" height="2.6" rx="1.3" fill="' + armFill + '"/>' +
+      '<circle cx="-3.6" cy="' + (armY + 1.3) + '" r="1.9" fill="' + armFill + '" stroke="' + armEdge + '" stroke-width="0.5"/>' +
+      '<rect x="' + (w - 1.4) + '" y="' + armY + '" width="5" height="2.6" rx="1.3" fill="' + armFill + '"/>' +
+      '<circle cx="' + (w + 3.6) + '" cy="' + (armY + 1.3) + '" r="1.9" fill="' + armFill + '" stroke="' + armEdge + '" stroke-width="0.5"/>';
+    var left = '<rect x="' + (w * 0.26) + '" y="' + (h - 1) + '" width="2.6" height="3.6" rx="1.3" fill="#55536e" opacity="0.72"/>' +
+      '<ellipse cx="' + (w * 0.26 + 1.3) + '" cy="' + (h + 3.1) + '" rx="2.6" ry="1.5" fill="#3b3a4e"/>';
+    var right = '<rect x="' + (w * 0.74 - 2.6) + '" y="' + (h - 1) + '" width="2.6" height="3.6" rx="1.3" fill="#55536e" opacity="0.72"/>' +
+      '<ellipse cx="' + (w * 0.74 - 1.3) + '" cy="' + (h + 3.1) + '" rx="2.6" ry="1.5" fill="#3b3a4e"/>';
+    var legs = left + right;
 
-    return '<svg viewBox="-9 -16 ' + (w + 26) + ' ' + (h + 28) + '" width="100%" height="100%" ' +
-      'preserveAspectRatio="xMidYMid meet" role="img" aria-label="' + (isKo() ? '넘버블럭스 ' : 'Numberblocks ') + n + '" focusable="false">' +
-      legs + arms + body + nbFace(fk, faceX, faceY) + acc + '</svg>';
+    return {
+      n: n, w: w, h: h, vb: '-9 -16 ' + (w + 26) + ' ' + (h + 28),
+      inner: legs + arms + body + nbFace(fk, faceX, faceY, w) + acc
+    };
+  }
+
+  function nbSVG(n) {
+    var p = nbBuild(n);
+    return '<svg viewBox="' + p.vb + '" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" role="img" ' +
+      'aria-label="' + (isKo() ? '넘버블럭스 ' : 'Numberblocks ') + p.n + '" focusable="false">' + p.inner + '</svg>';
+  }
+
+  /* 다른 그림(시계 판) 안에 원하는 크기로 캐릭터를 앉혀요 — 발끝이 groundY 에 닿게 */
+  function nbDraw(n, cx, groundY, cell, cls, tilt) {
+    var p = nbBuild(n, { simple: true });
+    var s = cell / 12;
+    var W = (p.w + 26) * s, H = (p.h + 28) * s;
+    var x = cx - (9 + p.w / 2) * s;
+    var y = groundY - (16 + p.h) * s;
+    return '<g class="' + (cls || '') + '"><g' +
+      (tilt ? ' transform="rotate(' + tilt + ' ' + cx + ' ' + groundY + ')"' : '') + '>' +
+      '<svg x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + W.toFixed(2) + '" height="' + H.toFixed(2) +
+      '" viewBox="' + p.vb + '" preserveAspectRatio="xMidYMid meet">' + p.inner + '</svg></g></g>';
+  }
+
+  /* 색을 밝게(양수)·어둡게(음수) */
+  function nbShade(hex, amt) {
+    var h = String(hex || '#cccccc').replace('#', '');
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    if (isNaN(r) || isNaN(g) || isNaN(b)) return '#cccccc';
+    if (amt >= 0) { r += (255 - r) * amt; g += (255 - g) * amt; b += (255 - b) * amt; }
+    else { r *= (1 + amt); g *= (1 + amt); b *= (1 + amt); }
+    function f(v) { v = Math.max(0, Math.min(255, Math.round(v))).toString(16); return v.length < 2 ? '0' + v : v; }
+    return '#' + f(r) + f(g) + f(b);
   }
 
   /* ============================================================
@@ -16699,18 +16798,175 @@ function iconSVG(key) {
   }
 
   /* ============================================================
+     📷 내 사진 — 이 기기에만 (IndexedDB)
+     · 넘버블럭스 피규어·그림 사진을 시계 판과 도감 카드에 끼워 넣어요
+     · GitHub·Firebase 로는 올라가지 않고, 폰 브라우저 안에만 저장돼요
+  ============================================================ */
+  var PHOTO_DB = 'seohan-photos', PHOTO_STORE = 'pics';
+  var PHOTOS = {};            /* key → dataURL (불러온 것만) */
+  var PHOTO_NONE = {};        /* key → true (사진 없음 확인) */
+  var PHOTO_BUSY = {};        /* key → true (불러오는 중) */
+  var PHOTO_DB_P = null, PHOTO_LATER_TO = null;
+
+  function photoDbOpen() {
+    if (PHOTO_DB_P) return PHOTO_DB_P;
+    PHOTO_DB_P = new Promise(function (resolve, reject) {
+      try {
+        if (!window.indexedDB) { reject(new Error('no-idb')); return; }
+        var rq = indexedDB.open(PHOTO_DB, 1);
+        rq.onupgradeneeded = function () { try { rq.result.createObjectStore(PHOTO_STORE); } catch (e) {} };
+        rq.onsuccess = function () { resolve(rq.result); };
+        rq.onerror = function () { reject(rq.error || new Error('idb')); };
+      } catch (e) { reject(e); }
+    });
+    return PHOTO_DB_P;
+  }
+  function photoGet(key) {
+    return photoDbOpen().then(function (db) {
+      return new Promise(function (resolve) {
+        try {
+          var rq = db.transaction(PHOTO_STORE, 'readonly').objectStore(PHOTO_STORE).get(key);
+          rq.onsuccess = function () { resolve(rq.result || null); };
+          rq.onerror = function () { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    }).catch(function () { return null; });
+  }
+  function photoPut(key, url) {
+    return photoDbOpen().then(function (db) {
+      return new Promise(function (resolve, reject) {
+        var rq = db.transaction(PHOTO_STORE, 'readwrite').objectStore(PHOTO_STORE).put(url, key);
+        rq.onsuccess = function () { resolve(url); };
+        rq.onerror = function () { reject(rq.error || new Error('put')); };
+      });
+    });
+  }
+  function photoDel(key) {
+    return photoDbOpen().then(function (db) {
+      return new Promise(function (resolve) {
+        try {
+          var rq = db.transaction(PHOTO_STORE, 'readwrite').objectStore(PHOTO_STORE).delete(key);
+          rq.onsuccess = function () { resolve(true); };
+          rq.onerror = function () { resolve(false); };
+        } catch (e) { resolve(false); }
+      });
+    }).catch(function () { return false; });
+  }
+
+  /* 저장된 사진이 있으면 한 번 불러서 화면에 반영해요 */
+  function photoEnsure(key) {
+    if (PHOTOS[key] !== undefined || PHOTO_NONE[key] || PHOTO_BUSY[key]) return;
+    PHOTO_BUSY[key] = 1;
+    photoGet(key).then(function (v) {
+      delete PHOTO_BUSY[key];
+      if (v) PHOTOS[key] = v; else PHOTO_NONE[key] = true;
+      photoLater();
+    });
+  }
+  function photoLater() {
+    if (PHOTO_LATER_TO) return;
+    PHOTO_LATER_TO = setTimeout(function () {
+      PHOTO_LATER_TO = null;
+      photoApplyAll();
+    }, 70);
+  }
+  function photoApplyAll() {
+    photoBarState();
+    if (!dexModalHidden()) renderDexGrid();
+    var det = $('dexDetail');
+    if (det && !det.hidden && det.getAttribute('data-n')) {
+      var dn = Number(det.getAttribute('data-n'));
+      var want = PHOTOS['dex-' + dn] || '';
+      var has = det.querySelector('.dex-photo');
+      if ((want && !has) || (!want && has)) openDexDetail(dn, { speak: false });
+    }
+    if (PHOTOS['clock']) rebuildClockFaces();
+  }
+  function photoBarState() {
+    var b = $('btnClockPhotoDel');
+    if (b) b.hidden = !PHOTOS['clock'];
+  }
+
+  /* 휴대폰 사진을 고르면 640px 이하로 줄여 JPEG 로만 저장해요 */
+  function photoShrink(file) {
+    return new Promise(function (resolve) {
+      try {
+        var fr = new FileReader();
+        fr.onload = function () {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+              if (!w || !h) { resolve(null); return; }
+              var k = Math.min(1, 640 / Math.max(w, h));
+              var cw = Math.max(1, Math.round(w * k)), ch = Math.max(1, Math.round(h * k));
+              var cv = document.createElement('canvas');
+              cv.width = cw; cv.height = ch;
+              var cx = cv.getContext('2d');
+              cx.fillStyle = '#ffffff'; cx.fillRect(0, 0, cw, ch);
+              cx.drawImage(img, 0, 0, cw, ch);
+              resolve(cv.toDataURL('image/jpeg', 0.86) || null);
+            } catch (e) { resolve(null); }
+          };
+          img.onerror = function () { resolve(null); };
+          img.src = String(fr.result || '');
+        };
+        fr.onerror = function () { resolve(null); };
+        fr.readAsDataURL(file);
+      } catch (e) { resolve(null); }
+    });
+  }
+
+  function photoPick(key) {
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.setAttribute('aria-hidden', 'true');
+    inp.style.cssText = 'position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';
+    document.body.appendChild(inp);
+    inp.addEventListener('change', function () {
+      var f = inp.files && inp.files[0];
+      setTimeout(function () { try { document.body.removeChild(inp); } catch (e) {} }, 0);
+      if (!f) return;
+      photoShrink(f).then(function (url) {
+        if (!url) throw new Error('img');
+        return photoPut(key, url);
+      }).then(function (url) {
+        PHOTOS[key] = url;
+        delete PHOTO_NONE[key];
+        if (key === 'clock') { rebuildClockFaces(); photoBarState(); }
+        else photoApplyAll();
+        toast(L('toastPhotoSaved'));
+      }).catch(function () {
+        toast(L('toastPhotoFail'));
+      });
+    });
+    inp.click();
+  }
+
+  function photoRemove(key) {
+    delete PHOTOS[key];
+    PHOTO_NONE[key] = true;
+    photoDel(key);
+    if (key === 'clock') { rebuildClockFaces(); photoBarState(); }
+    else photoApplyAll();
+    toast(L('toastPhotoDel'));
+  }
+
+  /* ============================================================
      🕐 바늘시계 (시간 공부용)
      · 헤더 미니 시계 + 누르면 크게 보는 모달 시계가 같은 tick() 으로 움직여요
      · 숫자 1~12 큰 글씨, 5분 눈금·1분 눈금
      · 시침(짧고 굵게 빨강) / 분침(길고 파랑) / 초침(가늘게 분홍)
   ============================================================ */
-  var CLOCK_FACE = null;
+  var CLOCK_FACE = null;               /* (예전 이름 — 아래 CLOCK_FACES 로 미니·큰 판을 따로 캐시해요) */
+  var CLOCK_FACES = { mini: '', big: '' };
 
-  /* v5.9.0 — 5세 학습용 시계 판
+  /* v5.9.1 — 5세 학습용 시계 판 + 넘버블럭스 친구들
      · 바깥 링: 크림색(#FFF6D6) 바탕에 1~12 를 12가지 색 원형 배지 안에 크게
      · 안쪽 링: 60분 눈금을 5분 구간마다 다른 무지개색 (5분 눈금 굵고 길게 · 1분 눈금 가늘게)
      · 눈금 바깥쪽에 작은 분 숫자 5·10…55·60
-     · 캐릭터·로고는 쓰지 않습니다(모양은 원·선·숫자뿐). */
+     · 큰 시계 6시 위 빈자리에 넘버블럭스 1·2·3 이 나란히 서 있어요 (사진을 넣으면 그 자리에 사진) */
   var CLOCK_RING_COLORS = ['#EF4444', '#F97316', '#EAB308', '#84CC16', '#22C55E', '#14B8A6',
     '#06B6D4', '#3B82F6', '#6366F1', '#8B5CF6', '#D946EF', '#EC4899'];
   var CLOCK_BADGE_R = 6.8;       /* 배지 반지름 → 지름 13.6 (viewBox 단위) */
@@ -16720,12 +16976,42 @@ function iconSVG(key) {
   var CLOCK_TICK_IN5 = 22.4;     /* 5분 눈금 안쪽 끝(길게) */
   var CLOCK_TICK_IN1 = 25.4;     /* 1분 눈금 안쪽 끝(가늘고 짧게) */
 
-  function clockFaceSVG() {
-    if (CLOCK_FACE) return CLOCK_FACE;
+  /* v5.9.1 — 6시 배지 위 빈자리에 서는 친구들 (1·2·3) */
+  var CLOCK_CAST = [
+    { n: 1, cx: 40.4, cell: 5.8, tilt: -6 },
+    { n: 2, cx: 50, cell: 5.8, tilt: 0 },
+    { n: 3, cx: 59.6, cell: 5.8, tilt: 6 }
+  ];
+  function clockCastSVG() {
+    var out = '', i, c, groundY = 73.2;
+    for (i = 0; i < CLOCK_CAST.length; i++) {
+      c = CLOCK_CAST[i];
+      out += '<ellipse cx="' + c.cx + '" cy="' + (groundY + 0.5) + '" rx="' + (c.cell * 0.62).toFixed(2) +
+        '" ry="1.1" fill="#2a2a3c" opacity="0.12"/>';
+    }
+    for (i = 0; i < CLOCK_CAST.length; i++) {
+      c = CLOCK_CAST[i];
+      out += nbDraw(c.n, c.cx, groundY, c.cell, 'cl-kid', c.tilt);
+    }
+    return '<g class="cl-cast">' + out + '</g>';
+  }
+
+  function clockFaceSVG(mini) {
+    var key = mini ? 'mini' : 'big';
+    if (CLOCK_FACES[key]) return CLOCK_FACES[key];
     /* 바탕: 크림색 바깥 링 + 흰 안쪽 판 */
-    var s = '<circle cx="50" cy="50" r="49" fill="#FFF6D6" stroke="#EFE1B5" stroke-width="1.2"/>' +
+    var s = (mini ? '' : '<defs><clipPath id="clPhotoClip"><circle cx="50" cy="50" r="28.2"/></clipPath></defs>') +
+      '<circle cx="50" cy="50" r="49" fill="#FFF6D6" stroke="#EFE1B5" stroke-width="1.2"/>' +
       '<circle cx="50" cy="50" r="28.6" fill="#FFFFFF" stroke="#FFF0C4" stroke-width="0.9"/>';
     var i;
+    /* 큰 시계: 사진을 넣었으면 안쪽 판에 사진, 아니면 넘버블럭스 친구들 */
+    if (!mini && PHOTOS['clock']) {
+      s += '<image href="' + PHOTOS['clock'] + '" x="21.8" y="21.8" width="56.4" height="56.4" ' +
+        'preserveAspectRatio="xMidYMid slice" clip-path="url(#clPhotoClip)"/>' +
+        '<circle cx="50" cy="50" r="28.2" fill="#ffffff" opacity="0.16"/>';
+    } else if (!mini) {
+      s += clockCastSVG();
+    }
     /* 60분 눈금 — 5분 구간(5칸)마다 다른 무지개색 */
     for (i = 0; i < 60; i++) {
       var five = i % 5 === 0;
@@ -16754,7 +17040,7 @@ function iconSVG(key) {
         ' fill="' + CLOCK_RING_COLORS[i - 1] + '"/>' +
         '<text class="cl-h-num" x="' + bx.toFixed(2) + '" y="' + by.toFixed(2) + '" dy="0.35em" text-anchor="middle">' + i + '</text>';
     }
-    CLOCK_FACE = s;
+    CLOCK_FACES[key] = s;
     return s;
   }
 
@@ -16766,13 +17052,23 @@ function iconSVG(key) {
     '<circle class="cl-pin2" cx="50" cy="50" r="4.6"/>' +
     '<circle class="cl-pin" cx="50" cy="50" r="2.4"/>';
 
-  function buildClockFaces() {
-    ['analogClock', 'clockBig'].forEach(function (id) {
-      var svg = $(id);
-      if (!svg || svg.getAttribute('data-built') === '1') return;
-      svg.innerHTML = clockFaceSVG() + CLOCK_HANDS;
-      svg.setAttribute('data-built', '1');
-    });
+  function buildClockFaces(force) {
+    var mini = $('analogClock'), big = $('clockBig');
+    if (mini && (force || mini.getAttribute('data-built') !== '1')) {
+      mini.innerHTML = clockFaceSVG(true) + CLOCK_HANDS;
+      mini.setAttribute('data-built', '1');
+    }
+    if (big && (force || big.getAttribute('data-built') !== '1')) {
+      big.innerHTML = clockFaceSVG(false) + CLOCK_HANDS;
+      big.setAttribute('data-built', '1');
+    }
+  }
+  /* 사진을 넣거나 지웠을 때 시계 판을 다시 그려요 */
+  function rebuildClockFaces() {
+    CLOCK_FACES.mini = '';
+    CLOCK_FACES.big = '';
+    buildClockFaces(true);
+    renderAnalogClock(new Date());
   }
 
   function clockHourKo(h) {
@@ -16835,6 +17131,8 @@ function iconSVG(key) {
     var modal = $('clockModal');
     if (!modal) return;
     buildClockFaces();
+    photoEnsure('clock');
+    photoBarState();
     renderAnalogClock(new Date());
     modal.hidden = false;
     document.documentElement.classList.add('modal-open');
@@ -21188,9 +21486,16 @@ function iconSVG(key) {
       tile.setAttribute('data-n', String(n));
       tile.setAttribute('aria-label', has ? (dx('넘버블럭스 ', 'Numberblock ') + n + ' ' + it.en) : dx('아직 모으지 못한 넘버블럭스', 'Locked Numberblock'));
       tile.style.setProperty('--tint', it.c);
+      var pkey = 'dex-' + n;
+      var dph = PHOTOS[pkey];
       var pic = document.createElement('span');
       pic.className = 'dex-pic';
-      pic.innerHTML = dexSVG(n);
+      if (dph) {
+        pic.innerHTML = '<img class="dex-photo" alt="" src="' + dph + '">';
+      } else {
+        pic.innerHTML = dexSVG(n);
+        photoEnsure(pkey);
+      }
       var num = document.createElement('span');
       num.className = 'dex-num';
       num.textContent = String(n);
@@ -21200,6 +21505,17 @@ function iconSVG(key) {
       tile.appendChild(pic);
       tile.appendChild(num);
       tile.appendChild(name);
+      if (has) {
+        var cam = document.createElement('span');
+        cam.className = 'dex-cam';
+        cam.setAttribute('data-photo-for', String(n));
+        cam.setAttribute('role', 'button');
+        cam.setAttribute('tabindex', '0');
+        cam.setAttribute('aria-label', L('dexPhotoAria'));
+        cam.setAttribute('title', L('dexPhotoAria'));
+        cam.textContent = '📷';
+        tile.appendChild(cam);
+      }
       grid.appendChild(tile);
     }
     var cnt = $('dexCount');
@@ -21250,10 +21566,13 @@ function iconSVG(key) {
     renderDexPill();
     box.hidden = false;
     box.innerHTML = '';
+    box.setAttribute('data-n', String(n));
     var pic = document.createElement('div');
     pic.className = 'dex-detail-pic';
     pic.style.setProperty('--tint', it.c);
-    pic.innerHTML = dexSVG(n);
+    var dph = PHOTOS['dex-' + n];
+    if (dph) pic.innerHTML = '<img class="dex-photo" alt="" src="' + dph + '">';
+    else { pic.innerHTML = dexSVG(n); photoEnsure('dex-' + n); }
     var body = document.createElement('div');
     body.className = 'dex-detail-body';
     var h = document.createElement('h3');
@@ -21282,11 +21601,27 @@ function iconSVG(key) {
     bKo.addEventListener('click', function () { speakKorean(it.line); });
     row.appendChild(bEn);
     row.appendChild(bKo);
+    var prow = document.createElement('div');
+    prow.className = 'dex-detail-btns';
+    var bAdd = document.createElement('button');
+    bAdd.type = 'button';
+    bAdd.className = 'ghost-btn';
+    bAdd.textContent = L('dexPhotoAdd');
+    bAdd.addEventListener('click', function () { photoPick('dex-' + n); });
+    var bDel = document.createElement('button');
+    bDel.type = 'button';
+    bDel.className = 'ghost-btn';
+    bDel.textContent = L('dexPhotoDel');
+    bDel.hidden = !dph;
+    bDel.addEventListener('click', function () { photoRemove('dex-' + n); });
+    prow.appendChild(bAdd);
+    prow.appendChild(bDel);
     body.appendChild(h);
     body.appendChild(ko);
     if (!facts.hidden) body.appendChild(facts);
     body.appendChild(intro);
     body.appendChild(row);
+    body.appendChild(prow);
     box.appendChild(pic);
     box.appendChild(body);
     box.setAttribute('aria-live', 'polite');
@@ -21317,6 +21652,13 @@ function iconSVG(key) {
     var grid = $('dexGrid');
     if (grid) {
       grid.addEventListener('click', function (e) {
+        var cam = e.target.closest ? e.target.closest('[data-photo-for]') : null;
+        if (cam) {
+          e.preventDefault();
+          e.stopPropagation();
+          photoPick('dex-' + cam.getAttribute('data-photo-for'));
+          return;
+        }
         var tile = e.target.closest ? e.target.closest('.dex-tile') : null;
         if (!tile) return;
         var n = Number(tile.getAttribute('data-n'));
@@ -21327,6 +21669,14 @@ function iconSVG(key) {
         }
         openDexDetail(n);
         beep('stamp');
+      });
+      grid.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        var cam = e.target.closest ? e.target.closest('[data-photo-for]') : null;
+        if (!cam) return;
+        e.preventDefault();
+        e.stopPropagation();
+        photoPick('dex-' + cam.getAttribute('data-photo-for'));
       });
     }
     var secs = $('dexSections');
@@ -22489,6 +22839,8 @@ function iconSVG(key) {
     if (qs) qs.addEventListener('click', function () { openSettings({ focusSight: true }); });
     if ($('btnClock')) $('btnClock').addEventListener('click', openClock);
     if ($('btnClockSay')) $('btnClockSay').addEventListener('click', sayClockTime);
+    if ($('btnClockPhoto')) $('btnClockPhoto').addEventListener('click', function () { photoPick('clock'); });
+    if ($('btnClockPhotoDel')) $('btnClockPhotoDel').addEventListener('click', function () { photoRemove('clock'); });
     document.querySelectorAll('[data-clock-close]').forEach(function (el) {
       el.addEventListener('click', closeClock);
     });
@@ -22712,6 +23064,8 @@ function iconSVG(key) {
     bindEvents();
     updateWakeUI();
     updateKeepAliveUI();
+    photoEnsure('clock');
+    photoBarState();
     if ($('appVer')) {
       $('appVer').textContent = 'v' + APP_VERSION;
       $('appVer').title = dx('앱 버전 ', 'App version ') + APP_VERSION + ' · ' + APP_BUILT;

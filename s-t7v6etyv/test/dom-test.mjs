@@ -26,13 +26,19 @@ const iData = HTML.indexOf('./speaking/speaking.data.js');
 const iJs = HTML.indexOf('./speaking/speaking.js');
 t.ok('순서 css → data → js', iCss > 0 && iCss < iData && iData < iJs);
 t.ok('</body> 바로 앞에 들어감(맨 끝)', HTML.lastIndexOf('</body>') - iJs < 300, 'gap=' + (HTML.lastIndexOf('</body>') - iJs));
-t.ok('앱 버전 v5.8.1', HTML.indexOf("APP_VERSION = '5.8.1'") >= 0);
+t.ok('앱 버전 v5.9.1', HTML.indexOf("APP_VERSION = '5.9.1'") >= 0);
 t.ok('모듈 버전 0.2.0', HTML.indexOf("VERSION = '0.2.0'") < 0, '모듈은 파일 분리');
-/* 🕐 시계 — 분침을 더 길게, 시 숫자 바깥에 작은 분 숫자(00~55) */
+/* 🕐 시계 — 12색 숫자 배지 + 무지개 60분 눈금 + 캐릭터 */
 t.ok('시계 분 숫자 CSS', HTML.indexOf('.analog-svg .cl-min-num') > 0);
-t.ok('분침 길이 y2=16 (시침 26보다 길게)', HTML.indexOf('class="cl-min" x1="50" y1="52" x2="50" y2="16"') > 0);
-t.ok('분 숫자 12개 생성 코드', HTML.indexOf("'cl-min-num'") > 0 && HTML.indexOf('i * 5 < 10') > 0);
+t.ok('분침 길이 y2=14 (눈금 끝까지)', HTML.indexOf('class="cl-min" x1="50" y1="52" x2="50" y2="14"') > 0);
+t.ok('분 숫자 12개 생성 코드', HTML.indexOf("'cl-min-num'") > 0 && HTML.indexOf("i === 0 ? '60'") > 0);
 t.ok('헤더 미니 시계는 분 숫자 숨김', HTML.indexOf('#analogClock .cl-min-num{display:none}') > 0);
+/* v5.9.1 — 시계 판 넘버블럭스 캐릭터 + 📷 내 사진(IndexedDB) */
+t.ok('시계 판 캐릭터(CLOCK_CAST)', HTML.indexOf('var CLOCK_CAST = [') > 0);
+t.ok('미니 시계는 캐릭터 숨김', HTML.indexOf('#analogClock .cl-cast{display:none}') > 0);
+t.ok('캐릭터 그리는 nbDraw', HTML.indexOf('function nbDraw(n, cx, groundY, cell, cls, tilt)') > 0);
+t.ok('사진 저장소는 IndexedDB(seohan-photos)', HTML.indexOf("var PHOTO_DB = 'seohan-photos'") > 0);
+t.ok('사진은 Firebase/state에 안 들어감', HTML.indexOf('PHOTOS[') > 0 && HTML.indexOf('cloudPhoto') < 0);
 
 /* ------------------------------------------------------------
    2. jsdom 에서 앱 띄우기
@@ -66,7 +72,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(
 /* ------------------------------------------------------------
    3. 기존 기능이 그대로인지
 ------------------------------------------------------------ */
-t.ok('앱이 그대로 뜸(v5.8.1)', !!APP && APP.version === '5.8.1', APP && APP.version);
+t.ok('앱이 그대로 뜸(v5.9.1)', !!APP && APP.version === '5.9.1', APP && APP.version);
 t.ok('기존 탭 3개 그대로', d.querySelectorAll('#weekdayTabbar .tab-btn').length === 3);
 t.ok('Sight Words 단어 목록 그대로(15단어)', APP.sight.list().length >= 15, String(APP.sight.list().length));
 t.ok('단어 놀이 판이 그대로 그려짐', d.querySelectorAll('#sightOptions .opt-btn').length === 4);
