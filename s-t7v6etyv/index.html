@@ -82,15 +82,20 @@ ul{padding:0; list-style:none}
   display:grid; place-items:center; -webkit-tap-highlight-color:transparent;
 }
 .analog-btn:active{transform:translateY(2px); box-shadow:0 1px 0 rgba(42,42,60,.08)}
+/* v5.9.0 — 색깔 원형 숫자 배지 + 무지개 60분 눈금 (5세 학습용) */
 .analog-svg{width:100%; height:100%; display:block}
-.analog-svg .cl-hour{stroke:#ef4444; stroke-width:7; stroke-linecap:round}
-.analog-svg .cl-min{stroke:#2563eb; stroke-width:4.4; stroke-linecap:round}
-.analog-svg .cl-sec{stroke:#f472b6; stroke-width:1.4; stroke-linecap:round}
+.analog-svg .cl-hour{stroke:#ef4444; stroke-width:7.2; stroke-linecap:round}
+.analog-svg .cl-min{stroke:#2563eb; stroke-width:4.2; stroke-linecap:round}
+.analog-svg .cl-sec{stroke:#f472b6; stroke-width:1.1; stroke-linecap:round; opacity:.75}
 .analog-svg .cl-pin{fill:#2a2a3c}
-.analog-svg .cl-pin2{fill:#fff}
-.analog-svg text{font-family:var(--font); font-size:11.5px; font-weight:900; fill:#2a2a3c}
-.analog-svg .cl-min-num{font-size:5.2px; font-weight:800; fill:#2563eb}
+.analog-svg .cl-pin2{fill:#ffffff; stroke:#2a2a3c; stroke-width:1.1}
+.analog-svg text{font-family:var(--font); font-weight:900; fill:#2a2a3c}
+.analog-svg .cl-h-num{font-size:9px; fill:#ffffff}
+.analog-svg .cl-min-num{font-size:4.6px; font-weight:800; fill:#5b5670}
 #analogClock .cl-min-num{display:none}   /* 헤더 미니 시계는 작아서 분 숫자를 숨겨요 */
+#analogClock .cl-tick-1{display:none}    /* 헤더 미니 시계는 1분 눈금도 숨겨요 */
+#analogClock .cl-badge{display:none}     /* 헤더 미니 시계는 배지가 3~4px 라 숫자만 크게 보여 줍니다 */
+#analogClock .cl-h-num{font-size:11.5px; fill:#2a2a3c}#analogClock .cl-min-num{display:none}   /* 헤더 미니 시계는 작아서 분 숫자를 숨겨요 */
 .icon-btn{
   width:3rem; height:3rem; border-radius:16px; border:none; cursor:pointer;
   background:#fff; color:var(--ink); display:grid; place-items:center;
@@ -2788,7 +2793,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
         <span class="leg min"><i aria-hidden="true"></i><span data-i18n="clockLegMin">분침 · 길고 파랑</span></span>
       </div>
       <button class="primary-btn" id="btnClockSay" type="button" data-i18n="clockSay">🔊 지금 시각 읽어 줘</button>
-      <p class="hint" id="clockHint" data-i18n="clockHint">짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 파란 숫자가 ‘분’이에요.</p>
+      <p class="hint" id="clockHint" data-i18n="clockHint">짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 숫자가 ‘분’이에요.</p>
     </div>
   </div>
 </div>
@@ -14372,7 +14377,7 @@ function iconSVG(key) {
   ============================================================ */
   var STORAGE_KEY = 'seohan-numberblocks-routine-v1';
   var STORAGE_VERSION = 7;            /* v7: 📖 북클럽 책 읽기 — 방과 후 숙제 6개 */
-  var APP_VERSION = '5.8.1';          /* v5.8.1: 🕐 시계 — 분침 더 길게 + 작은 파란 분 숫자(00~55) */
+  var APP_VERSION = '5.9.0';          /* v5.9.0: 🕐 시계 — 12색 원형 숫자 배지 + 무지개 60분 눈금 (2026-12-01) */
   var APP_BUILT = '2026-12-01';
   var CELEBRATE_UNDO_MS = 10000;      /* 전체 완료 후 10초 안에 취소하면 축하·도감 해금을 되돌려요 */
   var UNDO_TTL = 90 * 1000;           /* 방금 취소한 체크는 90초 동안 원격 상태보다 우선해요 */
@@ -14657,7 +14662,7 @@ function iconSVG(key) {
       clockOpenAria: '시계 크게 보기',
       clockAria: '바늘시계',
       clockTitle: '🕐 시계 놀이',
-      clockHint: '짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 파란 숫자가 ‘분’이에요.',
+      clockHint: '짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 숫자가 ‘분’이에요.',
       clockLegHour: '시침 · 짧고 빨강',
       clockLegMin: '분침 · 길고 파랑',
       clockSay: '🔊 지금 시각 읽어 줘',
@@ -15006,7 +15011,7 @@ function iconSVG(key) {
       clockOpenAria: 'Open the big clock',
       clockAria: 'Analog clock',
       clockTitle: '🕐 Clock Play',
-      clockHint: 'The short red hand points to the big hour number; the long blue hand points to the small blue minute number.',
+      clockHint: 'The short red hand points to the big hour number; the long blue hand points to the small minute number.',
       clockLegHour: 'Hour · short & red',
       clockLegMin: 'Minute · long & blue',
       clockSay: '🔊 Read the time to me',
@@ -16701,42 +16706,65 @@ function iconSVG(key) {
   ============================================================ */
   var CLOCK_FACE = null;
 
+  /* v5.9.0 — 5세 학습용 시계 판
+     · 바깥 링: 크림색(#FFF6D6) 바탕에 1~12 를 12가지 색 원형 배지 안에 크게
+     · 안쪽 링: 60분 눈금을 5분 구간마다 다른 무지개색 (5분 눈금 굵고 길게 · 1분 눈금 가늘게)
+     · 눈금 바깥쪽에 작은 분 숫자 5·10…55·60
+     · 캐릭터·로고는 쓰지 않습니다(모양은 원·선·숫자뿐). */
+  var CLOCK_RING_COLORS = ['#EF4444', '#F97316', '#EAB308', '#84CC16', '#22C55E', '#14B8A6',
+    '#06B6D4', '#3B82F6', '#6366F1', '#8B5CF6', '#D946EF', '#EC4899'];
+  var CLOCK_BADGE_R = 6.8;       /* 배지 반지름 → 지름 13.6 (viewBox 단위) */
+  var CLOCK_BADGE_RING = 41;     /* 배지 중심이 놓이는 반지름 */
+  var CLOCK_MINNUM_R = 31.6;     /* 분 숫자 중심 반지름 */
+  var CLOCK_TICK_OUT = 28;       /* 눈금 바깥 끝 */
+  var CLOCK_TICK_IN5 = 22.4;     /* 5분 눈금 안쪽 끝(길게) */
+  var CLOCK_TICK_IN1 = 25.4;     /* 1분 눈금 안쪽 끝(가늘고 짧게) */
+
   function clockFaceSVG() {
     if (CLOCK_FACE) return CLOCK_FACE;
-    var s = '<circle cx="50" cy="50" r="48" fill="#fffdf9" stroke="#ece9f7" stroke-width="2"/>';
+    /* 바탕: 크림색 바깥 링 + 흰 안쪽 판 */
+    var s = '<circle cx="50" cy="50" r="49" fill="#FFF6D6" stroke="#EFE1B5" stroke-width="1.2"/>' +
+      '<circle cx="50" cy="50" r="28.6" fill="#FFFFFF" stroke="#FFF0C4" stroke-width="0.9"/>';
     var i;
+    /* 60분 눈금 — 5분 구간(5칸)마다 다른 무지개색 */
     for (i = 0; i < 60; i++) {
       var five = i % 5 === 0;
-      /* 50 이 중심이라 위쪽(12시 방향) 눈금은 y = 50 - 반지름 */
-      var yIn = five ? 7 : 4.6, yOut = 3;
-      s += '<line x1="50" y1="' + yIn + '" x2="50" y2="' + yOut + '" transform="rotate(' +
-        (i * 6) + ' 50 50)" stroke="' + (five ? '#7d76a8' : '#d6d1e6') +
-        '" stroke-width="' + (five ? 2.4 : 1.1) + '" stroke-linecap="round"/>';
+      var seg = Math.floor(i / 5);
+      s += '<line class="cl-tick ' + (five ? 'cl-tick-5' : 'cl-tick-1') + '"' +
+        ' x1="50" y1="' + (50 - CLOCK_TICK_OUT) + '" x2="50" y2="' + (50 - (five ? CLOCK_TICK_IN5 : CLOCK_TICK_IN1)) + '"' +
+        ' transform="rotate(' + (i * 6) + ' 50 50)"' +
+        ' stroke="' + CLOCK_RING_COLORS[seg] + '"' +
+        ' stroke-width="' + (five ? 1.7 : 0.7) + '" stroke-linecap="round"' +
+        (five ? '' : ' opacity="0.75"') + '/>';
     }
-    for (i = 1; i <= 12; i++) {
-      var a = i * 30 * Math.PI / 180;
-      var x = 50 + 30.5 * Math.sin(a);
-      var y = 50 - 30.5 * Math.cos(a);
-      s += '<text x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" dy="0.35em" text-anchor="middle">' + i + '</text>';
-    }
-    /* 분 숫자(00·05·…·55) — 시 숫자 바깥쪽에 작게, 분침과 같은 파랑 */
+    /* 작은 분 숫자 5·10…55·60 — 눈금 바깥쪽 */
     for (i = 0; i < 12; i++) {
       var am = i * 30 * Math.PI / 180;
-      var mx = 50 + 40 * Math.sin(am);
-      var my = 50 - 40 * Math.cos(am);
+      var mx = 50 + CLOCK_MINNUM_R * Math.sin(am);
+      var my = 50 - CLOCK_MINNUM_R * Math.cos(am);
       s += '<text class="cl-min-num" x="' + mx.toFixed(2) + '" y="' + my.toFixed(2) + '" dy="0.35em" text-anchor="middle">' +
-        (i * 5 < 10 ? '0' : '') + (i * 5) + '</text>';
+        (i === 0 ? '60' : String(i * 5)) + '</text>';
+    }
+    /* 시 숫자 1~12 — 12가지 서로 다른 색 원형 배지 안에 크게 */
+    for (i = 1; i <= 12; i++) {
+      var a = i * 30 * Math.PI / 180;
+      var bx = 50 + CLOCK_BADGE_RING * Math.sin(a);
+      var by = 50 - CLOCK_BADGE_RING * Math.cos(a);
+      s += '<circle class="cl-badge" cx="' + bx.toFixed(2) + '" cy="' + by.toFixed(2) + '" r="' + CLOCK_BADGE_R + '"' +
+        ' fill="' + CLOCK_RING_COLORS[i - 1] + '"/>' +
+        '<text class="cl-h-num" x="' + bx.toFixed(2) + '" y="' + by.toFixed(2) + '" dy="0.35em" text-anchor="middle">' + i + '</text>';
     }
     CLOCK_FACE = s;
     return s;
   }
 
+  /* v5.9.0 — 짧고 굵은 시침(22) · 분 눈금 끝까지 닿는 긴 분침(36) · 가운데 둥근 마개 */
   var CLOCK_HANDS =
-    '<line class="cl-hour" x1="50" y1="52" x2="50" y2="26"/>' +
-    '<line class="cl-min" x1="50" y1="52" x2="50" y2="16"/>' +
-    '<line class="cl-sec" x1="50" y1="54" x2="50" y2="23"/>' +
-    '<circle class="cl-pin2" cx="50" cy="50" r="4.8"/>' +
-    '<circle class="cl-pin" cx="50" cy="50" r="2.3"/>';
+    '<line class="cl-hour" x1="50" y1="52" x2="50" y2="28"/>' +
+    '<line class="cl-min" x1="50" y1="52" x2="50" y2="14"/>' +
+    '<line class="cl-sec" x1="50" y1="52" x2="50" y2="30"/>' +
+    '<circle class="cl-pin2" cx="50" cy="50" r="4.6"/>' +
+    '<circle class="cl-pin" cx="50" cy="50" r="2.4"/>';
 
   function buildClockFaces() {
     ['analogClock', 'clockBig'].forEach(function (id) {
