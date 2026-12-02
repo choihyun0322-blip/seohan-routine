@@ -1086,7 +1086,7 @@ table.tbl tr.cx td{background:#FFFBF9}
 
     <section class="card" id="secPicks">
       <div class="card-h">
-        <h2><span class="secnum">3</span>🏷️ 하나Pick 혜택</h2>
+        <h2><span class="secnum">3</span>🏷️ 카드사 Pick 혜택</h2>
         <div class="right">
           <span class="chip line" id="pickChip">0개</span>
           <button class="btn ghost sm" id="btnPickPaste">📋 붙여넣기</button>
@@ -1102,7 +1102,7 @@ table.tbl tr.cx td{background:#FFFBF9}
       <div class="pickchips" id="pickFilters"></div>
       <div class="pickresult hidden" id="pickResult"></div>
       <div class="picklist" id="pickList"></div>
-      <div class="cnote" style="text-align:left">하나Pick은 하나카드 앱에서 받는 선택형 할인 쿠폰이에요 — 결제 전에 가맹점 이름만 검색해 보세요 · 카드사 앱 화면을 통째로 복사해 [📋 붙여넣기]하면 한 번에 담깁니다</div>
+      <div class="cnote" style="text-align:left">하나Pick은 하나카드 앱에서, KB 마이픽은 KB Pay에서 받는 선택형 할인 쿠폰이에요 — 결제 전에 가맹점 이름만 검색해 보세요 · 카드사 앱 화면을 통째로 복사해 [📋 붙여넣기]하면 한 번에 담깁니다</div>
     </section>
   </div>
 
@@ -1912,7 +1912,10 @@ function isOnnuriText(s) {
 }
 
 const RANK_LABEL = { 1: "1순위", 2: "2순위", 3: "3순위", 0: "기타" };
-const SEED_VERSION = 3;
+const SEED_VERSION = 4;
+
+/* 11월 기본 시드 Pick — 2026-11-30 으로 만료. 안 쓴 것만 정리하고 사용 완료 기록은 남긴다 */
+const OLD_PICK_SEED_IDS = ["p-speedmate", "p-lfmall", "p-goodprice"];
 
 /* 계좌·은행성 표기 — 카드 이름에 은행 브랜드가 있어도 이 표기가 있으면 카드가 아니라 계좌이체 */
 const ACCOUNT_HINT_RE = /계좌|이체|은행|통장|입출금|자동이체|대출|뱅크|ATM|출금|정기예금|적금|원리금/;
@@ -2301,14 +2304,45 @@ let uiTab = (function () {
   return "ledger";
 })();
 
+/* 2026-12 카드사 Pick 쿠폰 — 하나Pick 26건 + KB 마이픽 4건 (12-02 캡처 5장) */
 function seedPicks() {
+  const DONE = "선착순 · 완료";
+  const hana = (id, title, benefit, exp, note, keys) => ({ id: "p12-" + id, issuer: "하나Pick", title: title, benefit: benefit, exp: exp, keys: keys, note: note, used: false, usedAmount: 0 });
+  const kb = (id, title, benefit, exp, note, keys) => ({ id: "p12-" + id, issuer: "KB 마이픽", title: title, benefit: benefit, exp: exp, keys: keys, note: note, used: false, usedAmount: 0 });
+  const D = "2026-12-31";
   return [
-    { id: "p-speedmate", issuer: "하나Pick", title: "스피드메이트", benefit: "엔진오일 교환 + 차량정비 할인가",
-      exp: "2026-11-30", keys: ["엔진오일", "차량정비", "정비", "오일"], note: "선착순 · 캡처에 완료 표시", used: false, usedAmount: 0 },
-    { id: "p-lfmall", issuer: "하나Pick", title: "LF몰", benefit: "10% 할인 + 20만원 이상 결제 시 1만원 장바구니 쿠폰",
-      exp: "2026-11-30", keys: ["LF몰", "엘에프몰", "LF", "닥스", "라코스테", "쇼핑"], note: "캡처에 완료 표시", used: false, usedAmount: 0 },
-    { id: "p-goodprice", issuer: "하나Pick", title: "착한가격업소", benefit: "2,000원 청구할인",
-      exp: "2026-11-30", keys: ["착한가격", "착한가격업소", "외식", "식당"], note: "선착순 · 캡처에 완료 표시", used: false, usedAmount: 0 }
+    /* 하나Pick 26건 */
+    hana("kurly", "컬리", "최대 12,000원 혜택", D, DONE, ["컬리", "마켓컬리", "장보기", "식자재"]),
+    hana("speedmate", "스피드메이트", "엔진오일 교환 + 차량정비 할인가 제공", D, DONE, ["스피드메이트", "엔진오일", "차량정비", "정비", "오일"]),
+    hana("hdtravel-hotel", "더현대트래블 호텔", "호텔 18% 즉시할인", D, DONE, ["더현대트래블", "호텔", "숙소", "여행"]),
+    hana("hdtravel-pkg", "더현대트래블 해외패키지", "해외패키지 5만원 즉시 할인", D, DONE, ["더현대트래블", "해외패키지", "패키지", "여행", "항공"]),
+    hana("papajohns", "파파존스", "파파존스 35%할인", D, DONE, ["파파존스", "피자"]),
+    hana("hanaromart", "하나로마트", "5천원 청구할인", D, DONE, ["하나로마트", "농협", "마트", "장보기"]),
+    hana("fitcollabo", "핏콜라보", "매일 받아보는 프리미엄 혜택", "", "완료", ["핏콜라보", "운동", "헬스", "피트니스"]),
+    hana("chungyeon-move", "청연 (이사/입주청소)", "5% 청구할인", D, DONE, ["청연", "청소연구소", "청소", "이사청소", "입주청소"]),
+    hana("chungyeon-house", "청연 (가사청소)", "5% 청구할인", D, DONE, ["청연", "청소연구소", "청소", "가사청소"]),
+    hana("nobrand", "노브랜드", "3천원 청구할인", D, DONE, ["노브랜드", "이마트", "마트", "장보기"]),
+    hana("kream", "KREAM", "5천원 청구할인", D, DONE, ["KREAM", "크림", "스니커즈", "신발", "패션"]),
+    hana("pulmuone", "풀무원", "8천원 청구할인", D, DONE, ["풀무원", "식품", "장보기"]),
+    hana("pulmuone2", "#풀무원", "5천원 청구할인", D, DONE, ["풀무원", "#풀무원", "식품", "장보기"]),
+    hana("atopalm", "아토팜", "5천원 할인쿠폰", D, DONE, ["아토팜", "유아", "화장품", "스킨"]),
+    hana("seoroin", "설로인", "1만원 할인쿠폰", D, DONE, ["설로인", "소고기", "정육", "고기"]),
+    hana("lfmall", "LF몰", "10%할인+20만원 이상 결제시 1만원 장바구니 쿠폰", D, DONE, ["LF몰", "엘에프몰", "LF", "닥스", "라코스테", "쇼핑"]),
+    hana("gb-duty-depart", "경복궁면세점 인천공항 출국장 할인쿠폰", "$50이상 구매 시 14,000원 할인", D, DONE, ["경복궁면세점", "면세점", "인천공항", "출국장", "면세"]),
+    hana("gb-duty-arrive", "경복궁면세점 입국장 할인쿠폰", "담배 1보루 구매 시 7천원 할인", D, DONE, ["경복궁면세점", "면세점", "입국장", "담배", "면세"]),
+    hana("shinsegae-duty", "신세계면세점 쇼핑 혜택 2종", "쇼핑 혜택 2종", D, DONE, ["신세계면세점", "신세계", "면세점", "면세"]),
+    hana("usimsa", "유심사", "30%할인가에서 한번 더 30%", "", "완료", ["유심사", "유심", "eSIM", "데이터", "해외"]),
+    hana("twosome", "투썸플레이스", "3천원 청구할인", "2026-12-20", DONE, ["투썸", "투썸플레이스", "카페", "커피"]),
+    hana("city-duty", "시티면세점", "할인쿠폰 & 마스크팩 증정", "", "완료", ["시티면세점", "면세점", "마스크팩", "면세"]),
+    hana("vn-first", "베트남 첫 결제", "50% 적립쿠폰 (최대 5천 하나머니)", "", "완료", ["베트남", "해외결제", "첫결제", "하나머니", "적립"]),
+    hana("cn-first", "중국 첫 결제", "50% 적립쿠폰 (최대 5천 하나머니)", "", "완료", ["중국", "해외결제", "첫결제", "하나머니", "적립"]),
+    hana("jp-first", "일본 첫 결제", "50% 적립쿠폰 (최대 5천 하나머니)", "", "완료", ["일본", "해외결제", "첫결제", "하나머니", "적립"]),
+    hana("movv", "무브 (MOVV)", "인천공항 프라이빗밴 특가 (최대 32% 할인)", "", "완료", ["무브", "MOVV", "공항", "밴", "픽업", "인천공항"]),
+    /* KB 할인팩 4건 */
+    kb("kb-chungyeon", "청연", "10% 청구할인", D, "신청완료", ["청연", "청소연구소", "청소"]),
+    kb("kb-cu", "CU", "택배 500원 청구할인", D, "신청완료", ["CU", "씨유", "택배", "편의점"]),
+    kb("kb-hyundai", "현대백화점", "최대 30만원 청구할인", D, "미신청 · KB Pay 신청하기 필요", ["현대백화점", "백화점", "현대"]),
+    kb("kb-greenjacket", "그린재킷", "5천원 할인쿠폰", D, "미신청 · KB Pay 신청하기 필요", ["그린재킷", "패션", "의류", "쇼핑"])
   ];
 }
 
@@ -2351,6 +2385,18 @@ function migrateState(s, rawSeedVersion) {
   const keep = old.filter(c => c && c.id && OLD_SEED_IDS.indexOf(c.id) < 0 && seedIds.indexOf(c.id) < 0);
   s.cards = seeds.concat(keep);
   if (!Array.isArray(s.points) || !s.points.length) s.points = seedPoints();
+  /* Pick 쿠폰 시드: 담아 둔 Pick(직접 추가한 것·사용 완료한 옛 시드)은 그대로 두고 새 시드만 더한다 */
+  const oldPicks = Array.isArray(s.picks) ? s.picks : [];
+  const seen = {};
+  const keptPicks = [];
+  oldPicks.forEach(p => {
+    if (!p || !p.id || seen[p.id]) return;
+    /* 안 쓴 11월 기본 시드는 만료됐으니 정리 — 사용 완료한 것은 기록으로 남긴다 */
+    if (OLD_PICK_SEED_IDS.indexOf(p.id) >= 0 && !p.used) return;
+    seen[p.id] = true;
+    keptPicks.push(p);
+  });
+  s.picks = keptPicks.concat(seedPicks().filter(p => !seen[p.id]));
   s.seedVersion = SEED_VERSION;
   s.version = 3;
   return true;
@@ -10325,6 +10371,8 @@ function ingestInboxItem(v, key) {
    ============================================================ */
 function boot() {
   loadLocal();
+  /* 시드 마이그레이션 결과(새 Pick 쿠폰 등)를 이 기기에 바로 저장 — 서버 반영은 다음 수정 때 */
+  if (stateMigrated) { stateMigrated = false; saveLocal(); }
   fillSelects();
   bindTabs();
   bindRefresh();
