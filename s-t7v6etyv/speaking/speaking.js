@@ -23,7 +23,7 @@
   'use strict';
 
   var VERSION = '0.2.0';
-  var BUILD = '2026-11-28';
+  var BUILD = '2026-12-02';
 
   if (window.SEOHAN_SPEAKING && window.SEOHAN_SPEAKING.version) return;   /* 중복 주입 방지 */
 
@@ -1044,7 +1044,8 @@
         b.setAttribute('data-stage', st.id);
         b.setAttribute('role', 'tab');
         b.innerHTML = '<span class="sp-step-emoji" aria-hidden="true">' + st.emoji + '</span>' +
-          '<span class="sp-step-text">' + (koMode() ? st.shortKo : st.shortEn) + '</span>';
+          '<span class="sp-step-text">' + (koMode() ? st.shortKo : st.shortEn) + '</span>' +
+          '<span class="sp-step-count" hidden></span>';
         steps.appendChild(b);
       }
     }
@@ -1190,10 +1191,22 @@
       steps.hidden = wd;
       var btns = steps.querySelectorAll('.sp-step');
       for (var i = 0; i < btns.length; i++) {
-        var on = btns[i].getAttribute('data-stage') === SP.stage;
+        var sid = btns[i].getAttribute('data-stage');
+        var on = sid === SP.stage;
+        var d = n ? doneCount(sid) : 0;
+        var full = n > 0 && d >= n;
+        var partial = !full && d > 0;
         btns[i].classList.toggle('is-on', on);
-        btns[i].classList.toggle('is-done', doneCount(STAGES[i].id) >= n && n > 0);
+        btns[i].classList.toggle('is-done', full);
+        btns[i].classList.toggle('is-partial', partial);
+        btns[i].style.setProperty('--sp-p', n ? Math.round(d / n * 100) : 0);
+        var cnt = btns[i].querySelector('.sp-step-count');
+        if (cnt) {
+          cnt.hidden = !(n > 0 && d > 0);
+          cnt.textContent = full ? '✓' : (d + '/' + n);
+        }
         btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+        btns[i].setAttribute('aria-label', (koMode() ? stageDef(sid).ko : stageDef(sid).en) + ' · ' + d + '/' + n);
       }
     }
 
