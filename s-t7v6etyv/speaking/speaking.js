@@ -1328,6 +1328,18 @@
     renderRec();
   }
 
+  /* 홈 화면에 추가한 웹앱(standalone)인지 — 아이폰은 이 모드에서 음성 인식 API가 막혀 있어요 */
+  function isStandalone() {
+    try {
+      if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return true;
+    } catch (e) { /* 무시 */ }
+    try { return !!(window.navigator && window.navigator.standalone); } catch (e) { return false; }
+  }
+  function standaloneTxt() {
+    return T('<b>홈 화면 앱에서는 자동 확인이 안 돼요.</b> 아이폰 제한이라 그래요. 사파리로 열면 될 수도 있고, 지금은 🎙️ 녹음으로 들어보고 엄마가 ✓로 봐 주세요.',
+      '<b>Auto-check does not work in the Home Screen app</b> (an iPhone limit). Try opening it in Safari, or use the recorder below and tap ✓.');
+  }
+
   function paintAsrNote() {
     var note = $('spAsrNote');
     if (!note) return;
@@ -1339,8 +1351,14 @@
         txt = T('<b>마이크 권한이 없어서 자동 확인을 껐어요.</b> 엄마가 ✓ / 🔁 로 봐 주세요.',
           '<b>Mic permission was not given, so auto-check is off.</b> Please use ✓ / 🔁.');
       }
+      if (isStandalone()) txt = standaloneTxt();
     } else if (ASR.state === 'listening') {
       txt = T('듣고 있어요… 다 말하면 자동으로 확인해요.', 'Listening… it checks when you finish.');
+    } else if (SP.asrMsg === 'network') {
+      txt = T('<b>네트워크가 불안해서 못 들었어요.</b> 🎙️를 다시 눌러 보세요.',
+        '<b>The network hiccuped, so I could not hear.</b> Please tap 🎙️ again.');
+    } else if (isStandalone() && !SP.heard) {
+      txt = standaloneTxt();
     } else if (SP.heard) {
       txt = T('들린 말: “' + SP.heard + '”', 'Heard: “' + SP.heard + '”');
     }
@@ -1559,10 +1577,19 @@
     ASR.state = ASR.state === 'off' ? 'off' : 'idle';
     ASR.lastError = '';
     SP.heard = '';
+    SP.asrMsg = '';
     render();
     asrListen(function (res) {
       if (!SP.open) return;
-      if (res && res.reason && /not-allowed|service-not-allowed|audio-capture|network|start-failed|unsupported/i.test(res.reason)) {
+      if (res && res.reason && /network/i.test(res.reason)) {
+        /* 네트워크 오류는 일시적일 수 있어요 — 자동 확인을 끄지 말고 다시 누를 수 있게 */
+        ASR.state = 'idle';
+        ASR.lastError = 'network';
+        SP.asrMsg = 'network';
+        render();
+        return;
+      }
+      if (res && res.reason && /not-allowed|service-not-allowed|audio-capture|start-failed|unsupported/i.test(res.reason)) {
         ASR.state = 'off';
         ASR.lastError = res.reason;
         render();
@@ -1570,6 +1597,7 @@
       }
       var text = (res && res.text) || '';
       SP.heard = text;
+      if (text) SP.asrMsg = '';
       var m = matchCard(text, cur());
       SP.match = m;
       render();
@@ -1587,6 +1615,14 @@
         if (note) {
           note.hidden = false;
           note.innerHTML = T('<b>' + line + '</b> 엄마가 ✓ 를 눌러도 돼요.', '<b>' + line + '</b> Mom can tap ✓ too.');
+        }
+        chime('listen');
+      } else {
+        /* 아무것도 안 들린 경우(no-speech·시간 초과 등) — 조용히 넘어가지 말고 알려 줘요 */
+        var note2 = $('spAsrNote');
+        if (note2) {
+          note2.hidden = false;
+          note2.innerHTML = T('<b>잘 안 들렸어요.</b> 마이크 가까이에서 다시 해볼까?', '<b>I could not hear that.</b> Let us try once more, closer to the mic.');
         }
         chime('listen');
       }
