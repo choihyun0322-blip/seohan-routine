@@ -13068,6 +13068,7 @@ window.SIGHT_DATA = {
         {
           w: 'across', ko: '~을 가로질러', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1cUYyTI4cFGop4W1C2LwRrGD2c_wxpiho/view?usp=drive_link',
+          segs: [[0.61, 1.43], [2.55, 4.57], [5.81, 7.99], [9.73, 11.97], [13.86, 15.87], [17.55, 18.94], [20.93, 23.01], [24.84, 26.90], [28.60, 30.63]],
           pics: [['corner', '🧊'], ['yard', '🏡'], ['wind', '🌬️'], ['car', '🚗'], ['cat', '🐱']],
           ex: [
             ['The dog ran across the road.', 'road', '🛣️'],
@@ -13098,6 +13099,7 @@ window.SIGHT_DATA = {
         {
           w: 'always', ko: '항상', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/176x3wMNZ7rBYeXtbiOAYo5dxnaLctzQR/view?usp=drive_link',
+          segs: [[1.14, 1.94], [3.58, 5.35], [7.56, 9.29], [10.81, 12.66], [14.46, 16.33], [18.06, 20.00], [22.14, 24.02], [25.81, 27.41], [29.17, 31.14]],
           pics: [['twinkle', '✨'], ['teacher', '👩‍🏫'], ['hand', '✋'], ['early', '🌅'], ['help', '🤝']],
           ex: [
             ['I always brush my teeth.', 'teeth', '🦷'],
@@ -13188,6 +13190,7 @@ window.SIGHT_DATA = {
         {
           w: 'before', ko: '~전에', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1OnPBuQae3PcDZM3C5AXX-0VULwxfjLbH/view?usp=drive_link',
+          segs: [[1.12, 1.73], [3.54, 5.54], [7.39, 9.23], [10.77, 12.67], [14.84, 16.81], [18.77, 20.68], [22.64, 24.11], [26.21, 28.49], [30.48, 32.53]],
           pics: [['class', '🏫'], ['bell', '🔔'], ['think', '🤔'], ['storm', '⛈️'], ['eat', '🍽️']],
           ex: [
             ['Wash your hands before eating.', 'eating', '🍽️'],
@@ -13218,6 +13221,7 @@ window.SIGHT_DATA = {
         {
           w: 'bring', ko: '가져오다', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1RxqCtxWFxkK8BFSbNkcFg39rLnO1JNmo/view?usp=drive_link',
+          segs: [[1.00, 1.34], [2.52, 3.87], [5.50, 6.95], [8.66, 10.40], [12.15, 13.98], [16.32, 18.30], [20.23, 21.67], [24.27, 25.61], [27.78, 29.69]],
           pics: [['pencil', '✏️'], ['water', '💧'], ['homework', '📝'], ['party', '🎉'], ['gift', '🎁']],
           ex: [
             ['Please bring your bag.', 'bag', '👜'],
@@ -19299,6 +19303,17 @@ function iconSVG(key) {
     }
     return '';
   }
+  function sightDefSegs(key) {
+    var k = String(key == null ? '' : key).toLowerCase();
+    for (var m = 0; m < SIGHT_MONTHS.length; m++) {
+      var words = sightMonthWords(SIGHT_MONTHS[m]);
+      for (var i = 0; i < words.length; i++) {
+        var d = words[i];
+        if (String(d.w == null ? '' : d.w).toLowerCase() === k) return (d.segs && d.segs.length) ? d.segs : null;
+      }
+    }
+    return null;
+  }
   /* 지금 고른 달의 단어 + 그 달에 추가한 내 단어 */
   function sightAll() {
     var out = [], i;
@@ -19309,7 +19324,7 @@ function iconSVG(key) {
       out.push({
         w: d.w, ko: d.ko || '', note: d.note || '',
         pics: d.pics || [], ex: d.ex || [],
-        qr: sightQrOf(d.w, d.qr),
+        qr: sightQrOf(d.w, d.qr), segs: (d.segs && d.segs.length) ? d.segs : null,
         base: d.st === 'known' ? 'known' : 'weak', extra: false, key: d.w
       });
     }
@@ -19320,7 +19335,7 @@ function iconSVG(key) {
       out.push({
         w: e.w, ko: e.ko || '', note: '',
         pics: e.pics || [], ex: e.ex || [],
-        qr: sightQrOf(e.w, e.qr || sightDefQr(e.w)),
+        qr: sightQrOf(e.w, e.qr || sightDefQr(e.w)), segs: sightDefSegs(e.w),
         base: e.st === 'known' ? 'known' : 'weak', extra: true, key: e.w
       });
     }
@@ -19390,6 +19405,133 @@ function iconSVG(key) {
     state.sight.qr[k] = u;
     return true;
   }
+  /* ============================================================
+     🎧 EOS 원어민 녹음 구간 재생 (Google Drive mp3 스트리밍)
+     · 단어 정의의 segs = [단어, 문장1, 문장2, …] 의 [시작, 끝] 초 단위 구간
+       (무음 구간 분석으로 뽑았어요 — 파일은 받지 않고 링크로만 재생해요)
+     · 재생이 안 되면 onFail 로 알려서 기존 기계 음성이 대신 읽어요
+     ============================================================ */
+  var EOS_AUD = null, EOS_CUR = null;
+  function eosStreamUrl(qr) {
+    var m = /\/d\/([A-Za-z0-9_-]+)/.exec(String(qr || ''));
+    return m ? 'https://drive.google.com/uc?export=download&id=' + m[1] : '';
+  }
+  function eosEnsure() {
+    if (EOS_AUD || typeof window.Audio === 'undefined') return EOS_AUD;
+    var a = new window.Audio();
+    a.preload = 'auto';
+    a.addEventListener('playing', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = null; }
+      if (cur.onStart) { try { cur.onStart(); } catch (e) { /* 무시 */ } }
+    });
+    a.addEventListener('timeupdate', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      if (a.currentTime >= cur.end) {
+        EOS_CUR = null;
+        try { a.pause(); } catch (e) { /* 무시 */ }
+        if (cur.onEnd) { try { cur.onEnd(); } catch (e) { /* 무시 */ } }
+      }
+    });
+    a.addEventListener('ended', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      EOS_CUR = null;
+      if (cur.watchdog) clearTimeout(cur.watchdog);
+      if (cur.onEnd) { try { cur.onEnd(); } catch (e) { /* 무시 */ } }
+    });
+    a.addEventListener('error', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      EOS_CUR = null;
+      if (cur.watchdog) clearTimeout(cur.watchdog);
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    });
+    EOS_AUD = a;
+    return a;
+  }
+  function eosStop() {
+    EOS_CUR = null;
+    if (EOS_AUD) { try { EOS_AUD.pause(); } catch (e) { /* 무시 */ } }
+  }
+  /* 미리 받아 두기 (다음 재생이 바로 시작되게) */
+  function eosWarm(qr) {
+    var url = eosStreamUrl(qr);
+    if (!url) return;
+    var a = eosEnsure(); if (!a) return;
+    try { if (a.src !== url) { a.src = url; a.load(); } } catch (e) { /* 무시 */ }
+  }
+  /* 구간 하나 재생 — 성공하면 true. 실패는 hooks.onFail 로 (동기 실패 시엔 false) */
+  function eosPlaySeg(qr, seg, hooks) {
+    hooks = hooks || {};
+    var url = eosStreamUrl(qr);
+    if (!url || !seg) return false;
+    var a = eosEnsure();
+    if (!a) return false;
+    try {
+      if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        try { window.speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
+      }
+    } catch (e) { /* 무시 */ }
+    var start = Math.max(0, (Number(seg[0]) || 0) - 0.03);
+    var cur = EOS_CUR = {
+      end: (Number(seg[1]) || 0) + 0.15,
+      onStart: hooks.onStart, onEnd: hooks.onEnd, onFail: hooks.onFail,
+      watchdog: null
+    };
+    cur.watchdog = setTimeout(function () {
+      if (EOS_CUR !== cur) return;
+      EOS_CUR = null;
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    }, 6000);
+    function failNow() {
+      if (EOS_CUR !== cur) return;
+      EOS_CUR = null;
+      if (cur.watchdog) clearTimeout(cur.watchdog);
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    }
+    function go() {
+      try { a.currentTime = start; } catch (e) { /* 무시 */ }
+      var p = null;
+      try { p = a.play(); } catch (e) { failNow(); return; }
+      if (p && typeof p.catch === 'function') p.catch(function () { failNow(); });
+    }
+    try {
+      if (a.src !== url) {
+        a.src = url;
+        if (a.readyState >= 1) go();
+        else {
+          var onMeta = function () {
+            a.removeEventListener('loadedmetadata', onMeta);
+            if (EOS_CUR === cur) go();
+          };
+          a.addEventListener('loadedmetadata', onMeta);
+        }
+      } else go();
+    } catch (e) { failNow(); return false; }
+    return true;
+  }
+  window.eosPlaySeg = eosPlaySeg;
+  window.eosStop = eosStop;
+  window.eosWarm = eosWarm;
+  /* 단어 소리: EOS 원어민 녹음의 단어 구간이 있으면 그걸 먼저, 안 되면 기존 발음 */
+  function sightSpeakWordNative(entry, word) {
+    if (entry && entry.qr && entry.segs && entry.segs[0]) {
+      if (eosPlaySeg(entry.qr, entry.segs[0], { onFail: function () { speakWord(word, 0.9); } })) return true;
+    }
+    return speakWord(word, 0.9);
+  }
+  /* 문장 소리: EOS 원어민 녹음의 해당 문장 구간이 있으면 그걸 먼저, 안 되면 기계 음성 */
+  function sightSpeakSentenceNative(entry, exArr, text) {
+    if (entry && entry.qr && entry.segs && exArr) {
+      for (var i = 0; i < entry.ex.length; i++) {
+        if (entry.ex[i] === exArr && entry.segs[i + 1]) {
+          if (eosPlaySeg(entry.qr, entry.segs[i + 1], { onFail: function () { speakEn(text, 0.9); } })) return true;
+          break;
+        }
+      }
+    }
+    return speakEn(text, 0.9);
+  }
+
   /* 새 탭으로 링크 열기 (대시보드는 그대로) */
   function openSightQr(url) {
     var u = sightQrValid(url);
@@ -19489,14 +19631,15 @@ function iconSVG(key) {
     sightLastKey = target.key;
     /* 다음에 누를 때 실제 발음 mp3 로 들려줄 수 있게 뒤에서 미리 받아 둬요 */
     wordAudioWarm([target.w].concat(options));
+    if (target.qr) eosWarm(target.qr);   /* EOS 원어민 녹음도 미리 받아 둬요 */
     /* 다음에 바로 들을 수 있게 사람 목소리 mp3 도 조용히 준비해 둬요 */
     vaWarm([{ text: target.w, role: 'mom' }].concat(ex ? [{ text: ex[0], role: 'mom' }] : []));
     renderSightHero();
     renderSightQuestion();
     /* 사용자가 [다음 문제] 등을 직접 눌렀을 때만 소리가 나요 (탭 진입·자동 넘김은 조용히) */
     if (allowSpeak === true && sightOnScreen()) {
-      if (mode === 'listen') speakWord(target.w, 0.9);
-      else if (ex) speakEn(ex[0], 0.9);  /* 빈칸 놀이: 문장 전체를 먼저 들려줘요 (들린 문장을 입으로 옮기는 게 먼저) */
+      if (mode === 'listen') sightSpeakWordNative(target, target.w);
+      else if (ex) sightSpeakSentenceNative(target, ex, ex[0]);  /* 빈칸 놀이: 문장 전체를 먼저 들려줘요 (들린 문장을 입으로 옮기는 게 먼저) */
     }
   }
 
@@ -19670,6 +19813,7 @@ function iconSVG(key) {
   function speakEn(text, rate) {
     var t = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
     if (!t) return false;
+    eosStop();   /* 원어민 녹음이 겹쳐 나지 않게 */
     return speakOut(t, { lang: 'en', role: 'mom', rate: typeof rate === 'number' ? Math.max(0.9, Math.min(rate, 1)) : 0.9 });
   }
 
@@ -19687,15 +19831,15 @@ function iconSVG(key) {
     voiceAudioPrime();
     if (sightQ.mode === 'fill' && sightQ.ex) {
       /* 빈칸 놀이: 정답 단어까지 포함한 문장 전체를 들려줘요 (빈 노출은 화면의 빈칸이 담당) */
-      speakEn(sightQ.ex[0], 0.9);
+      sightSpeakSentenceNative(sightQ.entry, sightQ.ex, sightQ.ex[0]);
     } else {
-      speakWord(sightQ.key, 0.9);
+      sightSpeakWordNative(sightQ.entry, sightQ.key);
     }
   }
 
   function speakSightWord() {
     if (!sightQ) return;
-    speakWord(sightQ.key, 0.9);
+    sightSpeakWordNative(sightQ.entry, sightQ.key);
   }
 
   function speakSightSentence() {
@@ -19956,6 +20100,8 @@ function iconSVG(key) {
       row.type = 'button';
       row.className = 'wd-line';
       row.setAttribute('data-say', e.ex[i][0]);
+      var hasSeg = !!(e.segs && e.segs[i + 1]);
+      if (hasSeg) row.setAttribute('data-seg', String(i));
       var emo = document.createElement('span');
       emo.className = 'e';
       emo.textContent = e.ex[i][2] || '🔊';
@@ -19965,7 +20111,7 @@ function iconSVG(key) {
       for (var j = 0; j < bits.length; j++) t.appendChild(bits[j]);
       var snd = document.createElement('span');
       snd.className = 'snd';
-      snd.textContent = '🔊';
+      snd.textContent = hasSeg ? '🎧' : '🔊';
       row.appendChild(emo);
       row.appendChild(t);
       row.appendChild(snd);
@@ -19984,7 +20130,11 @@ function iconSVG(key) {
     sightOpen = sightOpen === key ? '' : key;
     renderWordGrid();
     renderWordDetail();
-    if (sightOpen) speakWord(key, 0.9);
+    if (sightOpen) {
+      var oe = sightEntry(sightOpen);
+      if (oe && oe.qr) eosWarm(oe.qr);   /* 문장 소리가 바로 나오게 미리 받아 둬요 */
+      sightSpeakWordNative(oe, key);
+    }
   }
 
   function addSightWordData(word, ko, lines, qr) {
@@ -20103,6 +20253,16 @@ function iconSVG(key) {
       if (q) { openSightQr(q.getAttribute('data-qr')); return; }
       var del = ev.target.closest ? ev.target.closest('.wd-del') : null;
       if (del) { deleteSightWord(del.getAttribute('data-del')); return; }
+      var segEl = ev.target.closest ? ev.target.closest('[data-seg]') : null;
+      if (segEl) {
+        var se = sightEntry(sightOpen);
+        var si = parseInt(segEl.getAttribute('data-seg'), 10);
+        var st = segEl.getAttribute('data-say');
+        if (se && se.qr && se.segs && se.segs[si + 1]) {
+          if (!eosPlaySeg(se.qr, se.segs[si + 1], { onFail: function () { speakEn(st, 0.9); } })) speakEn(st, 0.9);
+          return;
+        }
+      }
       var say = ev.target.closest ? ev.target.closest('[data-say]') : null;
       if (say) speakEn(say.getAttribute('data-say'), 0.9);
     });
@@ -23141,6 +23301,6 @@ function iconSVG(key) {
 <!-- 🗣️ 따라 말하기 카드 패치 (speaking, APPLY-SPEAKING.md 참고) -->
 <link rel="stylesheet" href="./speaking/speaking.css?v=20261202-2">
 <script src="./speaking/speaking.data.js?v=20261202-2" defer></script>
-<script src="./speaking/speaking.js?v=20261202-3" defer></script>
+<script src="./speaking/speaking.js?v=20261203-1" defer></script>
 </body>
 </html>

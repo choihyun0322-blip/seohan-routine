@@ -110,12 +110,13 @@
       var exs = [];
       for (var j = 0; j < (w.ex || []).length; j++) {
         var ex = w.ex[j];
-        if (ex && ex[0]) exs.push({ sentence: String(ex[0]), hint: String(ex[1] || ''), pic: String(ex[2] || '') });
+        if (ex && ex[0]) exs.push({ sentence: String(ex[0]), hint: String(ex[1] || ''), pic: String(ex[2] || ''), idx: j });
       }
       if (!exs.length) continue;                       /* 문장이 없는 단어는 카드로 못 만들어요 */
       var st = stats[normWord(w.w)];
       out.push({
         word: String(w.w), ko: w.ko || '', ex: exs,
+        qr: w.qr || '', segs: (w.segs && w.segs.length) ? w.segs : null,
         weak: !st || st.st !== 'known'
       });
     }
@@ -136,7 +137,9 @@
       var ex = w.ex[Math.floor(rnd() * w.ex.length) % w.ex.length];
       cards.push({
         word: w.word, ko: w.ko,
-        sentence: ex.sentence, hint: ex.hint, pic: ex.pic
+        sentence: ex.sentence, hint: ex.hint, pic: ex.pic,
+        qr: w.qr || '', segs: w.segs || null,
+        exIdx: (ex && typeof ex.idx === 'number') ? ex.idx : -1
       });
     }
     return cards;
@@ -597,6 +600,7 @@
     ], done, onStart);
   }
   function stopVoice() {
+    if (typeof window.eosStop === 'function') window.eosStop();   /* 원어민 구간 재생도 함께 멈춰요 */
     try { if (window.speechSynthesis) window.speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
     if (VOICE.audio && VOICE.audio.pause) {
       try { VOICE.audio.pause(); } catch (e) { /* 무시 */ }
@@ -1434,6 +1438,7 @@
     var c = cur();
     if (!c) return false;
     clearTimers();
+    if (typeof window.eosStop === 'function') window.eosStop();   /* 이전 원어민 구간이 겹치지 않게 */
     setTurn(false);
     var done = once(function () {
       if (!SP.open) return;
@@ -1451,6 +1456,15 @@
       started = speakPhonics(c.word, done, onStart);
     } else if (isQA(c)) {
       started = saySequence([[c.q, 'en'], [qaSentence(c) || c.sentence, 'en']], done, onStart);
+    } else if (c.qr && c.segs && c.exIdx >= 0 && c.segs[c.exIdx + 1] && typeof window.eosPlaySeg === 'function') {
+      /* 🎧 EOS 원어민 녹음이 있는 문장은 기계 음성 대신 원어민 구간을 먼저 들려줘요.
+         재생이 끝내 안 시작되면(heard 전) 기계 음성으로 대신 읽어요 */
+      started = window.eosPlaySeg(c.qr, c.segs[c.exIdx + 1], {
+        onStart: onStart,
+        onEnd: function () { done(); },
+        onFail: function () { if (!heard && SP.open) say(c.sentence, 'en', done, onStart); }
+      });
+      if (!started) started = say(c.sentence, 'en', done, onStart);
     } else {
       started = say(c.sentence, 'en', done, onStart);
     }
