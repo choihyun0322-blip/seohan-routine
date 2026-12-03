@@ -4,6 +4,9 @@
 <h1>EOS 재생 테스트</h1>
 <pre id="log" style="white-space:pre-wrap;font-size:14px"></pre>
 <button id="btnA" style="font-size:20px;padding:14px">테스트 A: 바로 재생 (clean 문장5)</button>
+
+<button id="btnC" style="font-size:20px;padding:14px">테스트 C: usercontent 직접 주소</button>
+<button id="btnD" style="font-size:20px;padding:14px">테스트 D: docs.google 주소</button>
 <button id="btnB" style="font-size:20px;padding:14px">테스트 B: warm 후 재생</button>
 <script>
 var LOG = [];
@@ -141,5 +144,24 @@ document.getElementById('btnB').addEventListener('click', function(){
   setTimeout(function(){ run('B'); }, 3000);
 });
 log('ready');
+</script>
+
+<script>
+function rawTest(tag, url){
+  var a = new Audio();
+  a.preload = 'auto';
+  ['playing','error','loadedmetadata','canplay'].forEach(function(ev){
+    a.addEventListener(ev, function(){ log(tag + ' event=' + ev + ' readyState=' + a.readyState + ' ct=' + a.currentTime.toFixed(2) + (a.error ? ' errorCode=' + a.error.code : '')); });
+  });
+  a.src = url;
+  a.currentTime = 14.88;
+  var p = a.play();
+  if (p && p.catch) p.catch(function(e){ log(tag + ' play() rejected: ' + e.name + ' ' + e.message); });
+  log(tag + ' started url=' + url);
+  setTimeout(function(){ try { a.pause(); } catch(e){} log(tag + ' end ct=' + a.currentTime.toFixed(2)); }, 5000);
+}
+document.getElementById('btnC').addEventListener('click', function(){ rawTest('C', 'https://drive.usercontent.google.com/download?id=1PnlUGI1dGF4mfiLkH7qkvldu3Yw-7CMW&export=download&authuser=0'); });
+document.getElementById('btnD').addEventListener('click', function(){ rawTest('D', 'https://docs.google.com/uc?export=download&id=1PnlUGI1dGF4mfiLkH7qkvldu3Yw-7CMW'); });
+log('CD ready');
 </script>
 </body></html>
