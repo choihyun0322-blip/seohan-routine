@@ -19572,10 +19572,58 @@ function iconSVG(key) {
   window.eosPlaySeg = eosPlaySeg;
   window.eosStop = eosStop;
   window.eosWarm = eosWarm;
+  /* 문장별로 잘라 둔 파일이 있으면 구간 찾기 없이 그 파일만 재생해요 (가장 확실한 방법) */
+  var EOS_SEG_FILES = {"1iwaV-OJU7jNtXf1oIiXu-nnQwmBj5CI1": ["https://seohan-eos.pages.dev/seven-0.mp3", "https://seohan-eos.pages.dev/seven-1.mp3", "https://seohan-eos.pages.dev/seven-2.mp3", "https://seohan-eos.pages.dev/seven-3.mp3", "https://seohan-eos.pages.dev/seven-4.mp3", "https://seohan-eos.pages.dev/seven-5.mp3", "https://seohan-eos.pages.dev/seven-6.mp3", "https://seohan-eos.pages.dev/seven-7.mp3", "https://seohan-eos.pages.dev/seven-8.mp3"], "1cUYyTI4cFGop4W1C2LwRrGD2c_wxpiho": ["https://seohan-eos.pages.dev/across-0.mp3", "https://seohan-eos.pages.dev/across-1.mp3", "https://seohan-eos.pages.dev/across-2.mp3", "https://seohan-eos.pages.dev/across-3.mp3", "https://seohan-eos.pages.dev/across-4.mp3", "https://seohan-eos.pages.dev/across-5.mp3", "https://seohan-eos.pages.dev/across-6.mp3", "https://seohan-eos.pages.dev/across-7.mp3", "https://seohan-eos.pages.dev/across-8.mp3"], "1BZ2jpcBmmaRCT9q_7EiHFsPc1fkZvHKh": [null, "https://seohan-eos.pages.dev/pick-1.mp3", "https://seohan-eos.pages.dev/pick-2.mp3", "https://seohan-eos.pages.dev/pick-3.mp3", "https://seohan-eos.pages.dev/pick-4.mp3", "https://seohan-eos.pages.dev/pick-5.mp3", "https://seohan-eos.pages.dev/pick-6.mp3", "https://seohan-eos.pages.dev/pick-7.mp3", "https://seohan-eos.pages.dev/pick-8.mp3"], "176x3wMNZ7rBYeXtbiOAYo5dxnaLctzQR": ["https://seohan-eos.pages.dev/always-0.mp3", "https://seohan-eos.pages.dev/always-1.mp3", "https://seohan-eos.pages.dev/always-2.mp3", "https://seohan-eos.pages.dev/always-3.mp3", "https://seohan-eos.pages.dev/always-4.mp3", "https://seohan-eos.pages.dev/always-5.mp3", "https://seohan-eos.pages.dev/always-6.mp3", "https://seohan-eos.pages.dev/always-7.mp3", "https://seohan-eos.pages.dev/always-8.mp3"], "1jYEYN1pvCyahwutH_Zx4dTD6B09coOH3": ["https://seohan-eos.pages.dev/light-0.mp3", "https://seohan-eos.pages.dev/light-1.mp3", "https://seohan-eos.pages.dev/light-2.mp3", "https://seohan-eos.pages.dev/light-3.mp3", "https://seohan-eos.pages.dev/light-4.mp3", "https://seohan-eos.pages.dev/light-5.mp3", "https://seohan-eos.pages.dev/light-6.mp3", "https://seohan-eos.pages.dev/light-7.mp3", "https://seohan-eos.pages.dev/light-8.mp3"], "1-hQby_zNLbQCIM5qS1aliVOPFZHY9EaU": ["https://seohan-eos.pages.dev/carry-0.mp3", "https://seohan-eos.pages.dev/carry-1.mp3", "https://seohan-eos.pages.dev/carry-2.mp3", "https://seohan-eos.pages.dev/carry-3.mp3", "https://seohan-eos.pages.dev/carry-4.mp3", "https://seohan-eos.pages.dev/carry-5.mp3", "https://seohan-eos.pages.dev/carry-6.mp3", "https://seohan-eos.pages.dev/carry-7.mp3", "https://seohan-eos.pages.dev/carry-8.mp3"], "1mdQJf7hN3yWWjDg5k2yJQmk9y6sNxr3s": ["https://seohan-eos.pages.dev/laugh-0.mp3", "https://seohan-eos.pages.dev/laugh-1.mp3", "https://seohan-eos.pages.dev/laugh-2.mp3", "https://seohan-eos.pages.dev/laugh-3.mp3", "https://seohan-eos.pages.dev/laugh-4.mp3", "https://seohan-eos.pages.dev/laugh-5.mp3", "https://seohan-eos.pages.dev/laugh-6.mp3", "https://seohan-eos.pages.dev/laugh-7.mp3", "https://seohan-eos.pages.dev/laugh-8.mp3"], "1LPbhI8wFzESRTAhaxKdSLKOzQ19HHhZP": ["https://seohan-eos.pages.dev/better-0.mp3", "https://seohan-eos.pages.dev/better-1.mp3", "https://seohan-eos.pages.dev/better-2.mp3", "https://seohan-eos.pages.dev/better-3.mp3", "https://seohan-eos.pages.dev/better-4.mp3", "https://seohan-eos.pages.dev/better-5.mp3", "https://seohan-eos.pages.dev/better-6.mp3", "https://seohan-eos.pages.dev/better-7.mp3", "https://seohan-eos.pages.dev/better-8.mp3"], "1fSkegnyGgpX0Z436xLjHMndFl-CGP8Z9": ["https://seohan-eos.pages.dev/kind-0.mp3", "https://seohan-eos.pages.dev/kind-1.mp3", "https://seohan-eos.pages.dev/kind-2.mp3", "https://seohan-eos.pages.dev/kind-3.mp3", "https://seohan-eos.pages.dev/kind-4.mp3", "https://seohan-eos.pages.dev/kind-5.mp3", "https://seohan-eos.pages.dev/kind-6.mp3", "https://seohan-eos.pages.dev/kind-7.mp3", "https://seohan-eos.pages.dev/kind-8.mp3"], "1OnPBuQae3PcDZM3C5AXX-0VULwxfjLbH": ["https://seohan-eos.pages.dev/before-0.mp3", "https://seohan-eos.pages.dev/before-1.mp3", "https://seohan-eos.pages.dev/before-2.mp3", "https://seohan-eos.pages.dev/before-3.mp3", "https://seohan-eos.pages.dev/before-4.mp3", "https://seohan-eos.pages.dev/before-5.mp3", "https://seohan-eos.pages.dev/before-6.mp3", "https://seohan-eos.pages.dev/before-7.mp3", "https://seohan-eos.pages.dev/before-8.mp3"], "1JiW0bIwdk7AkG-FGNWmPSUg_FP8jz3Xw": [null, "https://seohan-eos.pages.dev/full-1.mp3", "https://seohan-eos.pages.dev/full-2.mp3", "https://seohan-eos.pages.dev/full-3.mp3", "https://seohan-eos.pages.dev/full-4.mp3", "https://seohan-eos.pages.dev/full-5.mp3", "https://seohan-eos.pages.dev/full-6.mp3", "https://seohan-eos.pages.dev/full-7.mp3", "https://seohan-eos.pages.dev/full-8.mp3"], "1RxqCtxWFxkK8BFSbNkcFg39rLnO1JNmo": ["https://seohan-eos.pages.dev/bring-0.mp3", "https://seohan-eos.pages.dev/bring-1.mp3", "https://seohan-eos.pages.dev/bring-2.mp3", "https://seohan-eos.pages.dev/bring-3.mp3", "https://seohan-eos.pages.dev/bring-4.mp3", "https://seohan-eos.pages.dev/bring-5.mp3", "https://seohan-eos.pages.dev/bring-6.mp3", "https://seohan-eos.pages.dev/bring-7.mp3", "https://seohan-eos.pages.dev/bring-8.mp3"], "1ah0Qg6RK2UTaeIBp5X1O8FOFGizGPEp2": ["https://seohan-eos.pages.dev/draw-0.mp3", "https://seohan-eos.pages.dev/draw-1.mp3", "https://seohan-eos.pages.dev/draw-2.mp3", "https://seohan-eos.pages.dev/draw-3.mp3", "https://seohan-eos.pages.dev/draw-4.mp3", "https://seohan-eos.pages.dev/draw-5.mp3", "https://seohan-eos.pages.dev/draw-6.mp3", "https://seohan-eos.pages.dev/draw-7.mp3", "https://seohan-eos.pages.dev/draw-8.mp3"], "1oBJrSHCGGdGcA8VbRBfjWtkkpjCztzwR": ["https://seohan-eos.pages.dev/around-0.mp3", "https://seohan-eos.pages.dev/around-1.mp3", "https://seohan-eos.pages.dev/around-2.mp3", "https://seohan-eos.pages.dev/around-3.mp3", "https://seohan-eos.pages.dev/around-4.mp3", "https://seohan-eos.pages.dev/around-5.mp3", "https://seohan-eos.pages.dev/around-6.mp3", "https://seohan-eos.pages.dev/around-7.mp3", "https://seohan-eos.pages.dev/around-8.mp3"], "1PnlUGI1dGF4mfiLkH7qkvldu3Yw-7CMW": ["https://seohan-eos.pages.dev/clean-0.mp3", "https://seohan-eos.pages.dev/clean-1.mp3", "https://seohan-eos.pages.dev/clean-2.mp3", "https://seohan-eos.pages.dev/clean-3.mp3", "https://seohan-eos.pages.dev/clean-4.mp3", "https://seohan-eos.pages.dev/clean-5.mp3", "https://seohan-eos.pages.dev/clean-6.mp3", "https://seohan-eos.pages.dev/clean-7.mp3", "https://seohan-eos.pages.dev/clean-8.mp3"], "1tkjYSzyMrNLTjB0luzX9h6LqjeymadkC": ["https://seohan-eos.pages.dev/even-0.mp3", "https://seohan-eos.pages.dev/even-1.mp3", "https://seohan-eos.pages.dev/even-2.mp3", "https://seohan-eos.pages.dev/even-3.mp3", "https://seohan-eos.pages.dev/even-4.mp3", "https://seohan-eos.pages.dev/even-5.mp3", "https://seohan-eos.pages.dev/even-6.mp3", "https://seohan-eos.pages.dev/even-7.mp3", "https://seohan-eos.pages.dev/even-8.mp3"], "1KQJEK1hjPKKZbuy-Wzx9-2m490sLTkft": ["https://seohan-eos.pages.dev/put-0.mp3", "https://seohan-eos.pages.dev/put-1.mp3", "https://seohan-eos.pages.dev/put-2.mp3", "https://seohan-eos.pages.dev/put-3.mp3", "https://seohan-eos.pages.dev/put-4.mp3", "https://seohan-eos.pages.dev/put-5.mp3", "https://seohan-eos.pages.dev/put-6.mp3", "https://seohan-eos.pages.dev/put-7.mp3", "https://seohan-eos.pages.dev/put-8.mp3"], "1Gf780Rxi84hB5k_3Nbc7zegATwRhTROa": ["https://seohan-eos.pages.dev/why-0.mp3", "https://seohan-eos.pages.dev/why-1.mp3", "https://seohan-eos.pages.dev/why-2.mp3", "https://seohan-eos.pages.dev/why-3.mp3", "https://seohan-eos.pages.dev/why-4.mp3", "https://seohan-eos.pages.dev/why-5.mp3", "https://seohan-eos.pages.dev/why-6.mp3", "https://seohan-eos.pages.dev/why-7.mp3", "https://seohan-eos.pages.dev/why-8.mp3"], "1q5_sRfif79Ni0RO9qt7GtOT-u1OCk26f": ["https://seohan-eos.pages.dev/yellow-0.mp3", "https://seohan-eos.pages.dev/yellow-1.mp3", "https://seohan-eos.pages.dev/yellow-2.mp3", "https://seohan-eos.pages.dev/yellow-3.mp3", "https://seohan-eos.pages.dev/yellow-4.mp3", "https://seohan-eos.pages.dev/yellow-5.mp3", "https://seohan-eos.pages.dev/yellow-6.mp3", "https://seohan-eos.pages.dev/yellow-7.mp3", "https://seohan-eos.pages.dev/yellow-8.mp3"], "1-hNy1Vp1G_yXdwCpTeXijLzHYn6_L7jg": ["https://seohan-eos.pages.dev/find-0.mp3", "https://seohan-eos.pages.dev/find-1.mp3", "https://seohan-eos.pages.dev/find-2.mp3", "https://seohan-eos.pages.dev/find-3.mp3", "https://seohan-eos.pages.dev/find-4.mp3", "https://seohan-eos.pages.dev/find-5.mp3", "https://seohan-eos.pages.dev/find-6.mp3", "https://seohan-eos.pages.dev/find-7.mp3", "https://seohan-eos.pages.dev/find-8.mp3"], "1UcO3D1wfmHfwBv-KUOaRKUXJtNlcbDJI": [null, "https://seohan-eos.pages.dev/funny-1.mp3", "https://seohan-eos.pages.dev/funny-2.mp3", "https://seohan-eos.pages.dev/funny-3.mp3", "https://seohan-eos.pages.dev/funny-4.mp3", "https://seohan-eos.pages.dev/funny-5.mp3", "https://seohan-eos.pages.dev/funny-6.mp3", "https://seohan-eos.pages.dev/funny-7.mp3", "https://seohan-eos.pages.dev/funny-8.mp3"], "17dECVsj7MQJhjhANBAqymIQvvPfM8wU5": ["https://seohan-eos.pages.dev/one-0.mp3", "https://seohan-eos.pages.dev/one-1.mp3", "https://seohan-eos.pages.dev/one-2.mp3", "https://seohan-eos.pages.dev/one-3.mp3", "https://seohan-eos.pages.dev/one-4.mp3", "https://seohan-eos.pages.dev/one-5.mp3", "https://seohan-eos.pages.dev/one-6.mp3", "https://seohan-eos.pages.dev/one-7.mp3", "https://seohan-eos.pages.dev/one-8.mp3"], "1-3OSuqquItExk5LLgRSlguBMVq_VJA2_": ["https://seohan-eos.pages.dev/sounds-0.mp3", "https://seohan-eos.pages.dev/sounds-1.mp3", "https://seohan-eos.pages.dev/sounds-2.mp3", "https://seohan-eos.pages.dev/sounds-3.mp3", "https://seohan-eos.pages.dev/sounds-4.mp3", "https://seohan-eos.pages.dev/sounds-5.mp3", "https://seohan-eos.pages.dev/sounds-6.mp3", "https://seohan-eos.pages.dev/sounds-7.mp3", "https://seohan-eos.pages.dev/sounds-8.mp3"], "14scmgtAS5Vx5PPU7-A_OzHqhj3le5ihG": ["https://seohan-eos.pages.dev/another-0.mp3", "https://seohan-eos.pages.dev/another-1.mp3", "https://seohan-eos.pages.dev/another-2.mp3", "https://seohan-eos.pages.dev/another-3.mp3", "https://seohan-eos.pages.dev/another-4.mp3", "https://seohan-eos.pages.dev/another-5.mp3", "https://seohan-eos.pages.dev/another-6.mp3", "https://seohan-eos.pages.dev/another-7.mp3", "https://seohan-eos.pages.dev/another-8.mp3"], "1l_UQHheGFcuxJlf4Cak1qUkxePo_a_pz": ["https://seohan-eos.pages.dev/into-0.mp3", "https://seohan-eos.pages.dev/into-1.mp3", "https://seohan-eos.pages.dev/into-2.mp3", "https://seohan-eos.pages.dev/into-3.mp3", "https://seohan-eos.pages.dev/into-4.mp3", "https://seohan-eos.pages.dev/into-5.mp3", "https://seohan-eos.pages.dev/into-6.mp3", "https://seohan-eos.pages.dev/into-7.mp3", "https://seohan-eos.pages.dev/into-8.mp3"], "1kACOcns_WOzFkVq6wn-Pg3VNUnvjzqPC": ["https://seohan-eos.pages.dev/show-0.mp3", "https://seohan-eos.pages.dev/show-1.mp3", "https://seohan-eos.pages.dev/show-2.mp3", "https://seohan-eos.pages.dev/show-3.mp3", "https://seohan-eos.pages.dev/show-4.mp3", "https://seohan-eos.pages.dev/show-5.mp3", "https://seohan-eos.pages.dev/show-6.mp3", "https://seohan-eos.pages.dev/show-7.mp3", "https://seohan-eos.pages.dev/show-8.mp3"], "1zDxVYYc-wAcCsjYqFviwwpXCbSZAyAvE": ["https://seohan-eos.pages.dev/year-0.mp3", "https://seohan-eos.pages.dev/year-1.mp3", "https://seohan-eos.pages.dev/year-2.mp3", "https://seohan-eos.pages.dev/year-3.mp3", "https://seohan-eos.pages.dev/year-4.mp3", "https://seohan-eos.pages.dev/year-5.mp3", "https://seohan-eos.pages.dev/year-6.mp3", "https://seohan-eos.pages.dev/year-7.mp3", "https://seohan-eos.pages.dev/year-8.mp3"], "1-bt9Pw8Fm-lTomjbuq-PRqsY6rvz51iU": [null, "https://seohan-eos.pages.dev/your-1.mp3", "https://seohan-eos.pages.dev/your-2.mp3", "https://seohan-eos.pages.dev/your-3.mp3", "https://seohan-eos.pages.dev/your-4.mp3", "https://seohan-eos.pages.dev/your-5.mp3", "https://seohan-eos.pages.dev/your-6.mp3", "https://seohan-eos.pages.dev/your-7.mp3", "https://seohan-eos.pages.dev/your-8.mp3"], "1JkJqmwVoPhU_4MjLPmqPPfSqcYciKYkB": ["https://seohan-eos.pages.dev/goes-0.mp3", "https://seohan-eos.pages.dev/goes-1.mp3", "https://seohan-eos.pages.dev/goes-2.mp3", "https://seohan-eos.pages.dev/goes-3.mp3", "https://seohan-eos.pages.dev/goes-4.mp3", "https://seohan-eos.pages.dev/goes-5.mp3", "https://seohan-eos.pages.dev/goes-6.mp3", "https://seohan-eos.pages.dev/goes-7.mp3", "https://seohan-eos.pages.dev/goes-8.mp3"], "1QgwBDFi5_ztflvGJWIwRR82nz6Qj-2CI": ["https://seohan-eos.pages.dev/right-0.mp3", "https://seohan-eos.pages.dev/right-1.mp3", "https://seohan-eos.pages.dev/right-2.mp3", "https://seohan-eos.pages.dev/right-3.mp3", "https://seohan-eos.pages.dev/right-4.mp3", "https://seohan-eos.pages.dev/right-5.mp3", "https://seohan-eos.pages.dev/right-6.mp3", "https://seohan-eos.pages.dev/right-7.mp3", "https://seohan-eos.pages.dev/right-8.mp3"]};
+  function eosSegFile(qr, idx) {
+    var m = /\/d\/([A-Za-z0-9_-]+)/.exec(String(qr || ''));
+    if (!m) return '';
+    var arr = EOS_SEG_FILES[m[1]];
+    return (arr && arr[idx]) || '';
+  }
+  function eosPlayFile(url, hooks) {
+    hooks = hooks || {};
+    if (!url) return false;
+    var a = eosEnsure();
+    if (!a) return false;
+    try {
+      if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        try { window.speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
+      }
+    } catch (e) { /* 무시 */ }
+    var cur = EOS_CUR = {
+      end: Infinity,
+      onStart: hooks.onStart, onEnd: hooks.onEnd, onFail: hooks.onFail,
+      watchdog: null
+    };
+    cur.watchdog = setTimeout(function () {
+      if (EOS_CUR !== cur) return;
+      EOS_CUR = null;
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    }, 6000);
+    function failNow() {
+      if (EOS_CUR !== cur) return;
+      EOS_CUR = null;
+      if (cur.watchdog) clearTimeout(cur.watchdog);
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    }
+    try {
+      if (a.src !== url) a.src = url;
+      try { a.currentTime = 0; } catch (e) { /* 무시 */ }
+      var p = null;
+      try { p = a.play(); } catch (e) { failNow(); return true; }
+      if (p && typeof p.catch === 'function') p.catch(function () { failNow(); });
+    } catch (e) { failNow(); }
+    return true;
+  }
+  window.eosSegFile = eosSegFile;
+  window.eosPlayFile = eosPlayFile;
+
   /* 단어 소리: EOS 원어민 녹음의 단어 구간이 있으면 그걸 먼저, 안 되면 기존 발음 */
   function sightSpeakWordNative(entry, word) {
     if (entry && entry.qr && entry.segs && entry.segs[0]) {
-      if (eosPlaySeg(entry.qr, entry.segs[0], { onFail: function () { speakWord(word, 0.9); } })) return true;
+      var wf = eosSegFile(entry.qr, 0);
+      if (wf) { if (eosPlayFile(wf, { onFail: function () { speakWord(word, 0.9); } })) return true; }
+      else if (eosPlaySeg(entry.qr, entry.segs[0], { onFail: function () { speakWord(word, 0.9); } })) return true;
     }
     return speakWord(word, 0.9);
   }
@@ -19584,7 +19632,9 @@ function iconSVG(key) {
     if (entry && entry.qr && entry.segs && exArr) {
       for (var i = 0; i < entry.ex.length; i++) {
         if (entry.ex[i] === exArr && entry.segs[i + 1]) {
-          if (eosPlaySeg(entry.qr, entry.segs[i + 1], { onFail: function () { speakEn(text, 0.9); } })) return true;
+          var sf = eosSegFile(entry.qr, i + 1);
+          if (sf) { if (eosPlayFile(sf, { onFail: function () { speakEn(text, 0.9); } })) return true; }
+          else if (eosPlaySeg(entry.qr, entry.segs[i + 1], { onFail: function () { speakEn(text, 0.9); } })) return true;
           break;
         }
       }
@@ -20319,7 +20369,9 @@ function iconSVG(key) {
         var si = parseInt(segEl.getAttribute('data-seg'), 10);
         var st = segEl.getAttribute('data-say');
         if (se && se.qr && se.segs && se.segs[si + 1]) {
-          if (!eosPlaySeg(se.qr, se.segs[si + 1], { onFail: function () { speakEn(st, 0.9); } })) speakEn(st, 0.9);
+          var gf = eosSegFile(se.qr, si + 1);
+          if (gf) { if (!eosPlayFile(gf, { onFail: function () { speakEn(st, 0.9); } })) speakEn(st, 0.9); }
+          else if (!eosPlaySeg(se.qr, se.segs[si + 1], { onFail: function () { speakEn(st, 0.9); } })) speakEn(st, 0.9);
           return;
         }
       }
@@ -23361,6 +23413,6 @@ function iconSVG(key) {
 <!-- 🗣️ 따라 말하기 카드 패치 (speaking, APPLY-SPEAKING.md 참고) -->
 <link rel="stylesheet" href="./speaking/speaking.css?v=20261202-2">
 <script src="./speaking/speaking.data.js?v=20261202-2" defer></script>
-<script src="./speaking/speaking.js?v=20261203-1" defer></script>
+<script src="./speaking/speaking.js?v=20261204-1" defer></script>
 </body>
 </html>

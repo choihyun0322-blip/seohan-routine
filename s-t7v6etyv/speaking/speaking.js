@@ -1459,11 +1459,20 @@
     } else if (c.qr && c.segs && c.exIdx >= 0 && c.segs[c.exIdx + 1] && typeof window.eosPlaySeg === 'function') {
       /* 🎧 EOS 원어민 녹음이 있는 문장은 기계 음성 대신 원어민 구간을 먼저 들려줘요.
          재생이 끝내 안 시작되면(heard 전) 기계 음성으로 대신 읽어요 */
-      started = window.eosPlaySeg(c.qr, c.segs[c.exIdx + 1], {
-        onStart: onStart,
-        onEnd: function () { done(); },
-        onFail: function () { if (!heard && SP.open) say(c.sentence, 'en', done, onStart); }
-      });
+      var segF = (typeof window.eosSegFile === 'function') ? window.eosSegFile(c.qr, c.exIdx + 1) : '';
+      if (segF && typeof window.eosPlayFile === 'function') {
+        started = window.eosPlayFile(segF, {
+          onStart: onStart,
+          onEnd: function () { done(); },
+          onFail: function () { if (!heard && SP.open) say(c.sentence, 'en', done, onStart); }
+        });
+      } else {
+        started = window.eosPlaySeg(c.qr, c.segs[c.exIdx + 1], {
+          onStart: onStart,
+          onEnd: function () { done(); },
+          onFail: function () { if (!heard && SP.open) say(c.sentence, 'en', done, onStart); }
+        });
+      }
       if (!started) started = say(c.sentence, 'en', done, onStart);
     } else {
       started = say(c.sentence, 'en', done, onStart);
