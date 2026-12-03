@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>EOS 재생 테스트</title></head>
+<body>
+<h1>EOS 재생 테스트</h1>
+<pre id="log" style="white-space:pre-wrap;font-size:14px"></pre>
+<button id="btnA" style="font-size:20px;padding:14px">테스트 A: 바로 재생 (clean 문장5)</button>
+<button id="btnB" style="font-size:20px;padding:14px">테스트 B: warm 후 재생</button>
+<script>
+var LOG = [];
+function log(s){ LOG.push(new Date().toISOString().slice(11,19) + ' ' + s); document.getElementById('log').textContent = LOG.join('\n'); }
+window.addEventListener('error', function(e){ log('window error: ' + e.message); });
+var EOS_AUD = null, EOS_CUR = null;
+  function eosStreamUrl(qr) {
+    var m = /\/d\/([A-Za-z0-9_-]+)/.exec(String(qr || ''));
+    return m ? 'https://drive.google.com/uc?export=download&id=' + m[1] : '';
+  }
+  function eosEnsure() {
+    if (EOS_AUD || typeof window.Audio === 'undefined') return EOS_AUD;
+    var a = new window.Audio();
+    a.preload = 'auto';
+    a.addEventListener('playing', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      if (cur.watchdog) { clearTimeout(cur.watchdog); cur.watchdog = null; }
+      if (cur.onStart) { try { cur.onStart(); } catch (e) { /* 무시 */ } }
+    });
+    a.addEventListener('timeupdate', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      if (a.currentTime >= cur.end) {
+        EOS_CUR = null;
+        try { a.pause(); } catch (e) { /* 무시 */ }
+        if (cur.onEnd) { try { cur.onEnd(); } catch (e) { /* 무시 */ } }
+      }
+    });
+    a.addEventListener('ended', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      EOS_CUR = null;
+      if (cur.watchdog) clearTimeout(cur.watchdog);
+      if (cur.onEnd) { try { cur.onEnd(); } catch (e) { /* 무시 */ } }
+    });
+    a.addEventListener('error', function () {
+      var cur = EOS_CUR; if (!cur) return;
+      EOS_CUR = null;
+      if (cur.watchdog) clearTimeout(cur.watchdog);
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    });
+    EOS_AUD = a;
+    return a;
+  }
+  function eosStop() {
+    EOS_CUR = null;
+    if (EOS_AUD) { try { EOS_AUD.pause(); } catch (e) { /* 무시 */ } }
+  }
+  /* 미리 받아 두기 (다음 재생이 바로 시작되게) */
+  function eosWarm(qr) {
+    var url = eosStreamUrl(qr);
+    if (!url) return;
+    var a = eosEnsure(); if (!a) return;
+    try { if (a.src !== url) { a.src = url; a.load(); } } catch (e) { /* 무시 */ }
+  }
+  /* 구간 하나 재생 — 성공하면 true. 실패는 hooks.onFail 로 (동기 실패 시엔 false) */
+  function eosPlaySeg(qr, seg, hooks) {
+    hooks = hooks || {};
+    var url = eosStreamUrl(qr);
+    if (!url || !seg) return false;
+    var a = eosEnsure();
+    if (!a) return false;
+    try {
+      if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+        try { window.speechSynthesis.cancel(); } catch (e) { /* 무시 */ }
+      }
+    } catch (e) { /* 무시 */ }
+    var start = Math.max(0, (Number(seg[0]) || 0) - 0.03);
+    var cur = EOS_CUR = {
+      end: (Number(seg[1]) || 0) + 0.15,
+      onStart: hooks.onStart, onEnd: hooks.onEnd, onFail: hooks.onFail,
+      watchdog: null
+    };
+    cur.watchdog = setTimeout(function () {
+      if (EOS_CUR !== cur) return;
+      EOS_CUR = null;
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    }, 6000);
+    function failNow() {
+      if (EOS_CUR !== cur) return;
+      EOS_CUR = null;
+      if (cur.watchdog) clearTimeout(cur.watchdog);
+      if (cur.onFail) { try { cur.onFail(); } catch (e) { /* 무시 */ } }
+    }
+    function go() {
+      try { a.currentTime = start; } catch (e) { /* 무시 */ }
+      var p = null;
+      try { p = a.play(); } catch (e) { failNow(); return; }
+      if (p && typeof p.catch === 'function') p.catch(function () { failNow(); });
+    }
+    try {
+      if (a.src !== url) {
+        a.src = url;
+        if (a.readyState >= 1) go();
+        else {
+          var onMeta = function () {
+            a.removeEventListener('loadedmetadata', onMeta);
+            if (EOS_CUR === cur) go();
+          };
+          a.addEventListener('loadedmetadata', onMeta);
+        }
+      } else go();
+    } catch (e) { failNow(); return false; }
+    return true;
+  }
+  window.eosPlaySeg = eosPlaySeg;
+  window.eosStop = eosStop;
+  window.eosWarm = eosWarm;
+var QR = 'https://drive.google.com/file/d/1PnlUGI1dGF4mfiLkH7qkvldu3Yw-7CMW/view?usp=drive_link';
+var SEG = [14.88, 16.2];
+function instrument(tag){
+  var a = eosEnsure();
+  ['playing','pause','error','loadedmetadata','canplay','waiting','stalled','suspend','abort','emptied','seeking','seeked'].forEach(function(ev){
+    a.addEventListener(ev, function(){ log(tag + ' event=' + ev + ' readyState=' + a.readyState + ' networkState=' + a.networkState + ' currentTime=' + a.currentTime.toFixed(2) + (a.error ? ' errorCode=' + a.error.code : '')); });
+  });
+}
+function run(tag){
+  instrument(tag);
+  var a = eosEnsure();
+  log(tag + ' before: src=' + a.src + ' readyState=' + a.readyState);
+  var r = eosPlaySeg(QR, SEG, {
+    onStart: function(){ log(tag + ' onStart (playing)'); },
+    onEnd: function(){ log(tag + ' onEnd'); },
+    onFail: function(){ log(tag + ' onFail CALLED'); }
+  });
+  log(tag + ' eosPlaySeg returned ' + r);
+  var n = 0;
+  var iv = setInterval(function(){
+    n++;
+    log(tag + ' t+' + n + 's currentTime=' + a.currentTime.toFixed(2) + ' paused=' + a.paused + ' readyState=' + a.readyState);
+    if (n >= 8) clearInterval(iv);
+  }, 1000);
+}
+document.getElementById('btnA').addEventListener('click', function(){ run('A'); });
+document.getElementById('btnB').addEventListener('click', function(){
+  eosWarm(QR); log('B warmed, 3초 뒤 재생');
+  setTimeout(function(){ run('B'); }, 3000);
+});
+log('ready');
+</script>
+</body></html>
