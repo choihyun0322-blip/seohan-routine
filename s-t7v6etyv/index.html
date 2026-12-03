@@ -824,8 +824,8 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 }
 .sight-tap[hidden]{display:none}
 .sight-audio{
-  flex:0 0 auto; width:3.5rem; height:3.5rem; border-radius:50%; cursor:pointer;
-  display:grid; place-items:center; font-size:1.6rem; line-height:1;
+  flex:0 0 auto; width:4.6rem; height:4.6rem; border-radius:50%; cursor:pointer;
+  display:grid; place-items:center; font-size:2.05rem; line-height:1;
   background:linear-gradient(180deg,#ffe3f0,#ffc7e2); color:#a01a5f;
   box-shadow:0 4px 0 #f3a8cd, 0 8px 18px rgba(236,72,153,.18);
   transition:transform .1s ease, box-shadow .1s ease;
@@ -850,7 +850,7 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 }
 .sight-hint{font-size:.78rem; font-weight:800; color:var(--ink-faint); margin-top:.2rem}
 
-.sight-options{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin-top:.65rem; flex:0 0 auto}
+.sight-options{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; margin-top:1.35rem; flex:0 0 auto}
 .opt-btn{
   min-height:clamp(3.2rem,6.4vh,4.4rem); border-radius:18px; cursor:pointer;
   display:flex; align-items:center; justify-content:center; padding:.3rem .5rem;
@@ -13053,6 +13053,7 @@ window.SIGHT_DATA = {
         {
           w: 'seven', ko: '일곱', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1iwaV-OJU7jNtXf1oIiXu-nnQwmBj5CI1/view?usp=drive_link',
+           segs: [[0.91, 1.45], [2.93, 4.43], [5.88, 7.52], [9.08, 10.57], [12.57, 14.34], [16.03, 17.75], [19.81, 21.88], [23.45, 25.27], [26.93, 28.87]],
           pics: [['bird', '🐦'], ['shell', '🐚'], ['apple', '🍎'], ['star', '⭐'], ['sleep', '😴']],
           ex: [
             ['There are seven days.', 'days', '📅'],
@@ -13084,6 +13085,7 @@ window.SIGHT_DATA = {
         {
           w: 'pick', ko: '고르다 · 줍다', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1BZ2jpcBmmaRCT9q_7EiHFsPc1fkZvHKh/view?usp=drive_link',
+           segs: [null, [2.35, 3.99], [5.76, 7.27], [9.25, 10.49], [12.85, 14.06], [16.04, 17.66], [20.11, 21.79], [24.11, 25.63], [27.97, 30.01]],
           pics: [['flower', '🌸'], ['oranges', '🍊'], ['card', '🃏'], ['beach', '🏖️'], ['garden', '🌷']],
           ex: [
             ['Pick a flower from the garden.', 'flower', '🌸'],
@@ -13115,6 +13117,7 @@ window.SIGHT_DATA = {
         {
           w: 'light', ko: '빛 · 가벼운', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1jYEYN1pvCyahwutH_Zx4dTD6B09coOH3/view?usp=drive_link',
+           segs: [[0.98, 1.47], [3.06, 4.19], [6.33, 7.99], [9.7, 11.13], [13.2, 15.21], [17.49, 18.74], [20.87, 22.58], [24.53, 25.83], [27.88, 29.25]],
           pics: [['sun', '☀️'], ['candle', '🕯️'], ['window', '🪟'], ['on', '🔆'], ['bulb', '💡']],
           ex: [
             ['Turn on the light.', 'light', '💡'],
@@ -13130,6 +13133,7 @@ window.SIGHT_DATA = {
         {
           w: 'carry', ko: '나르다 · 들다', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1-hQby_zNLbQCIM5qS1aliVOPFZHY9EaU/view?usp=drive_link',
+           segs: [[0.83, 1.25], [2.84, 4.21], [6.08, 7.2], [9.12, 10.72], [12.58, 14.56], [16.41, 17.95], [19.89, 21.57], [23.52, 25.64], [27.67, 29.63]],
           pics: [['box', '📦'], ['picnic', '🧺'], ['books', '📚'], ['food', '🍱'], ['table', '🪑']],
           ex: [
             ['I can carry the box.', 'box', '📦'],
@@ -13145,6 +13149,7 @@ window.SIGHT_DATA = {
         {
           w: 'laugh', ko: '웃다', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1mdQJf7hN3yWWjDg5k2yJQmk9y6sNxr3s/view?usp=drive_link',
+           segs: [[0.89, 1.2], [3.02, 4.77], [6.38, 8.08], [10.12, 11.61], [13.47, 14.73], [16.83, 18.12], [20.22, 21.66], [23.61, 24.93], [26.78, 28.17]],
           pics: [['joke', '😂'], ['lunch', '🍱'], ['happy', '😄'], ['story', '📖'], ['baby', '👶']],
           ex: [
             ['I laugh at funny jokes.', 'jokes', '😂'],
@@ -13160,6 +13165,7 @@ window.SIGHT_DATA = {
         {
           w: 'better', ko: '더 나은', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1LPbhI8wFzESRTAhaxKdSLKOzQ19HHhZP/view?usp=drive_link',
+           segs: [[0.92, 1.23], [2.49, 3.8], [5.54, 6.85], [8.78, 9.95], [11.71, 12.99], [14.82, 16.86], [18.75, 20.3], [22.14, 23.57], [25.31, 26.78]],
           pics: [['cake', '🍰'], ['score', '💯'], ['shoes', '👟'], ['share', '🤝'], ['green', '🟩']],
           ex: [
             ['I feel better today.', 'feel', '😊'],
@@ -13175,6 +13181,7 @@ window.SIGHT_DATA = {
         {
           w: 'kind', ko: '친절한', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1fSkegnyGgpX0Z436xLjHMndFl-CGP8Z9/view?usp=drive_link',
+           segs: [[0.84, 1.23], [2.71, 3.97], [5.65, 7.61], [9.37, 11.13], [12.68, 14.4], [16.19, 17.49], [19.14, 20.84], [22.67, 24.58], [26.51, 28.23]],
           pics: [['smile', '😊'], ['heart', '❤️'], ['strong', '💪'], ['people', '👨‍👩‍👦'], ['friends', '👫']],
           ex: [
             ['Be kind to others.', 'others', '👥'],
@@ -13206,6 +13213,7 @@ window.SIGHT_DATA = {
         {
           w: 'full', ko: '가득한', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1JiW0bIwdk7AkG-FGNWmPSUg_FP8jz3Xw/view?usp=drive_link',
+           segs: [null, [2.6, 4.03], [5.61, 7.48], [9.02, 10.35], [12.11, 13.87], [15.33, 16.58], [18.17, 19.85], [21.57, 23.07], [24.71, 26.5]],
           pics: [['fruit', '🍎'], ['sky', '🌤️'], ['milk', '🥛'], ['bowl', '🥣'], ['bag', '👜']],
           ex: [
             ['The cup is full of milk.', 'milk', '🥛'],
@@ -13237,6 +13245,7 @@ window.SIGHT_DATA = {
         {
           w: 'draw', ko: '그리다', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1ah0Qg6RK2UTaeIBp5X1O8FOFGizGPEp2/view?usp=drive_link',
+           segs: [[1.13, 1.49], [2.97, 4.42], [6.53, 7.95], [9.92, 11.57], [13.88, 15.3], [17.36, 19.08], [21.49, 23.28], [25.24, 27.09], [28.87, 30.94]],
           pics: [['circle', '⭕'], ['line', '➖'], ['picture', '🖼️'], ['paper', '📄'], ['animals', '🦁']],
           ex: [
             ['I like to draw animals.', 'animals', '🦁'],
@@ -13252,6 +13261,7 @@ window.SIGHT_DATA = {
         {
           w: 'around', ko: '주위에 · 둘레로', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1oBJrSHCGGdGcA8VbRBfjWtkkpjCztzwR/view?usp=drive_link',
+           segs: [[1.2, 1.7], [3.34, 5.43], [6.92, 8.73], [10.41, 12.06], [13.93, 15.68], [17.35, 18.82], [20.73, 22.55], [24.47, 26.36], [28.12, 29.92]],
           pics: [['corner', '🧊'], ['yard', '🏡'], ['wind', '🌬️'], ['car', '🚗'], ['cat', '🐱']],
           ex: [
             ['The cat ran around the chair.', 'chair', '🪑'],
@@ -13267,6 +13277,7 @@ window.SIGHT_DATA = {
         {
           w: 'clean', ko: '깨끗한 · 청소하다', st: 'weak', note: '',
           qr: 'https://drive.google.com/file/d/1PnlUGI1dGF4mfiLkH7qkvldu3Yw-7CMW/view?usp=drive_link',
+           segs: [[1.01, 1.37], [2.41, 3.64], [5.16, 6.92], [8.61, 9.98], [11.78, 13.09], [14.88, 16.2], [18.3, 20.28], [22.04, 23.9], [25.8, 27.6]],
           pics: [['desk', '🪑'], ['dishes', '🍽️'], ['door', '🚪'], ['floor', '🟫'], ['classroom', '🏫']],
           ex: [
             ['Please clean your desk.', 'desk', '🪑'],
@@ -13288,6 +13299,7 @@ window.SIGHT_DATA = {
     {
       w: 'even', ko: '~조차 · 평평한', st: 'known', note: '11/07',
       qr: 'https://drive.google.com/file/d/1tkjYSzyMrNLTjB0luzX9h6LqjeymadkC/view?usp=drive_link',
+       segs: [[1.4, 1.89], [2.73, 4.96], [6.57, 8.92], [10.34, 12.51], [13.92, 15.72], [17.58, 20.16], [21.88, 23.73], [25.25, 26.56], [28.24, 29.81]],
       pics: [['flat', '🛣️'], ['spring', '🌸'], ['go', '🚶'], ['grab', '🤲'], ['sink', '🚰']],
       ex: [
         ['The box is even and flat.', 'box', '📦'],
@@ -13303,6 +13315,7 @@ window.SIGHT_DATA = {
     {
       w: 'put', ko: '놓다', st: 'known', note: '11/08',
       qr: 'https://drive.google.com/file/d/1KQJEK1hjPKKZbuy-Wzx9-2m490sLTkft/view?usp=drive_link',
+       segs: [[0.92, 1.34], [2.52, 3.83], [5.52, 7.15], [8.73, 10.61], [12.09, 14.18], [15.8, 18.15], [19.88, 21.95], [23.77, 25.79], [27.63, 29.85]],
       pics: [['bun', '🍞'], ['shelf', '🗄️'], ['lid', '🥫'], ['water', '💧'], ['jam', '🍓']],
       ex: [
         ['I put the cap on.', 'cap', '🧢'],
@@ -13318,6 +13331,7 @@ window.SIGHT_DATA = {
     {
       w: 'why', ko: '왜', st: 'known', note: '11/10',
       qr: 'https://drive.google.com/file/d/1Gf780Rxi84hB5k_3Nbc7zegATwRhTROa/view?usp=drive_link',
+       segs: [[0.96, 1.3], [4.26, 6.13], [7.93, 9.36], [11.55, 13.46], [15.39, 17.17], [19.16, 21.05], [23.31, 25.04], [26.93, 28.29], [30.42, 32.0]],
       pics: [['swimming', '🏊'], ['chop', '🔪'], ['onion', '🧅'], ['miss', '🚌'], ['think', '🤔']],
       ex: [
         ['Why did he shut the box?', 'box', '📦'],
@@ -13333,6 +13347,7 @@ window.SIGHT_DATA = {
     {
       w: 'yellow', ko: '노란', st: 'weak', note: '11/12',
       qr: 'https://drive.google.com/file/d/1q5_sRfif79Ni0RO9qt7GtOT-u1OCk26f/view?usp=drive_link',
+       segs: [[1.01, 1.44], [2.8, 4.42], [6.09, 7.77], [9.49, 10.83], [12.63, 14.3], [16.14, 17.85], [19.55, 21.18], [23.3, 25.07], [26.59, 28.35]],
       pics: [['ribbon', '🎀'], ['dress', '👗'], ['duck', '🦆'], ['fruit', '🍎'], ['coat', '🧥']],
       ex: [
         ['I see a yellow ribbon.', 'ribbon', '🎀'],
@@ -13348,6 +13363,7 @@ window.SIGHT_DATA = {
     {
       w: 'find', ko: '찾다', st: 'weak', note: '11/13',
       qr: 'https://drive.google.com/file/d/1-hNy1Vp1G_yXdwCpTeXijLzHYn6_L7jg/view?usp=drive_link',
+       segs: [[0.89, 1.2], [2.88, 4.65], [5.97, 8.02], [9.5, 11.17], [12.94, 14.44], [15.95, 17.63], [19.65, 21.31], [23.01, 24.79], [26.56, 28.38]],
       pics: [['ruler', '📏'], ['find', '🔍'], ['glue', '🧴'], ['scissors', '✂️'], ['volcano', '🌋']],
       ex: [
         ['Can you find the ruler?', 'ruler', '📏'],
@@ -13363,6 +13379,7 @@ window.SIGHT_DATA = {
     {
       w: 'funny', ko: '웃긴', st: 'weak', note: '11/16',
       qr: 'https://drive.google.com/file/d/1UcO3D1wfmHfwBv-KUOaRKUXJtNlcbDJI/view?usp=drive_link',
+       segs: [null, [2.37, 3.55], [5.13, 6.46], [8.13, 9.35], [11.02, 12.88], [14.31, 15.54], [17.2, 18.52], [20.01, 21.3], [22.95, 24.38]],
       pics: [['joke', '😂'], ['funny', '🤪'], ['cute', '🥰'], ['trick', '🎩'], ['clown', '🤡']],
       ex: [
         ['That joke is funny.', 'joke', '😂'],
@@ -13378,6 +13395,7 @@ window.SIGHT_DATA = {
     {
       w: 'one', ko: '하나', st: 'weak', note: '11/19',
       qr: 'https://drive.google.com/file/d/17dECVsj7MQJhjhANBAqymIQvvPfM8wU5/view?usp=drive_link',
+       segs: [[0.64, 1.08], [2.23, 4.27], [5.82, 7.86], [9.64, 11.39], [13.26, 14.78], [16.9, 18.87], [20.33, 22.17], [23.9, 25.55], [26.85, 28.85]],
       pics: [['stapler', '🖇️'], ['sky', '🌤️'], ['cupcake', '🧁'], ['cookie', '🍪'], ['hamster', '🐹']],
       ex: [
         ['Sam has one new stapler.', 'stapler', '🖇️'],
@@ -13393,6 +13411,7 @@ window.SIGHT_DATA = {
     {
       w: 'sounds', ko: '들린다 · 소리', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/1-3OSuqquItExk5LLgRSlguBMVq_VJA2_/view?usp=drive_link',
+       segs: [[0.65, 1.33], [2.88, 4.39], [6.19, 8.21], [9.79, 11.47], [13.15, 15.25], [16.85, 19.35], [21.18, 22.63], [24.24, 25.84], [27.57, 28.91]],
       pics: [['sound', '🔊'], ['good', '👍'], ['slow', '🐢'], ['piano', '🎹'], ['strange', '👾']],
       ex: [
         ['The drum sounds loud.', 'drum', '🥁'],
@@ -13408,6 +13427,7 @@ window.SIGHT_DATA = {
     {
       w: 'another', ko: '또 다른', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/14scmgtAS5Vx5PPU7-A_OzHqhj3le5ihG/view?usp=drive_link',
+       segs: [[0.69, 1.27], [2.81, 4.63], [6.18, 7.54], [9.4, 11.26], [13.15, 14.85], [16.8, 18.06], [20.29, 21.87], [23.7, 25.66], [27.11, 28.81]],
       pics: [['paint', '🎨'], ['binder', '📒'], ['hot dog', '🌭'], ['mirror', '🪞'], ['towel', '🧺']],
       ex: [
         ['I want another paint can.', 'paint', '🎨'],
@@ -13423,6 +13443,7 @@ window.SIGHT_DATA = {
     {
       w: 'into', ko: '~안으로', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/1l_UQHheGFcuxJlf4Cak1qUkxePo_a_pz/view?usp=drive_link',
+       segs: [[0.64, 1.2], [2.84, 4.51], [6.2, 8.14], [10.05, 11.96], [13.99, 15.55], [17.57, 19.62], [21.55, 23.37], [25.4, 26.97], [28.94, 30.96]],
       pics: [['wall', '🧱'], ['pit', '🕳️'], ['hall', '🚪'], ['crawl', '👶'], ['room', '🛋️']],
       ex: [
         ['He went into the car.', 'car', '🚗'],
@@ -13438,6 +13459,7 @@ window.SIGHT_DATA = {
     {
       w: 'show', ko: '보여주다', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/1kACOcns_WOzFkVq6wn-Pg3VNUnvjzqPC/view?usp=drive_link',
+       segs: [[0.85, 1.32], [2.67, 3.98], [5.71, 6.96], [9.1, 10.54], [12.76, 14.68], [16.56, 17.9], [19.87, 21.18], [23.37, 24.82], [26.84, 28.02]],
       pics: [['crib', '🛏️'], ['work', '💼'], ['respect', '🤝'], ['bookcase', '📚'], ['watch', '⌚']],
       ex: [
         ['I will show the crib.', 'crib', '🛏️'],
@@ -13453,6 +13475,7 @@ window.SIGHT_DATA = {
     {
       w: 'year', ko: '해 · 년', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/1zDxVYYc-wAcCsjYqFviwwpXCbSZAyAvE/view?usp=drive_link',
+       segs: [[0.71, 1.03], [2.59, 3.81], [5.4, 6.88], [8.46, 10.14], [11.85, 13.24], [15.09, 16.8], [18.8, 20.49], [22.72, 24.27], [26.0, 27.46]],
       pics: [['year', '📅'], ['end', '🏁'], ['twelve', '1️⃣2️⃣'], ['born', '🐣'], ['season', '🍂']],
       ex: [
         ['The year will end soon.', 'end', '🏁'],
@@ -13468,6 +13491,7 @@ window.SIGHT_DATA = {
     {
       w: 'your', ko: '너의', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/1-bt9Pw8Fm-lTomjbuq-PRqsY6rvz51iU/view?usp=drive_link',
+       segs: [null, [2.51, 3.81], [5.02, 6.15], [7.81, 8.6], [10.68, 11.68], [13.76, 14.99], [16.57, 17.37], [19.41, 20.51], [22.37, 23.4]],
       pics: [['eye', '👁️'], ['wash', '🧼'], ['face', '😀'], ['teeth', '🦷'], ['tongue', '👅']],
       ex: [
         ['Open your eyes.', 'eyes', '👁️'],
@@ -13483,6 +13507,7 @@ window.SIGHT_DATA = {
     {
       w: 'goes', ko: '간다', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/1JkJqmwVoPhU_4MjLPmqPPfSqcYciKYkB/view?usp=drive_link',
+       segs: [[0.68, 1.27], [2.26, 3.85], [5.59, 7.22], [8.81, 10.59], [12.39, 13.99], [15.65, 17.45], [18.95, 20.48], [22.18, 23.46], [25.06, 27.09]],
       pics: [['theater', '🎭'], ['library', '📚'], ['tower', '🏙️'], ['shed', '🏚️'], ['car', '🚗']],
       ex: [
         ['Tim goes to the theater.', 'theater', '🎭'],
@@ -13498,6 +13523,7 @@ window.SIGHT_DATA = {
     {
       w: 'right', ko: '오른쪽 · 맞는', st: 'weak', note: '',
       qr: 'https://drive.google.com/file/d/1QgwBDFi5_ztflvGJWIwRR82nz6Qj-2CI/view?usp=drive_link',
+       segs: [[0.9, 1.33], [2.52, 3.5], [4.94, 6.36], [7.73, 8.93], [10.65, 12.13], [13.88, 15.31], [17.04, 18.23], [20.06, 21.38], [23.34, 24.79]],
       pics: [['turn', '↩️'], ['mother', '👩'], ['shoulder', '💪'], ['busy', '🏃'], ['choice', '✅']],
       ex: [
         ['I turn right.', 'turn', '↩️'],
