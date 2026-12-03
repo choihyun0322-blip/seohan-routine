@@ -19939,7 +19939,7 @@ function iconSVG(key) {
     renderWordGrid();
     renderWordDetail();
     renderTabCounts();
-    if (ok) { if (q.ex) speakEn(q.ex[0], 0.9); else speakWord(q.key, 0.9); }
+    if (ok) { if (q.ex) sightSpeakSentenceNative(q.entry, q.ex, q.ex[0]); else sightSpeakWordNative(q.entry, q.key); }
     if (done) {
       /* Sight Words 는 순수 학습·복습용 — 도장도 도감 해금도 주지 않아요 */
       beep('success');
