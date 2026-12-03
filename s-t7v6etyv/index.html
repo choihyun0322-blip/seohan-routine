@@ -19438,9 +19438,43 @@ function iconSVG(key) {
      · 재생이 안 되면 onFail 로 알려서 기존 기계 음성이 대신 읽어요
      ============================================================ */
   var EOS_AUD = null, EOS_CUR = null;
+  /* Drive 주소는 브라우저 오디오가 거부해서(실측 확인) 음원은 사이트에 직접 올려 두고 재생해요 */
+  var EOS_LOCAL = {
+    '1cUYyTI4cFGop4W1C2LwRrGD2c_wxpiho': 'https://seohan-eos.pages.dev/across.mp3',
+    '176x3wMNZ7rBYeXtbiOAYo5dxnaLctzQR': 'https://seohan-eos.pages.dev/always.mp3',
+    '14scmgtAS5Vx5PPU7-A_OzHqhj3le5ihG': 'https://seohan-eos.pages.dev/another.mp3',
+    '1oBJrSHCGGdGcA8VbRBfjWtkkpjCztzwR': 'https://seohan-eos.pages.dev/around.mp3',
+    '1OnPBuQae3PcDZM3C5AXX-0VULwxfjLbH': 'https://seohan-eos.pages.dev/before.mp3',
+    '1LPbhI8wFzESRTAhaxKdSLKOzQ19HHhZP': 'https://seohan-eos.pages.dev/better.mp3',
+    '1RxqCtxWFxkK8BFSbNkcFg39rLnO1JNmo': 'https://seohan-eos.pages.dev/bring.mp3',
+    '1-hQby_zNLbQCIM5qS1aliVOPFZHY9EaU': 'https://seohan-eos.pages.dev/carry.mp3',
+    '1PnlUGI1dGF4mfiLkH7qkvldu3Yw-7CMW': 'https://seohan-eos.pages.dev/clean.mp3',
+    '1ah0Qg6RK2UTaeIBp5X1O8FOFGizGPEp2': 'https://seohan-eos.pages.dev/draw.mp3',
+    '1tkjYSzyMrNLTjB0luzX9h6LqjeymadkC': 'https://seohan-eos.pages.dev/even.mp3',
+    '1-hNy1Vp1G_yXdwCpTeXijLzHYn6_L7jg': 'https://seohan-eos.pages.dev/find.mp3',
+    '1JiW0bIwdk7AkG-FGNWmPSUg_FP8jz3Xw': 'https://seohan-eos.pages.dev/full.mp3',
+    '1UcO3D1wfmHfwBv-KUOaRKUXJtNlcbDJI': 'https://seohan-eos.pages.dev/funny.mp3',
+    '1JkJqmwVoPhU_4MjLPmqPPfSqcYciKYkB': 'https://seohan-eos.pages.dev/goes.mp3',
+    '1l_UQHheGFcuxJlf4Cak1qUkxePo_a_pz': 'https://seohan-eos.pages.dev/into.mp3',
+    '1fSkegnyGgpX0Z436xLjHMndFl-CGP8Z9': 'https://seohan-eos.pages.dev/kind.mp3',
+    '1mdQJf7hN3yWWjDg5k2yJQmk9y6sNxr3s': 'https://seohan-eos.pages.dev/laugh.mp3',
+    '1jYEYN1pvCyahwutH_Zx4dTD6B09coOH3': 'https://seohan-eos.pages.dev/light.mp3',
+    '17dECVsj7MQJhjhANBAqymIQvvPfM8wU5': 'https://seohan-eos.pages.dev/one.mp3',
+    '1BZ2jpcBmmaRCT9q_7EiHFsPc1fkZvHKh': 'https://seohan-eos.pages.dev/pick.mp3',
+    '1KQJEK1hjPKKZbuy-Wzx9-2m490sLTkft': 'https://seohan-eos.pages.dev/put.mp3',
+    '1QgwBDFi5_ztflvGJWIwRR82nz6Qj-2CI': 'https://seohan-eos.pages.dev/right.mp3',
+    '1iwaV-OJU7jNtXf1oIiXu-nnQwmBj5CI1': 'https://seohan-eos.pages.dev/seven.mp3',
+    '1kACOcns_WOzFkVq6wn-Pg3VNUnvjzqPC': 'https://seohan-eos.pages.dev/show.mp3',
+    '1-3OSuqquItExk5LLgRSlguBMVq_VJA2_': 'https://seohan-eos.pages.dev/sounds.mp3',
+    '1Gf780Rxi84hB5k_3Nbc7zegATwRhTROa': 'https://seohan-eos.pages.dev/why.mp3',
+    '1zDxVYYc-wAcCsjYqFviwwpXCbSZAyAvE': 'https://seohan-eos.pages.dev/year.mp3',
+    '1q5_sRfif79Ni0RO9qt7GtOT-u1OCk26f': 'https://seohan-eos.pages.dev/yellow.mp3',
+    '1-bt9Pw8Fm-lTomjbuq-PRqsY6rvz51iU': 'https://seohan-eos.pages.dev/your.mp3'
+  };
   function eosStreamUrl(qr) {
     var m = /\/d\/([A-Za-z0-9_-]+)/.exec(String(qr || ''));
-    return m ? 'https://drive.google.com/uc?export=download&id=' + m[1] : '';
+    if (!m) return '';
+    return EOS_LOCAL[m[1]] || ('https://drive.google.com/uc?export=download&id=' + m[1]);
   }
   function eosEnsure() {
     if (EOS_AUD || typeof window.Audio === 'undefined') return EOS_AUD;
