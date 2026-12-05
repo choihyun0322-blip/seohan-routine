@@ -32,10 +32,16 @@ export function readPatchFile(name) {
   return fs.readFileSync(path.join(SPEAKING_DIR, name), 'utf8');
 }
 
+/* v5.10.0 — index.html 은 캐시 무효화용 ?v= 쿼리를 붙여요. 앞부분만 맞으면 통과하게 했어요. */
 const INCLUDE_LINES = [
-  '<link rel="stylesheet" href="./speaking/speaking.css">',
-  '<script src="./speaking/speaking.data.js" defer></script>',
-  '<script src="./speaking/speaking.js" defer></script>'
+  '<link rel="stylesheet" href="./speaking/speaking.css',
+  '<script src="./speaking/speaking.data.js',
+  '<script src="./speaking/speaking.js'
+];
+const INCLUDE_TAGS = [
+  /<link rel="stylesheet" href="\.\/speaking\/speaking\.css[^"]*">/,
+  /<script src="\.\/speaking\/speaking\.data\.js[^"]*"[^>]*><\/script>/,
+  /<script src="\.\/speaking\/speaking\.js[^"]*"[^>]*><\/script>/
 ];
 
 export function assertIncludes(html) {
@@ -50,10 +56,9 @@ export function inlineForJsdom(html) {
   const css = readPatchFile('speaking.css');
   const data = readPatchFile('speaking.data.js');
   const js = readPatchFile('speaking.js');
-  let out = html
-    .replace(INCLUDE_LINES[0], '<style>\n' + css + '\n</style>')
-    .replace(INCLUDE_LINES[1], '<script>\n' + data + '\n</script>')
-    .replace(INCLUDE_LINES[2], '<script>\n' + js + '\n</script>');
+  const parts = ['<style>\n' + css + '\n</style>', '<script>\n' + data + '\n</script>', '<script>\n' + js + '\n</script>'];
+  let out = html;
+  for (let i = 0; i < INCLUDE_TAGS.length; i++) out = out.replace(INCLUDE_TAGS[i], () => parts[i]);
   if (out.indexOf('window.SEOHAN_SPEAKING') === -1) throw new Error('모듈이 인라인되지 않았어요');
   return out;
 }

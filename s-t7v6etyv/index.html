@@ -1911,6 +1911,113 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
   .analog-btn{width:2.3rem; height:2.3rem}
   .lang-btn{padding:.22rem .28rem}
 }
+/* ===== 🩺 5분 기준선 진단 (부모님용) ===== */
+.bl-open{
+  display:flex; align-items:center; justify-content:center; gap:.35rem;
+  width:100%; margin-top:.55rem; padding:.5rem .7rem; align-self:stretch;
+  font-family:inherit; font-size:.76rem; font-weight:900; cursor:pointer;
+  color:#4b3fa8; background:#f6f2ff; border:2px solid #e3dbff; border-radius:13px;
+}
+.bl-open:active{transform:translateY(1px)}
+.bl-open .bl-open-sub{font-size:.66rem; font-weight:800; color:#8b80bd}
+.bl-panel{width:min(96vw,34rem); max-height:min(90vh,46rem)}
+.bl-body{gap:.65rem}
+.bl-foot{align-items:center}
+.bl-head-step{font-size:.7rem; font-weight:900; color:#8d8da6; margin-right:.5rem}
+.bl-prog{display:flex; align-items:center; justify-content:space-between; font-size:.74rem; font-weight:900; color:#8d8da6}
+.bl-prog b{color:#5b46c9; font-variant-numeric:tabular-nums}
+.bl-dots{display:flex; gap:.22rem; flex-wrap:wrap}
+.bl-dots i{display:block; width:.44rem; height:.44rem; border-radius:999px; background:#e7e2f6}
+.bl-dots i.on{background:#a855f7}
+.bl-dots i.now{background:#7c5cff; box-shadow:0 0 0 3px rgba(124,92,255,.18)}
+.bl-lead{font-size:.86rem; font-weight:800; line-height:1.55; color:#4b4763}
+.bl-list{display:flex; flex-direction:column; gap:.4rem}
+.bl-list li{
+  display:flex; gap:.5rem; align-items:flex-start; padding:.5rem .6rem;
+  background:#fbf9ff; border:2px solid #f0ebff; border-radius:13px;
+  font-size:.8rem; font-weight:800; color:#4b4763; line-height:1.4;
+}
+.bl-list li b{flex:0 0 auto; font-size:.66rem; font-weight:900; color:#fff; background:#9b7bff; padding:.18rem .4rem; border-radius:8px; margin-top:.1rem}
+.bl-note{font-size:.72rem; font-weight:800; color:#7c6bb8; background:#f7f4ff; border-radius:12px; padding:.55rem .7rem; line-height:1.5}
+.bl-last{
+  display:grid; grid-template-columns:auto 1fr auto; gap:.15rem .5rem; align-items:baseline;
+  width:100%; text-align:left; font-family:inherit; cursor:pointer;
+  padding:.6rem .7rem; border-radius:14px; border:2px solid #e7e1fb; background:#fff;
+}
+.bl-last-k{font-size:.68rem; font-weight:900; color:#8d8da6}
+.bl-last b{font-size:.84rem; font-weight:900; color:#3b2f7a; font-variant-numeric:tabular-nums}
+.bl-last-sub{grid-column:1 / 3; font-size:.72rem; font-weight:800; color:#6d688a}
+.bl-last-go{grid-row:1 / 3; grid-column:3; align-self:center; font-size:.72rem; font-weight:900; color:#7c5cff}
+.bl-word{
+  display:flex; align-items:center; justify-content:center; gap:.25rem; flex-wrap:wrap;
+  padding:1.3rem .5rem; border-radius:20px; background:#fbf9ff; border:2px dashed #e2daff;
+  font-size:clamp(2.4rem, 13vw, 3.6rem); font-weight:900; line-height:1;
+}
+.bl-letter{color:#3b2f7a; display:block}
+.bl-dash{color:#b9aee6; font-size:.7em; margin:0 .1em}
+.bl-ask{text-align:center; font-size:.95rem; font-weight:900; color:#2f2b45}
+.bl-sub{text-align:center; font-size:.72rem; font-weight:800; color:#8d8da6; line-height:1.5}
+.bl-choices{display:grid; grid-template-columns:1fr 1fr; gap:.45rem}
+.bl-choices.three{grid-template-columns:repeat(3,1fr)}
+.bl-choice{
+  font-family:inherit; font-size:.8rem; font-weight:900; padding:.75rem .3rem; border-radius:14px;
+  border:2px solid; cursor:pointer; line-height:1.25; word-break:keep-all;
+}
+.bl-choice:active{transform:translateY(1px)}
+.bl-choice.wide{grid-column:1 / -1}
+.bl-choice.good{background:#f0fdf5; border-color:#b6e8c9; color:#116b3d}
+.bl-choice.mid{background:#fff9e9; border-color:#f2dca2; color:#8a6100}
+.bl-choice.plain{background:#f7f6fb; border-color:#e5e2ee; color:#6b6584}
+.bl-sentence{
+  display:flex; flex-wrap:wrap; gap:.3rem .3rem; justify-content:center; align-content:center;
+  min-height:5.6rem; padding:.9rem .6rem; border-radius:18px; background:#fbf9ff; border:2px solid #f0ebff;
+}
+.bl-word-chip{
+  font-family:inherit; font-size:clamp(1.2rem, 5.4vw, 1.6rem); font-weight:900; color:#3b2f7a;
+  padding:.14rem .3rem; border-radius:9px; border:none; border-bottom:3px solid transparent;
+  background:transparent; cursor:pointer;
+}
+.bl-word-chip.is-miss{background:#fff4d6; border-bottom-color:#f0b53c; color:#8a5a00}
+.bl-tools{display:flex; justify-content:center; gap:.4rem; flex-wrap:wrap}
+.bl-pill{
+  font-family:inherit; font-size:.75rem; font-weight:900; padding:.42rem .7rem; border-radius:999px;
+  border:2px solid #e6e2f3; background:#fff; color:#4b3fa8; cursor:pointer;
+}
+.bl-pill:active{transform:translateY(1px)}
+.bl-cover{
+  text-align:center; font-size:.8rem; font-weight:900; color:#7c6bb8;
+  background:#f3efff; border-radius:13px; padding:.6rem .7rem;
+}
+.bl-q{text-align:center; font-size:1.02rem; font-weight:900; color:#2f2b45; line-height:1.45}
+.bl-big{
+  text-align:center; font-size:clamp(2.2rem, 12vw, 3.2rem); font-weight:900; letter-spacing:.02em;
+  color:#2f2570; padding:.5rem 0 .1rem; line-height:1.1; word-break:break-word;
+}
+.bl-peek{text-align:center; font-size:.9rem; font-weight:900; color:#7c5cff}
+.bl-praise{
+  display:flex; flex-direction:column; align-items:center; gap:.15rem; text-align:center;
+  padding:1rem .8rem; border-radius:20px; line-height:1.4;
+  font-size:1.12rem; font-weight:900; color:#8a5a00;
+  background:linear-gradient(180deg,#fff8de,#ffe9ae); border:2px solid #ffe08a;
+}
+.bl-stamp{font-size:2rem; line-height:1}
+.bl-praise-sub{font-size:.8rem; font-weight:900; color:#a07a1a}
+.bl-results{
+  display:flex; flex-direction:column; gap:.28rem; padding:.8rem .85rem;
+  border-radius:18px; border:2px solid #ece7fb; background:#fcfbff;
+}
+.bl-res-head{display:flex; align-items:baseline; justify-content:space-between; gap:.5rem; margin-bottom:.2rem}
+.bl-res-head h3{font-size:.86rem; font-weight:900; color:#3b2f7a}
+.bl-res-head span{font-size:.7rem; font-weight:800; color:#8d8da6; font-variant-numeric:tabular-nums}
+.bl-res-row{display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; font-size:.8rem; font-weight:800; color:#4b4763}
+.bl-res-row b{font-size:1rem; font-weight:900; color:#3b2f7a; font-variant-numeric:tabular-nums}
+.bl-res-sub{font-size:.7rem; font-weight:800; color:#8d8da6; line-height:1.45; margin-bottom:.15rem}
+.bl-miss{font-size:.72rem; font-weight:800; color:#8a5a00; background:#fff7e0; border-radius:10px; padding:.4rem .55rem; line-height:1.5}
+@media (max-width:420px){
+  .bl-choice{font-size:.76rem; padding:.7rem .25rem}
+  .bl-big{font-size:clamp(2rem, 13vw, 2.8rem)}
+}
+
 </style>
 </head>
 <body>
@@ -2440,6 +2547,9 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
                 <span class="mode-text" data-i18n="modeFill">문장 빈칸 놀이</span>
               </button>
             </div>
+            <button class="bl-open" type="button" id="btnBaseline">
+              <span aria-hidden="true">🩺</span> 5분 기준선 진단 <span class="bl-open-sub">부모님</span>
+            </button>
             <p class="sight-queue" id="sightQueue"></p>
           </section>
 
@@ -2808,6 +2918,24 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
       <button class="primary-btn" id="btnClockSay" type="button" data-i18n="clockSay">🔊 지금 시각 읽어 줘</button>
       <p class="hint" id="clockHint" data-i18n="clockHint">짧은 빨간 시침이 가리키는 큰 숫자가 ‘시’, 긴 파란 분침이 가리키는 작은 숫자가 ‘분’이에요.</p>
     </div>
+  </div>
+</div>
+
+<!-- 🩺 5분 기준선 진단 (부모님용 · Sight Words 상단 버튼으로 열려요) -->
+<div class="modal" id="baselineModal" hidden>
+  <div class="modal-backdrop" data-base-close="1"></div>
+  <div class="modal-panel bl-panel" role="dialog" aria-modal="true" aria-labelledby="baselineTitle">
+    <header class="modal-head">
+      <h2 id="baselineTitle">🩺 5분 기준선 진단</h2>
+      <span class="bl-head-step" id="baselineStep"></span>
+      <button class="icon-btn small" type="button" data-base-close="1" aria-label="닫기">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </header>
+    <div class="modal-body bl-body" id="baselineBody"></div>
+    <footer class="modal-foot bl-foot" id="baselineFoot"></footer>
   </div>
 </div>
 
@@ -14420,8 +14548,8 @@ function iconSVG(key) {
   ============================================================ */
   var STORAGE_KEY = 'seohan-numberblocks-routine-v1';
   var STORAGE_VERSION = 7;            /* v7: 📖 북클럽 책 읽기 — 방과 후 숙제 6개 */
-  var APP_VERSION = '5.9.2';          /* v5.9.2: 🕐 시계·도감 캐릭터를 넘버블럭스 공식 일러스트로 교체 + 📷 내 사진 기능 제거 (2026-12-01) */
-  var APP_BUILT = '2026-12-01';
+  var APP_VERSION = '5.10.0';         /* v5.10.0: 🩺 5분 기준선 진단(부모님용 모달) 추가 — 기존 루틴·도장·도감·Sight Words 그대로 (2026-12-05) */
+  var APP_BUILT = '2026-12-05';
   var CELEBRATE_UNDO_MS = 10000;      /* 전체 완료 후 10초 안에 취소하면 축하·도감 해금을 되돌려요 */
   var UNDO_TTL = 90 * 1000;           /* 방금 취소한 체크는 90초 동안 원격 상태보다 우선해요 */
   var AUTO_TAB_MIN = 15 * 60;         /* 오후 3시부터는 방과 후 탭을 먼저 보여줘요 */
@@ -21889,7 +22017,7 @@ function iconSVG(key) {
 
   function cloudPayload() {
     if (!state.dex) state.dex = { unlocked: {}, seen: {} };
-    return {
+    var out = {
       daily: state.daily,
       history: state.history,
       dex: state.dex,
@@ -21904,6 +22032,10 @@ function iconSVG(key) {
         /* cheerTts 는 기기마다 다른 설정이라 구름에 올리지 않아요 */
       }
     };
+    /* 진단 기록이 있을 때만 실어요 — 없던 방 데이터 모양은 그대로 (하위 호환) */
+    var base = baselineForCloud();
+    if (base) out.baseline = base;
+    return out;
   }
 
   /* 기록이 없는 '새 기기'의 상태인지 (이 기기 기록을 덮어쓰지 않게) */
@@ -22077,6 +22209,7 @@ function iconSVG(key) {
   function cloudApply(p, at) {
     if (!p || typeof p !== 'object') return false;
     var extra = false, k;
+    if (p.baseline) baselineMergeFromCloud(p.baseline);   /* 🩺 진단 기록은 합치기만 해요 */
     var s = p.settings;
     if (s && typeof s === 'object') {
       if (typeof s.startTime === 'string' && /^\d{1,2}:\d{2}$/.test(s.startTime)) state.settings.startTime = normTime(s.startTime, state.settings.startTime);
@@ -22119,6 +22252,8 @@ function iconSVG(key) {
   function onCloudState(snap) {
     var v = snap.val();
     var at = (v && typeof v.updatedAt === 'number') ? v.updatedAt : 0;
+    /* 빈 상태로 판정돼도 진단 기록은 잃지 않게 먼저 합쳐 둬요 */
+    if (v && v.payload && v.payload.baseline) baselineMergeFromCloud(v.payload.baseline);
     if (!v || !v.payload) {
       CLOUD.seeded = true;
       if (cloudHasData()) cloudPush(true);
@@ -23129,6 +23264,7 @@ function iconSVG(key) {
     applyTab(resolveTab(new Date()), { keepScroll: true });
     renderAll();
     bindEvents();
+    bindBaseline();
     updateWakeUI();
     updateKeepAliveUI();
     if ($('appVer')) {
@@ -23152,6 +23288,534 @@ function iconSVG(key) {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
+  }
+
+  /* ============================================================
+     🩺 5분 기준선 진단 — 부모님이 함께 보는 측정 화면
+     · 새 탭을 만들지 않고 Sight Words 카드 위 작은 버튼 → 모달로 열어요
+     · 결과는 기존 기록과 섞이지 않게 따로 저장해요
+       (localStorage 'seohan-baseline-v1' · 구름 state.baseline 은 있을 때만)
+     · 아이 화면에는 맞힘/틀림 표시를 하지 않아요 (마지막은 칭찬)
+  ============================================================ */
+  var BASELINE_KEY = 'seohan-baseline-v1';
+  var BASELINE_MAX = 20;
+  var BASELINE_CVC = ['rat', 'pin', 'hop', 'sun'];
+  var BASELINE_SENT = [
+    'The cat sat on a mat.',
+    'I see a big red dog.',
+    'We can run to the park.'
+  ];
+  var BASELINE_COMP = [
+    { ko: '고양이는 어디에 앉았어?' },
+    { ko: '빨간 개를 만나면 다음에 무슨 일이 일어날까?' }
+  ];
+  var BASE = {
+    open: false, step: 'start', idx: 0, viewing: false,
+    draft: null, miss: {}, peek: false, shown: null
+  };
+
+  /* 저장된 측정 1회를 안전한 모양으로 — 개수·정확도는 저장값을 믿지 않고 다시 계산해요 */
+  function baselineSanitizeRun(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    var at = Math.max(0, Math.round(Number(raw.at) || 0));
+    if (!at) return null;
+    var i, j, run = { at: at, cvc: [], sent: [], comp: [], sight: [] };
+    if (Array.isArray(raw.cvc)) {
+      for (i = 0; i < raw.cvc.length && i < 8; i++) {
+        var c = raw.cvc[i] || {};
+        var cw = String(c.w || '').toLowerCase().slice(0, 12);
+        if (!cw) continue;
+        run.cvc.push({ w: cw, r: (c.r === 'blend' || c.r === 'sound') ? c.r : 'none' });
+      }
+    }
+    var words = 0, missWords = 0;
+    if (Array.isArray(raw.sent)) {
+      for (i = 0; i < raw.sent.length && i < 8; i++) {
+        var s = raw.sent[i] || {};
+        var text = String(s.text || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+        if (!text) continue;
+        var toks = text.split(' ');
+        var mi = [], seen = {};
+        if (Array.isArray(s.miss)) {
+          for (j = 0; j < s.miss.length; j++) {
+            var k = Math.round(Number(s.miss[j]));
+            if (!(k >= 0 && k < toks.length) || seen[k]) continue;
+            seen[k] = 1;
+            mi.push(k);
+          }
+        }
+        mi.sort(function (a, b) { return a - b; });
+        run.sent.push({ text: text, miss: mi });
+        words += toks.length;
+        missWords += mi.length;
+      }
+    }
+    run.words = words;
+    run.missWords = missWords;
+    run.accuracy = words ? Math.round(((words - missWords) / words) * 100) : 0;
+    run.blended = 0;
+    for (i = 0; i < run.cvc.length; i++) if (run.cvc[i].r === 'blend') run.blended++;
+    run.cvcTotal = run.cvc.length;
+    if (Array.isArray(raw.comp)) {
+      for (i = 0; i < raw.comp.length && i < 6; i++) {
+        var q = raw.comp[i] || {};
+        run.comp.push({
+          q: String(q.q || '').slice(0, 90),
+          r: q.r === 'sentence' ? 'sentence' : (q.r === 'word' ? 'word' : 'none')
+        });
+      }
+    }
+    if (Array.isArray(raw.sight)) {
+      for (i = 0; i < raw.sight.length && i < 40; i++) {
+        var t = raw.sight[i] || {};
+        var tw = String(t.w || '').toLowerCase().slice(0, 24);
+        if (!tw) continue;
+        run.sight.push({ w: tw, r: t.r === 'known' ? 'known' : 'unsure' });
+      }
+    }
+    run.sightKnown = 0;
+    for (i = 0; i < run.sight.length; i++) if (run.sight[i].r === 'known') run.sightKnown++;
+    run.sightTotal = run.sight.length;
+    return run;
+  }
+
+  /* 이 기기에 저장된 진단 기록 (기존 루틴 저장 키와 완전히 따로) */
+  var BASE_STORE = (function () {
+    var out = { last: null, history: [] };
+    try {
+      var raw = JSON.parse(localStorage.getItem(BASELINE_KEY) || 'null');
+      if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw.history)) {
+          for (var i = 0; i < raw.history.length && out.history.length < BASELINE_MAX; i++) {
+            var r = baselineSanitizeRun(raw.history[i]);
+            if (r) out.history.push(r);
+          }
+        }
+        if (raw.last) out.last = baselineSanitizeRun(raw.last);
+      }
+    } catch (e) { /* 저장된 값이 없거나 깨졌으면 빈 상태로 시작 */ }
+    if (!out.last && out.history.length) out.last = out.history[out.history.length - 1];
+    return out;
+  })();
+
+  function baselineWrite() {
+    try {
+      localStorage.setItem(BASELINE_KEY, JSON.stringify({
+        v: 1, last: BASE_STORE.last, history: BASE_STORE.history.slice(-BASELINE_MAX)
+      }));
+    } catch (e) { /* 저장에 실패해도 진단은 그대로 진행 */ }
+  }
+
+  function baselineRecord(run) {
+    if (!run) return;
+    BASE_STORE.last = run;
+    BASE_STORE.history.push(run);
+    if (BASE_STORE.history.length > BASELINE_MAX) {
+      BASE_STORE.history = BASE_STORE.history.slice(-BASELINE_MAX);
+    }
+    baselineWrite();
+    cloudLocalChanged();   /* 구름 동기화가 켜져 있으면 state.baseline 으로 함께 올라가요 */
+  }
+
+  /* 구름에 실을 기록 — 없으면 아무것도 싣지 않아 기존 방 데이터 모양을 그대로 둬요 */
+  function baselineForCloud() {
+    if (!BASE_STORE.history.length && !BASE_STORE.last) return null;
+    var list = BASE_STORE.history.slice(-BASELINE_MAX);
+    if (!list.length) list = [BASE_STORE.last];
+    return clone(list);
+  }
+
+  /* 다른 기기에서 올라온 기록 합치기 (같은 시각 기록은 한 번만) */
+  function baselineMergeFromCloud(list) {
+    if (!Array.isArray(list) || !list.length) return false;
+    var have = {}, changed = false, i, r;
+    for (i = 0; i < BASE_STORE.history.length; i++) have[String(BASE_STORE.history[i].at)] = 1;
+    for (i = 0; i < list.length; i++) {
+      r = baselineSanitizeRun(list[i]);
+      if (!r || have[String(r.at)]) continue;
+      have[String(r.at)] = 1;
+      BASE_STORE.history.push(r);
+      changed = true;
+    }
+    if (!changed) return false;
+    BASE_STORE.history.sort(function (a, b) { return a.at - b.at; });
+    if (BASE_STORE.history.length > BASELINE_MAX) {
+      BASE_STORE.history = BASE_STORE.history.slice(-BASELINE_MAX);
+    }
+    BASE_STORE.last = BASE_STORE.history[BASE_STORE.history.length - 1];
+    baselineWrite();
+    if (BASE.open && (BASE.step === 'start' || BASE.step === 'done')) renderBaseline();
+    return true;
+  }
+
+  function baselineWhen(ts) {
+    var d = new Date(Number(ts) || 0);
+    if (!ts) return '';
+    return pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+
+  /* 3단계 단어판 — 코드에 들어 있는 12월 Sight Words 15개 그대로 */
+  function baselineSightWords() {
+    var out = [];
+    for (var i = 0; i < SIGHT_DEF.length; i++) {
+      var it = SIGHT_DEF[i] || {};
+      out.push({ w: String(it.w || ''), ko: String(it.ko || '') });
+    }
+    return out;
+  }
+
+  function baselineOpen() {
+    var modal = $('baselineModal');
+    if (!modal || BASE.open) return;
+    BASE.open = true;
+    BASE.step = 'start';
+    BASE.idx = 0;
+    BASE.draft = null;
+    BASE.miss = {};
+    BASE.peek = false;
+    BASE.viewing = false;
+    BASE.shown = null;
+    modal.hidden = false;
+    document.documentElement.classList.add('modal-open');
+    renderBaseline();
+  }
+
+  function baselineClose() {
+    var modal = $('baselineModal');
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.documentElement.classList.remove('modal-open');
+    BASE.open = false;
+    BASE.draft = null;
+  }
+
+  function baselineStart() {
+    BASE.draft = { at: 0, cvc: [], sent: [], comp: [], sight: [] };
+    BASE.step = 'cvc';
+    BASE.idx = 0;
+    BASE.miss = {};
+    BASE.peek = false;
+    BASE.viewing = false;
+    BASE.shown = null;
+    renderBaseline();
+  }
+
+  function baselineDots(total, at) {
+    var out = '<div class="bl-dots" aria-hidden="true">';
+    for (var i = 0; i < total; i++) {
+      out += '<i class="' + (i < at ? 'on' : (i === at ? 'now' : '')) + '"></i>';
+    }
+    return out + '</div>';
+  }
+
+  function baselineLetterHTML(word) {
+    var out = '';
+    for (var i = 0; i < word.length; i++) {
+      if (i) out += '<span class="bl-dash" aria-hidden="true">–</span>';
+      out += '<span class="bl-letter">' + word.charAt(i) + '</span>';
+    }
+    return out;
+  }
+
+  function baselineSentenceHTML(text) {
+    var toks = String(text).split(' ');
+    var out = '<div class="bl-sentence" id="baselineSentence">';
+    for (var i = 0; i < toks.length; i++) {
+      var on = !!BASE.miss[i];
+      out += '<button type="button" class="bl-word-chip' + (on ? ' is-miss' : '') + '"' +
+        ' data-base-act="miss" data-idx="' + i + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        toks[i] + '</button>';
+    }
+    return out + '</div>';
+  }
+
+  function baselineResultsHTML(run) {
+    var i, g = { blend: [], sound: [], none: [] };
+    for (i = 0; i < run.cvc.length; i++) {
+      var r = run.cvc[i].r;
+      (g[r] || g.none).push(run.cvc[i].w);
+    }
+    var cvcBits = [];
+    if (g.blend.length) cvcBits.push('합쳐 읽음 ' + g.blend.join(' · '));
+    if (g.sound.length) cvcBits.push('끊어 읽음 ' + g.sound.join(' · '));
+    if (g.none.length) cvcBits.push('모름 ' + g.none.join(' · '));
+
+    var cs = 0, cw = 0, cn = 0;
+    for (i = 0; i < run.comp.length; i++) {
+      if (run.comp[i].r === 'sentence') cs++;
+      else if (run.comp[i].r === 'word') cw++;
+      else cn++;
+    }
+    var level = cs >= run.comp.length && cs > 0 ? '문장으로 답함'
+      : (cs ? '단어·문장 섞임' : (cw ? '단어만 답함' : '아직 모름'));
+
+    var unsure = [];
+    for (i = 0; i < run.sight.length; i++) if (run.sight[i].r !== 'known') unsure.push(run.sight[i].w);
+
+    var html = '<div class="bl-results">' +
+      '<div class="bl-res-head"><h3>부모님 보기</h3><span>' + baselineWhen(run.at) + '</span></div>' +
+      '<div class="bl-res-row"><span>CVC 합쳐 읽기</span><b>' + run.blended + ' / ' + (run.cvcTotal || BASELINE_CVC.length) + '</b></div>' +
+      '<p class="bl-res-sub">' + (cvcBits.join(' · ') || '—') + '</p>' +
+      '<div class="bl-res-row"><span>문장 정확도</span><b>' + run.accuracy + '%</b></div>' +
+      '<p class="bl-res-sub">' + (run.words ? run.words + '단어 중 ' + run.missWords + '개 틀림' : '—') + '</p>' +
+      '<div class="bl-res-row"><span>이해 질문</span><b>' + level + '</b></div>' +
+      '<p class="bl-res-sub">문장 ' + cs + ' · 단어 ' + cw + ' · 모름 ' + cn + '</p>' +
+      '<div class="bl-res-row"><span>12월 사이트워드 뜻</span><b>' + run.sightKnown + ' / ' + (run.sightTotal || baselineSightWords().length) + '</b></div>';
+    if (unsure.length) {
+      html += '<p class="bl-miss">헷갈린 단어 · ' + unsure.join(', ') + '</p>';
+    } else {
+      html += '<p class="bl-res-sub">헷갈린 단어 없음</p>';
+    }
+    return html + '</div>';
+  }
+
+  function renderBaseline() {
+    var body = $('baselineBody'), foot = $('baselineFoot'), stepEl = $('baselineStep');
+    if (!body || !foot) return;
+    var html = '', f = '', step = BASE.step, total = 0, pos = 0, title = '';
+
+    if (step === 'start') {
+      title = '';
+      html += '<p class="bl-lead">서한이의 지금 읽기 수준을 5분에 재는 부모님용 진단이에요. 옆에서 함께 봐 주세요.</p>';
+      html += '<ul class="bl-list">' +
+        '<li><b>1단계</b><span>CVC 합성음 4단어 — rat · pin · hop · sun</span></li>' +
+        '<li><b>2단계</b><span>문장 3개 읽기 + 이해 질문 2개</span></li>' +
+        '<li><b>3단계</b><span>12월 사이트워드 15개 뜻 확인</span></li>' +
+        '</ul>';
+      html += '<p class="bl-note">맞힘·틀림 표시는 하지 않아요. 아이에게는 마지막에 칭찬만 보여 줍니다.</p>';
+      if (BASE_STORE.last) {
+        var last = BASE_STORE.last;
+        html += '<button type="button" class="bl-last" data-base-act="view-last">' +
+          '<span class="bl-last-k">지난 측정</span>' +
+          '<b>' + baselineWhen(last.at) + '</b>' +
+          '<span class="bl-last-sub">CVC ' + last.blended + '/' + (last.cvcTotal || BASELINE_CVC.length) +
+          ' · 문장 ' + last.accuracy + '% · 뜻 ' + last.sightKnown + '/' + (last.sightTotal || baselineSightWords().length) + '</span>' +
+          '<span class="bl-last-go">결과 보기 →</span></button>';
+      }
+      f = '<button class="ghost-btn" type="button" data-base-act="close">닫기</button>' +
+          '<button class="primary-btn" type="button" data-base-act="start">시작하기</button>';
+    } else if (step === 'cvc') {
+      total = BASELINE_CVC.length;
+      pos = BASE.idx;
+      title = '① CVC';
+      html += '<div class="bl-prog"><span>' + title + '</span><b>' + (pos + 1) + ' / ' + total + '</b></div>';
+      html += baselineDots(total, pos);
+      html += '<div class="bl-word" aria-label="' + BASELINE_CVC[pos] + '">' + baselineLetterHTML(BASELINE_CVC[pos]) + '</div>';
+      html += '<p class="bl-ask">글자를 소리 내어 읽어 볼까요?</p>';
+      html += '<p class="bl-sub">아이가 읽는 대로 듣고 아래에서 골라 주세요.</p>';
+      html += '<div class="bl-choices three">' +
+        '<button type="button" class="bl-choice good" data-base-act="cvc" data-val="blend">합쳐 읽음</button>' +
+        '<button type="button" class="bl-choice mid" data-base-act="cvc" data-val="sound">끊어 읽음</button>' +
+        '<button type="button" class="bl-choice plain" data-base-act="cvc" data-val="none">모름</button>' +
+        '</div>';
+      f = '<button class="ghost-btn" type="button" data-base-act="close">그만하기</button>';
+    } else if (step === 'sent') {
+      total = BASELINE_SENT.length;
+      pos = BASE.idx;
+      title = '② 문장';
+      html += '<div class="bl-prog"><span>' + title + '</span><b>' + (pos + 1) + ' / ' + total + '</b></div>';
+      html += baselineDots(total, pos);
+      html += baselineSentenceHTML(BASELINE_SENT[pos]);
+      html += '<p class="bl-sub">틀리게 읽은 단어를 눌러 표시해 주세요. 다시 누르면 지워져요.</p>';
+      html += '<div class="bl-tools">' +
+        '<button type="button" class="bl-pill" data-base-act="hear">🔊 문장 듣기</button>' +
+        '<button type="button" class="bl-pill" data-base-act="clear-miss">표시 지우기</button>' +
+        '</div>';
+      html += '<div class="bl-choices"><button type="button" class="bl-choice good wide" data-base-act="sent-next">' +
+        (pos + 1 < total ? '다 읽었어요' : '이해 질문으로') + '</button></div>';
+      f = '<button class="ghost-btn" type="button" data-base-act="close">그만하기</button>';
+    } else if (step === 'comp') {
+      total = BASELINE_COMP.length;
+      pos = BASE.idx;
+      title = '② 이해';
+      html += '<div class="bl-prog"><span>' + title + '</span><b>' + (pos + 1) + ' / ' + total + '</b></div>';
+      html += baselineDots(total, pos);
+      html += '<div class="bl-cover">🔒 읽은 문장은 잠깐 가렸어요</div>';
+      html += '<p class="bl-q">' + BASELINE_COMP[pos].ko + '</p>';
+      html += '<p class="bl-sub">그대로 물어보고, 아이가 말한 대로 골라 주세요.</p>';
+      html += '<div class="bl-choices three">' +
+        '<button type="button" class="bl-choice good" data-base-act="comp" data-val="sentence">문장으로 답함</button>' +
+        '<button type="button" class="bl-choice mid" data-base-act="comp" data-val="word">단어만 말함</button>' +
+        '<button type="button" class="bl-choice plain" data-base-act="comp" data-val="none">모름</button>' +
+        '</div>';
+      f = '<button class="ghost-btn" type="button" data-base-act="close">그만하기</button>';
+    } else if (step === 'sight') {
+      var words = baselineSightWords();
+      total = words.length;
+      pos = Math.min(BASE.idx, total - 1);
+      var cur = words[pos] || { w: '', ko: '' };
+      title = '③ 사이트워드';
+      html += '<div class="bl-prog"><span>' + title + '</span><b>' + (pos + 1) + ' / ' + total + '</b></div>';
+      html += baselineDots(total, pos);
+      html += '<div class="bl-big">' + cur.w + '</div>';
+      html += '<div class="bl-tools">' +
+        '<button type="button" class="bl-pill" data-base-act="hear-sight" aria-label="단어 듣기">🔊</button>' +
+        '<button type="button" class="bl-pill" data-base-act="peek">' + (BASE.peek ? '뜻 숨기기' : '뜻 보기') + '</button>' +
+        '</div>';
+      if (BASE.peek) html += '<p class="bl-peek">' + (cur.ko || '—') + '</p>';
+      html += '<p class="bl-ask">“이게 무슨 뜻이야?”</p>';
+      html += '<div class="bl-choices">' +
+        '<button type="button" class="bl-choice good" data-base-act="sight" data-val="known">알아요</button>' +
+        '<button type="button" class="bl-choice mid" data-base-act="sight" data-val="unsure">헷갈림</button>' +
+        '</div>';
+      f = '<button class="ghost-btn" type="button" data-base-act="close">그만하기</button>';
+    } else if (step === 'done') {
+      var run = BASE.shown || BASE_STORE.last;
+      title = '결과';
+      if (!run) {
+        html += '<p class="bl-lead">아직 측정한 기록이 없어요. 5분이면 지금 수준을 잴 수 있어요.</p>';
+        f = '<button class="ghost-btn" type="button" data-base-act="close">닫기</button>' +
+            '<button class="primary-btn" type="button" data-base-act="start">시작하기</button>';
+      } else {
+        html += '<div class="bl-praise"><span class="bl-stamp" aria-hidden="true">🌟</span>' +
+          '다 했어요! 정말 잘했어요!' +
+          '<span class="bl-praise-sub">서한이, 오늘도 멋졌어요</span></div>';
+        html += baselineResultsHTML(run);
+        html += '<p class="bl-note">이 값이 앞으로 한 단계씩 올릴 때 비교하는 기준선이 돼요. ' +
+          (BASE_STORE.history.length > 1 ? '기록 ' + BASE_STORE.history.length + '회 저장됨 · 같은 방 기기와 함께 보관해요.' : '이 기기에 저장했어요.') + '</p>';
+        f = '<button class="ghost-btn" type="button" data-base-act="close">닫기</button>' +
+            '<button class="primary-btn" type="button" data-base-act="start">다시 측정</button>';
+      }
+    }
+
+    body.innerHTML = html;
+    foot.innerHTML = f;
+    if (stepEl) stepEl.textContent = title;
+    body.scrollTop = 0;
+  }
+
+  function baselineFinish() {
+    var raw = clone(BASE.draft || {});
+    raw.at = Date.now();
+    var run = baselineSanitizeRun(raw);
+    if (!run) return;
+    baselineRecord(run);
+    BASE.shown = run;
+    BASE.viewing = false;
+    BASE.step = 'done';
+    renderBaseline();
+  }
+
+  function baselineAct(act, val, el) {
+    if (act === 'close') { baselineClose(); return; }
+    if (act === 'start') { baselineStart(); return; }
+    if (act === 'view-last') {
+      if (!BASE_STORE.last) return;
+      BASE.shown = BASE_STORE.last;
+      BASE.viewing = true;
+      BASE.step = 'done';
+      renderBaseline();
+      return;
+    }
+    if (act === 'miss' && el) {
+      var idx = Math.round(Number(el.getAttribute('data-idx')));
+      if (!(idx >= 0)) return;
+      if (BASE.miss[idx]) delete BASE.miss[idx]; else BASE.miss[idx] = 1;
+      el.classList.toggle('is-miss', !!BASE.miss[idx]);
+      el.setAttribute('aria-pressed', BASE.miss[idx] ? 'true' : 'false');
+      return;
+    }
+    if (act === 'clear-miss') { BASE.miss = {}; renderBaseline(); return; }
+    if (act === 'hear') { speakEn(BASELINE_SENT[BASE.idx], 0.85); return; }
+    if (act === 'hear-sight') {
+      var sw = baselineSightWords()[BASE.idx];
+      if (sw && sw.w) speakWord(sw.w, 0.85);
+      return;
+    }
+    if (act === 'peek') { BASE.peek = !BASE.peek; renderBaseline(); return; }
+
+    if (!BASE.draft) return;
+
+    if (act === 'cvc') {
+      var word = BASELINE_CVC[BASE.idx];
+      if (!word) return;
+      BASE.draft.cvc.push({ w: word, r: val });
+      if (BASE.idx + 1 < BASELINE_CVC.length) {
+        BASE.idx++;
+        renderBaseline();
+      } else {
+        BASE.step = 'sent';
+        BASE.idx = 0;
+        BASE.miss = {};
+        renderBaseline();
+      }
+      return;
+    }
+    if (act === 'sent-next') {
+      var text = BASELINE_SENT[BASE.idx];
+      if (!text) return;
+      var mi = [];
+      for (var k in BASE.miss) {
+        if (!Object.prototype.hasOwnProperty.call(BASE.miss, k) || !BASE.miss[k]) continue;
+        mi.push(Number(k));
+      }
+      mi.sort(function (a, b) { return a - b; });
+      BASE.draft.sent.push({ text: text, miss: mi });
+      if (BASE.idx + 1 < BASELINE_SENT.length) {
+        BASE.idx++;
+        BASE.miss = {};
+        renderBaseline();
+      } else {
+        BASE.step = 'comp';
+        BASE.idx = 0;
+        BASE.miss = {};
+        renderBaseline();
+      }
+      return;
+    }
+    if (act === 'comp') {
+      var q = BASELINE_COMP[BASE.idx];
+      if (!q) return;
+      BASE.draft.comp.push({ q: q.ko, r: val });
+      if (BASE.idx + 1 < BASELINE_COMP.length) {
+        BASE.idx++;
+        renderBaseline();
+      } else {
+        BASE.step = 'sight';
+        BASE.idx = 0;
+        BASE.peek = false;
+        renderBaseline();
+      }
+      return;
+    }
+    if (act === 'sight') {
+      var list = baselineSightWords();
+      var item = list[BASE.idx];
+      if (!item) return;
+      BASE.draft.sight.push({ w: item.w, r: val });
+      if (BASE.idx + 1 < list.length) {
+        BASE.idx++;
+        BASE.peek = false;
+        renderBaseline();
+      } else {
+        baselineFinish();
+      }
+      return;
+    }
+  }
+
+  function bindBaseline() {
+    var open = $('btnBaseline');
+    if (open) {
+      open.addEventListener('click', function (e) {
+        e.preventDefault();
+        baselineOpen();
+      });
+    }
+    var modal = $('baselineModal');
+    if (!modal) return;
+    modal.addEventListener('click', function (e) {
+      var closer = e.target.closest ? e.target.closest('[data-base-close]') : null;
+      if (closer) { baselineClose(); return; }
+      var act = e.target.closest ? e.target.closest('[data-base-act]') : null;
+      if (!act) return;
+      e.preventDefault();
+      baselineAct(act.getAttribute('data-base-act'), act.getAttribute('data-val'), act);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Escape' || !BASE.open) return;
+      baselineClose();
+    });
   }
 
   /* 테스트/점검용 (화면에는 영향 없음) */

@@ -26,19 +26,21 @@ const iData = HTML.indexOf('./speaking/speaking.data.js');
 const iJs = HTML.indexOf('./speaking/speaking.js');
 t.ok('순서 css → data → js', iCss > 0 && iCss < iData && iData < iJs);
 t.ok('</body> 바로 앞에 들어감(맨 끝)', HTML.lastIndexOf('</body>') - iJs < 300, 'gap=' + (HTML.lastIndexOf('</body>') - iJs));
-t.ok('앱 버전 v5.9.1', HTML.indexOf("APP_VERSION = '5.9.1'") >= 0);
+/* v5.10.0 — 버전 문자열은 고정하지 않고 '지금 파일의 버전'과 앱이 보고하는 버전을 비교해요 */
+const APP_VER = (HTML.match(/APP_VERSION = '([0-9]+\.[0-9]+\.[0-9]+)'/) || [])[1] || '';
+t.ok('앱 버전 표기가 있음', /^\d+\.\d+\.\d+$/.test(APP_VER), APP_VER);
 t.ok('모듈 버전 0.2.0', HTML.indexOf("VERSION = '0.2.0'") < 0, '모듈은 파일 분리');
 /* 🕐 시계 — 12색 숫자 배지 + 무지개 60분 눈금 + 캐릭터 */
 t.ok('시계 분 숫자 CSS', HTML.indexOf('.analog-svg .cl-min-num') > 0);
 t.ok('분침 길이 y2=14 (눈금 끝까지)', HTML.indexOf('class="cl-min" x1="50" y1="52" x2="50" y2="14"') > 0);
-t.ok('분 숫자 12개 생성 코드', HTML.indexOf("'cl-min-num'") > 0 && HTML.indexOf("i === 0 ? '60'") > 0);
+t.ok('분 숫자 12개 생성 코드', HTML.indexOf('class="cl-min-num"') > 0 && HTML.indexOf("i === 0 ? '60'") > 0);
 t.ok('헤더 미니 시계는 분 숫자 숨김', HTML.indexOf('#analogClock .cl-min-num{display:none}') > 0);
-/* v5.9.1 — 시계 판 넘버블럭스 캐릭터 + 📷 내 사진(IndexedDB) */
+/* v5.9.1 — 시계 판 캐릭터 · v5.9.2 — 도감 공식 일러스트(내 사진 기능은 제거됨) */
 t.ok('시계 판 캐릭터(CLOCK_CAST)', HTML.indexOf('var CLOCK_CAST = [') > 0);
 t.ok('미니 시계는 캐릭터 숨김', HTML.indexOf('#analogClock .cl-cast{display:none}') > 0);
 t.ok('캐릭터 그리는 nbDraw', HTML.indexOf('function nbDraw(n, cx, groundY, cell, cls, tilt)') > 0);
-t.ok('사진 저장소는 IndexedDB(seohan-photos)', HTML.indexOf("var PHOTO_DB = 'seohan-photos'") > 0);
-t.ok('사진은 Firebase/state에 안 들어감', HTML.indexOf('PHOTOS[') > 0 && HTML.indexOf('cloudPhoto') < 0);
+t.ok('v5.9.2 — 도감 공식 일러스트(dex-official)', HTML.indexOf('img.dex-official') > 0);
+t.ok('v5.9.2 — 📷 내 사진 기능은 제거됨(IndexedDB 없음)', HTML.indexOf('seohan-photos') < 0);
 
 /* ------------------------------------------------------------
    2. jsdom 에서 앱 띄우기
@@ -72,7 +74,7 @@ const norm = s => String(s).toLowerCase().replace(/[^a-z0-9' ]+/g, ' ').replace(
 /* ------------------------------------------------------------
    3. 기존 기능이 그대로인지
 ------------------------------------------------------------ */
-t.ok('앱이 그대로 뜸(v5.9.1)', !!APP && APP.version === '5.9.1', APP && APP.version);
+t.ok('앱이 그대로 뜸(파일과 같은 버전)', !!APP && APP.version === APP_VER, APP && APP.version);
 t.ok('기존 탭 3개 그대로', d.querySelectorAll('#weekdayTabbar .tab-btn').length === 3);
 t.ok('Sight Words 단어 목록 그대로(15단어)', APP.sight.list().length >= 15, String(APP.sight.list().length));
 t.ok('단어 놀이 판이 그대로 그려짐', d.querySelectorAll('#sightOptions .opt-btn').length === 4);
@@ -307,14 +309,17 @@ await sleep(200);
   const w48 = TB['2026-W48'], w49 = TB['2026-W49'];
   t.ok('2026-W49 주차가 있음', !!w49 && w49.from === '2026-11-30' && w49.to === '2026-12-06', w49 && (w49.from + '~' + w49.to));
   t.eq('12월 1주 책 3권', w49 ? w49.books.length : -1, 3);
-  t.ok('12월 1주에 Dora\'s Opposites', !!w49 && w49.books.some(b => b.title === "Dora's Opposites"));
+  /* 12-02 새 책 3권으로 교체됨(bookclub.data.js 주석) */
+  t.ok('12월 1주에 Is This My Nose?', !!w49 && w49.books.some(b => b.title === 'Is This My Nose?'), w49 && w49.books.map(b => b.title).join('/'));
   t.ok('W48에서 Floppy\'s Bath 빠짐', !!w48 && !w48.books.some(b => /Floppy/i.test(b.title)), w48 && w48.books.map(b => b.title).join('/'));
   t.ok('W48에도 Dora\'s Opposites', !!w48 && w48.books.some(b => b.title === "Dora's Opposites"));
-  const dora = (w49 ? w49.books : []).find(b => b.title === "Dora's Opposites") || {};
-  t.eq('Dora 반대말 질문 3개', (dora.questions || []).length, 3);
-  t.ok('Dora 질문에 big/small·hot/cold·happy/sad',
-    (dora.questions || []).every(q => q.en && q.ko && Array.isArray(q.choices) && q.choices.length === 2),
-    JSON.stringify((dora.questions || []).map(q => q.en)));
+  const nose = (w49 ? w49.books : []).find(b => b.title === 'Is This My Nose?') || {};
+  t.eq('Is This My Nose? 질문 7개', (nose.questions || []).length, 7);
+  t.ok('질문마다 영어·한국어 질문이 있음',
+    (nose.questions || []).every(q => q.en && q.ko),
+    JSON.stringify((nose.questions || []).map(q => q.en)));
+  const dora = (w48 ? w48.books : []).find(b => b.title === "Dora's Opposites") || {};
+  t.eq('W48 Dora 반대말 질문 3개', (dora.questions || []).length, 3);
 }
 
 /* ------------------------------------------------------------
@@ -338,6 +343,122 @@ await sleep(200);
     SP.close();
     await sleep(120);
   }
+}
+
+/* ------------------------------------------------------------
+   10. 🩺 5분 기준선 진단 (v5.10.0) — 새 탭 없이 모달로만
+------------------------------------------------------------ */
+{
+  const KEY_BASE = 'seohan-baseline-v1';
+  t.ok('진단 버튼이 Sight Words 카드에 있음', !!$('#btnBaseline') && $('#btnBaseline').closest('.card-sight-hero') !== null);
+  t.ok('진단 모달은 처음에 닫혀 있음', $('#baselineModal').hidden === true);
+  t.ok('진단 전에는 구름 payload 에 baseline 이 없음', !('baseline' in APP.cloud.payload()));
+  t.ok('진단 기록 키는 아직 없음', w.localStorage.getItem(KEY_BASE) === null);
+
+  APP.setTab('sight');
+  await sleep(120);
+  $('#btnBaseline').click();
+  await sleep(80);
+  t.ok('버튼 → 진단 모달이 열림', $('#baselineModal').hidden === false, String($('#baselineModal').hidden));
+  t.ok('모달 뒤 화면 스크롤 잠금', d.documentElement.classList.contains('modal-open'));
+  t.ok('시작 안내에 3단계·주의 문구', /CVC/.test($('#baselineBody').textContent) && /맞힘·틀림 표시는 하지 않아요/.test($('#baselineBody').textContent));
+
+  $('#baselineFoot [data-base-act="start"]').click();
+  await sleep(60);
+  const letters = () => [...$('#baselineBody').querySelectorAll('.bl-letter')].map(e => e.textContent).join('');
+  t.eq('1단계 첫 단어 = rat (r - a - t)', letters(), 'rat');
+  t.ok('1단계 진행 표시 1 / 4', $('#baselineBody .bl-prog b').textContent === '1 / 4');
+
+  const cvcPick = ['blend', 'sound', 'none', 'blend'];
+  for (let i = 0; i < cvcPick.length; i++) {
+    $(`#baselineBody [data-base-act="cvc"][data-val="${cvcPick[i]}"]`).click();
+    await sleep(30);
+  }
+  t.eq('1단계 4단어 뒤 문장 단계로', $('#baselineBody .bl-prog span').textContent.indexOf('문장') >= 0, true);
+
+  const sentText = () => [...$('#baselineBody').querySelectorAll('.bl-word-chip')].map(e => e.textContent).join(' ');
+  t.eq('2단계 첫 문장', sentText(), 'The cat sat on a mat.');
+  $('#baselineBody .bl-word-chip[data-idx="1"]').click();
+  await sleep(20);
+  t.ok('틀린 단어를 눌러 표시', $('#baselineBody .bl-word-chip.is-miss') !== null);
+  $('#baselineBody .bl-word-chip[data-idx="1"]').click();
+  await sleep(20);
+  t.ok('다시 누르면 표시가 지워짐', $('#baselineBody .bl-word-chip.is-miss') === null);
+  $('#baselineBody .bl-word-chip[data-idx="1"]').click();   /* 1개만 틀린 것으로 */
+  await sleep(20);
+  $('#baselineBody [data-base-act="sent-next"]').click();
+  await sleep(40);
+  t.eq('2단계 두 번째 문장', sentText(), 'I see a big red dog.');
+  $('#baselineBody [data-base-act="sent-next"]').click();
+  await sleep(40);
+  t.eq('2단계 세 번째 문장', sentText(), 'We can run to the park.');
+  $('#baselineBody [data-base-act="sent-next"]').click();
+  await sleep(40);
+
+  t.eq('이해 질문 1', $('#baselineBody .bl-q').textContent.indexOf('고양이는 어디에 앉았어?') >= 0, true);
+  t.ok('이해 질문 화면은 문장을 가림', $('#baselineBody .bl-word-chip') === null);
+  $('#baselineBody [data-base-act="comp"][data-val="sentence"]').click();
+  await sleep(40);
+  t.ok('이해 질문 2', $('#baselineBody .bl-q').textContent.indexOf('빨간 개') >= 0);
+  $('#baselineBody [data-base-act="comp"][data-val="word"]').click();
+  await sleep(40);
+
+  t.eq('3단계 첫 단어는 12월 첫 단어(seven)', $('#baselineBody .bl-big').textContent, 'seven');
+  t.ok('3단계 단어 수 1 / 15', $('#baselineBody .bl-prog b').textContent === '1 / 15', $('#baselineBody .bl-prog b').textContent);
+  t.ok('뜻 보기 → 뜻이 보임', (() => {
+    const b = $('#baselineBody [data-base-act="peek"]');
+    return b && b.textContent.indexOf('뜻 보기') >= 0;
+  })());
+  $('#baselineBody [data-base-act="peek"]').click();
+  await sleep(20);
+  t.eq('뜻 보기 결과', $('#baselineBody .bl-peek').textContent, '일곱');
+
+  const sightWords = [...d.querySelectorAll('#wordGrid .w-card')].length;
+  for (let i = 0; i < 15; i++) {
+    const pick = i < 9 ? 'known' : 'unsure';
+    const btn = $('#baselineBody [data-base-act="sight"][data-val="' + pick + '"]');
+    if (!btn) break;
+    btn.click();
+    await sleep(12);
+  }
+  t.eq('12월 단어판 15장 그대로', sightWords, 15);
+  t.ok('완료 화면 — 아이에게는 칭찬', /다 했어요! 정말 잘했어요!/.test($('#baselineBody').textContent));
+  t.ok('완료 화면 — 부모님 결과 4가지', (() => {
+    const txt = $('#baselineBody').textContent;
+    return txt.indexOf('CVC 합쳐 읽기') >= 0 && txt.indexOf('문장 정확도') >= 0 &&
+      txt.indexOf('이해 질문') >= 0 && txt.indexOf('12월 사이트워드 뜻') >= 0;
+  })());
+  t.ok('CVC 합쳐 읽기 2 / 4', $('#baselineBody .bl-res-row').textContent.indexOf('2 / 4') >= 0);
+  t.ok('문장 정확도 94% (18단어 중 1개)', $('#baselineBody').textContent.indexOf('94%') >= 0 &&
+    $('#baselineBody').textContent.indexOf('18단어 중 1개 틀림') >= 0);
+  t.ok('이해 답변 = 단어·문장 섞임', $('#baselineBody').textContent.indexOf('단어·문장 섞임') >= 0);
+  t.ok('사이트워드 뜻 9 / 15', $('#baselineBody').textContent.indexOf('9 / 15') >= 0);
+  t.ok('헷갈린 단어 6개가 나열됨', (() => {
+    const miss = $('#baselineBody .bl-miss');
+    return !!miss && miss.textContent.split(',').length === 6;
+  })(), $('#baselineBody .bl-miss') && $('#baselineBody .bl-miss').textContent);
+  t.ok('측정 일시 표시', /\d{2}-\d{2} \d{2}:\d{2}/.test($('#baselineBody .bl-res-head span').textContent), $('#baselineBody .bl-res-head span').textContent);
+
+  const saved = JSON.parse(w.localStorage.getItem(KEY_BASE) || 'null');
+  t.ok('진단 결과는 따로 저장(localStorage)', !!saved && !!saved.last && saved.history.length === 1);
+  t.eq('저장된 문장 정확도', saved && saved.last.accuracy, 94);
+  t.eq('저장 후에도 기존 루틴 저장 키 그대로', typeof JSON.parse(w.localStorage.getItem('seohan-numberblocks-routine-v1') || 'null'), 'object');
+  t.ok('구름 payload 에 baseline 이 실림(있을 때만)', Array.isArray(APP.cloud.payload().baseline) && APP.cloud.payload().baseline.length === 1);
+
+  $('#baselineFoot [data-base-act="close"]').click();
+  await sleep(40);
+  t.ok('닫기 → 모달 닫힘', $('#baselineModal').hidden === true);
+  t.ok('닫으면 스크롤 잠금 해제', !d.documentElement.classList.contains('modal-open'));
+
+  $('#btnBaseline').click();
+  await sleep(60);
+  t.ok('다시 열면 지난 측정이 보임', /지난 측정/.test($('#baselineBody').textContent));
+  t.ok('지난 결과 보기 버튼', !!$('#baselineBody [data-base-act="view-last"]'));
+  $('#baselineBody [data-base-act="view-last"]').click();
+  await sleep(40);
+  t.ok('지난 결과 화면', $('#baselineBody').textContent.indexOf('94%') >= 0);
+  $('#baselineFoot [data-base-act="close"]').click();
+  await sleep(40);
 }
 
 /* ------------------------------------------------------------
