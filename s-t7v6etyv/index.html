@@ -21221,7 +21221,8 @@ function iconSVG(key) {
     if ($('cvcPill')) $('cvcPill').textContent = cvcDoneCount() + ' / ' + cvcAllWords().length;
     if ($('cvcStat')) {
       var r = cvcRec(word);
-      $('cvcStat').textContent = r.status === 'ok' ? dx('✓ 읽었어요', '✓ Read it') : (r.status === 'practicing' ? dx('연습 중', 'Practicing') : dx('아직 안 읽었어요', 'Not yet'));
+      /* 버튼 글씨와 겹치지 않게 — '다시'가 필요한 단어만 한 줄로 알려 줘요 */
+      $('cvcStat').textContent = r.status === 'practicing' ? '🔁 ' + dx('다시 연습할 단어', 'practice again') : '';
     }
     renderCvcBoard();
   }
