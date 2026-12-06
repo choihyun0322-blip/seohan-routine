@@ -1,0 +1,252 @@
+{
+ "voice": "en-US-JennyNeural",
+ "rate": "-10%",
+ "files": {
+  "word:cat": "cvc_cat",
+  "word:sat": "cvc_sat",
+  "word:bat": "cvc_bat",
+  "word:rat": "cvc_rat",
+  "word:mat": "cvc_mat",
+  "word:can": "cvc_can",
+  "word:fan": "cvc_fan",
+  "word:man": "cvc_man",
+  "word:pan": "cvc_pan",
+  "word:van": "cvc_van",
+  "word:sit": "cvc_sit",
+  "word:hit": "cvc_hit",
+  "word:bit": "cvc_bit",
+  "word:fit": "cvc_fit",
+  "word:pit": "cvc_pit",
+  "word:pin": "cvc_pin",
+  "word:bin": "cvc_bin",
+  "word:win": "cvc_win",
+  "word:tin": "cvc_tin",
+  "word:fin": "cvc_fin",
+  "rime:at": "cvc_rime_at",
+  "rime:an": "cvc_rime_an",
+  "rime:it": "cvc_rime_it",
+  "rime:in": "cvc_rime_in",
+  "phone:a": "cvc_ph_a",
+  "phone:i": "cvc_ph_i",
+  "phone:c": "cvc_ph_c",
+  "phone:t": "cvc_ph_t",
+  "phone:s": "cvc_ph_s",
+  "phone:b": "cvc_ph_b",
+  "phone:r": "cvc_ph_r",
+  "phone:m": "cvc_ph_m",
+  "phone:f": "cvc_ph_f",
+  "phone:n": "cvc_ph_n",
+  "phone:p": "cvc_ph_p",
+  "phone:h": "cvc_ph_h",
+  "phone:v": "cvc_ph_v",
+  "phone:w": "cvc_ph_w"
+ },
+ "qc": {
+  "word:cat": {
+   "dur": 0.485,
+   "peak": 0.772,
+   "rms": 0.1047
+  },
+  "word:sat": {
+   "dur": 0.573,
+   "peak": 0.668,
+   "rms": 0.1046
+  },
+  "word:bat": {
+   "dur": 0.484,
+   "peak": 0.621,
+   "rms": 0.1042
+  },
+  "word:rat": {
+   "dur": 0.503,
+   "peak": 0.591,
+   "rms": 0.1051
+  },
+  "word:mat": {
+   "dur": 0.502,
+   "peak": 0.512,
+   "rms": 0.1045
+  },
+  "word:can": {
+   "dur": 0.457,
+   "peak": 0.582,
+   "rms": 0.104
+  },
+  "word:fan": {
+   "dur": 0.463,
+   "peak": 0.604,
+   "rms": 0.1049
+  },
+  "word:man": {
+   "dur": 0.469,
+   "peak": 0.486,
+   "rms": 0.1044
+  },
+  "word:pan": {
+   "dur": 0.483,
+   "peak": 0.594,
+   "rms": 0.1051
+  },
+  "word:van": {
+   "dur": 0.452,
+   "peak": 0.489,
+   "rms": 0.1045
+  },
+  "word:sit": {
+   "dur": 0.534,
+   "peak": 0.739,
+   "rms": 0.1041
+  },
+  "word:hit": {
+   "dur": 0.376,
+   "peak": 0.633,
+   "rms": 0.1058
+  },
+  "word:bit": {
+   "dur": 0.411,
+   "peak": 0.5,
+   "rms": 0.1036
+  },
+  "word:fit": {
+   "dur": 0.427,
+   "peak": 0.617,
+   "rms": 0.1049
+  },
+  "word:pit": {
+   "dur": 0.469,
+   "peak": 0.597,
+   "rms": 0.1049
+  },
+  "word:pin": {
+   "dur": 0.431,
+   "peak": 0.582,
+   "rms": 0.1051
+  },
+  "word:bin": {
+   "dur": 0.395,
+   "peak": 0.497,
+   "rms": 0.1048
+  },
+  "word:win": {
+   "dur": 0.437,
+   "peak": 0.49,
+   "rms": 0.1047
+  },
+  "word:tin": {
+   "dur": 0.422,
+   "peak": 0.596,
+   "rms": 0.1052
+  },
+  "word:fin": {
+   "dur": 0.396,
+   "peak": 0.531,
+   "rms": 0.1047
+  },
+  "rime:at": {
+   "dur": 0.425,
+   "peak": 0.619,
+   "rms": 0.1042
+  },
+  "rime:an": {
+   "dur": 0.319,
+   "peak": 0.33,
+   "rms": 0.1048
+  },
+  "rime:it": {
+   "dur": 0.29,
+   "peak": 0.45,
+   "rms": 0.104
+  },
+  "rime:in": {
+   "dur": 0.349,
+   "peak": 0.482,
+   "rms": 0.105
+  },
+  "phone:a": {
+   "dur": 0.15,
+   "peak": 0.491,
+   "rms": 0.1148
+  },
+  "phone:i": {
+   "dur": 0.13,
+   "peak": 0.449,
+   "rms": 0.1133
+  },
+  "phone:c": {
+   "dur": 0.07,
+   "peak": 0.808,
+   "rms": 0.0988
+  },
+  "phone:t": {
+   "dur": 0.11,
+   "peak": 0.893,
+   "rms": 0.109
+  },
+  "phone:s": {
+   "dur": 0.12,
+   "peak": 0.59,
+   "rms": 0.1134
+  },
+  "phone:b": {
+   "dur": 0.055,
+   "peak": 0.631,
+   "rms": 0.1141
+  },
+  "phone:r": {
+   "dur": 0.085,
+   "peak": 0.448,
+   "rms": 0.1113
+  },
+  "phone:m": {
+   "dur": 0.085,
+   "peak": 0.482,
+   "rms": 0.1141
+  },
+  "phone:f": {
+   "dur": 0.11,
+   "peak": 0.49,
+   "rms": 0.1142
+  },
+  "phone:n": {
+   "dur": 0.12,
+   "peak": 0.331,
+   "rms": 0.1137
+  },
+  "phone:p": {
+   "dur": 0.065,
+   "peak": 0.523,
+   "rms": 0.1142
+  },
+  "phone:h": {
+   "dur": 0.1,
+   "peak": 0.523,
+   "rms": 0.114
+  },
+  "phone:v": {
+   "dur": 0.09,
+   "peak": 0.356,
+   "rms": 0.1141
+  },
+  "phone:w": {
+   "dur": 0.08,
+   "peak": 0.417,
+   "rms": 0.1142
+  }
+ },
+ "source": {
+  "a": "cat:95ms+150ms",
+  "i": "sit:165ms+130ms",
+  "c": "cat:0ms+70ms",
+  "t": "cat:-110ms+110ms",
+  "s": "sat:0ms+120ms",
+  "b": "bat:0ms+55ms",
+  "r": "rat:0ms+85ms",
+  "m": "mat:0ms+85ms",
+  "f": "fan:0ms+110ms",
+  "n": "man:-120ms+120ms",
+  "p": "pan:0ms+65ms",
+  "h": "hit:0ms+100ms",
+  "v": "van:0ms+90ms",
+  "w": "win:0ms+80ms"
+ }
+}

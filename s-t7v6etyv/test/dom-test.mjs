@@ -323,26 +323,35 @@ await sleep(200);
 }
 
 /* ------------------------------------------------------------
-   8. ❄️ 12월 스피킹 숙제 타일 → 따라 말하기(winter)
+   8. ❄️ 12월 스피킹 — 숙제·Study 타일에서 학습 허브 [🗣️ 12월 스피킹] 버튼으로 (v6.0)
 ------------------------------------------------------------ */
 {
   const rows = [...d.querySelectorAll('#homeworkList .check-row')];
-  t.eq('방과 후 숙제 타일 7개', rows.length, 7);
-  const spRow = rows.find(r => /12월 ?스피킹|Speaking List/.test(r.textContent));
-  t.ok('❄️ 12월 스피킹 타일이 있음', !!spRow, rows.map(r => r.textContent.trim().slice(0, 12)).join('|'));
+  t.eq('방과 후 숙제 타일 6개 (스피킹 h7 제거)', rows.length, 6);
+  t.ok('숙제 목록에 12월 스피킹 타일이 없음',
+    !rows.some(r => /12월 ?스피킹|Speaking List/.test(r.textContent)),
+    rows.map(r => r.textContent.trim().slice(0, 10)).join('|'));
   const prows = [...d.querySelectorAll('#wsList .check-row')];
-  t.ok('주말 Study에도 12월 스피킹 타일', prows.some(r => /12월 ?스피킹|Speaking List/.test(r.textContent)), prows.length + '개');
-  if (spRow) {
-    spRow.click();
-    await sleep(200);
-    t.ok('타일을 누르면 따라 말하기 모달이 열림', SP.isOpen() && !$('#spModal').hidden);
-    t.eq('겨울 Q&A 세트가 선택됨', SP.set(), 'winter');
-    t.ok('겨울 질문이 실제로 보임', !$('#spQ').hidden && $('#spQ').textContent.indexOf('❓') >= 0, $('#spQ').textContent);
-    t.ok('대답은 기본으로 숨김', $('#spSent').textContent.indexOf('Yes, it is very cold.') < 0, $('#spSent').textContent);
-    t.ok('💡 답 보기 버튼 노출', !$('#spPeek').hidden);
-    SP.close();
-    await sleep(120);
-  }
+  t.eq('주말 Study 타일 4개 (ws5 제거)', prows.length, 4);
+  t.ok('Study 에도 12월 스피킹 타일이 없음',
+    !prows.some(r => /12월 ?스피킹|Speaking List/.test(r.textContent)),
+    prows.map(r => r.textContent.trim().slice(0, 10)).join('|'));
+
+  /* 숙제 6개를 실제로 눌러 100% → 축하·도감이 잠기지 않는지 (v5.10.0 에선 잠겨 있었음) */
+  rows.forEach(r => r.click());
+  await sleep(250);
+  t.ok('숙제 6개를 다 누르면 완료 축하(잠금 해제)', APP.getState().daily.celebrated.homework === true,
+    JSON.stringify(APP.getState().daily.celebrated));
+  t.ok('숙제 완료로 도감 해금', APP.dex.count() >= 1, 'dex=' + APP.dex.count());
+
+  /* 학습 허브의 [🗣️ 12월 스피킹] 버튼은 그대로 따라 말하기를 열어요 */
+  t.ok('학습 허브에 [🗣️ 12월 스피킹] 버튼', !!$('#hubSpeak'));
+  $('#hubSpeak').click();
+  await sleep(250);
+  t.ok('[🗣️ 12월 스피킹] → 따라 말하기 모달', SP.isOpen() && !$('#spModal').hidden);
+  t.eq('겨울 Q&A 세트가 선택됨', SP.set(), 'winter');
+  SP.close();
+  await sleep(120);
 }
 
 /* ------------------------------------------------------------
@@ -459,6 +468,217 @@ await sleep(200);
   t.ok('지난 결과 화면', $('#baselineBody').textContent.indexOf('94%') >= 0);
   $('#baselineFoot [data-base-act="close"]').click();
   await sleep(40);
+}
+
+/* ------------------------------------------------------------
+   11. 📚 v6.0 학습 허브 — 3칸(state.learn) · 뜻 카드 · CVC · 읽기·이해
+------------------------------------------------------------ */
+{
+  t.eq('앱 버전 6.0.0', APP.version, '6.0.0');
+  t.eq('저장 버전 8', APP.storageVersion, 8);
+
+  APP.setTab('sight');
+  await sleep(200);
+  t.eq('학습 허브 세그먼트 4개', d.querySelectorAll('#hubBar [data-hub]').length, 4);
+  t.eq('기본은 듣기 변별', APP.learn.hub(), 'listen');
+  t.ok('듣기에서는 월 선택·단어판이 보임', !$('#sightMonths').hidden && !!$('#wordGrid'));
+  t.ok('처음엔 뜻 확인 화면이 숨김', $('#hubMeaning').hidden === true);
+
+  /* 3칸 점 — 단어 15개 × 3칸 */
+  t.eq('단어판 3칸 점 45개(15×3)', d.querySelectorAll('#wordGrid .w-learn .wl-dot').length, 45);
+
+  /* 허브 전환 */
+  APP.learn.setHub('meaning');
+  await sleep(120);
+  t.eq('뜻 확인으로 전환', APP.learn.hub(), 'meaning');
+  t.ok('뜻 확인 화면이 보임', $('#hubMeaning').hidden === false);
+  t.ok('뜻 확인에서는 월 선택·단어판 숨김', d.defaultView.getComputedStyle($('#sightMonths')).display === 'none');
+
+  /* 12월 뜻 카드 14개 — seven 제외 */
+  const mw = APP.learn.meaning();
+  t.eq('뜻 카드 14개', mw.length, 14);
+  t.ok('seven 은 빠짐', mw.indexOf('seven') < 0, mw.join(','));
+  t.eq('순서 — 지시 수행 쉬운 단어부터', mw.slice(0, 5), ['pick', 'carry', 'draw', 'laugh', 'bring']);
+  t.ok('기능어 5개가 마지막 묶음', ['before', 'always', 'around', 'across', 'better'].every(w => mw.indexOf(w) >= 0));
+
+  /* 내용어는 그림, 기능어는 구 카드 */
+  APP.learn.meaningShow(APP.learn.meaningIndex('pick'));
+  await sleep(80);
+  t.ok('pick — 그림 카드', !!$('#mngFig img'), $('#mngFig').innerHTML.slice(0, 40));
+  t.ok('pick — 쉬운 영어 정의', /choose and take/.test($('#mngDef').textContent), $('#mngDef').textContent);
+  t.ok('pick — 한국어 장면 질문', $('#mngQ').textContent.length > 5, $('#mngQ').textContent);
+  t.eq('pick — 보기 3개', d.querySelectorAll('#mngCh [data-mng]').length, 3);
+  APP.learn.meaningShow(APP.learn.meaningIndex('before'));
+  await sleep(80);
+  t.ok('before — 구 카드(그림 없음)', !$('#mngFig img') && d.querySelectorAll('#mngFig .mng-phrase').length >= 2);
+
+  /* 뜻 확인 통과: 보기 맞게 + 한 마디 → ok */
+  APP.learn.meaningShow(APP.learn.meaningIndex('pick'));
+  await sleep(60);
+  const mc = APP.learn.meaningCur();
+  const wrongIdx = mc.ch.findIndex(x => x !== mc.ans);
+  APP.learn.meaningPick(wrongIdx);
+  await sleep(40);
+  t.eq('틀린 보기 → 뜻 practicing', APP.learn.get('pick', 'meaning'), 'practicing');
+  t.ok('틀리면 장면 말하기 칸은 숨김', $('#mngSay').hidden === true);
+  APP.learn.meaningShow(APP.learn.meaningIndex('pick'));
+  await sleep(60);
+  APP.learn.meaningPick(mc.ch.indexOf(mc.ans));
+  await sleep(40);
+  t.ok('맞히면 장면 말하기 칸', $('#mngSay').hidden === false);
+  APP.learn.meaningSaid();
+  await sleep(40);
+  t.eq('그림 맞게 + 한 마디 → 뜻 ok', APP.learn.get('pick', 'meaning'), 'ok');
+  t.ok('뜻 확인 3칸 판에 14줄', d.querySelectorAll('#mngBoard .lb-row').length === 14);
+
+  /* 듣기 변별 → listen 칸 */
+  APP.learn.setHub('listen');
+  await sleep(80);
+  APP.sight.setMode('listen');
+  APP.sight.next();
+  const ql = APP.sight.question();
+  APP.sight.answer(ql.key);
+  await sleep(60);
+  t.ok('듣기 정답 → listen 칸 기록', ['practicing', 'ok'].indexOf(APP.learn.get(ql.key, 'listen')) >= 0, APP.learn.get(ql.key, 'listen'));
+
+  /* 단어 상세 3칸 버튼 */
+  APP.sight.open('pick');
+  await sleep(80);
+  t.eq('단어 상세 3칸 버튼 3개', d.querySelectorAll('#wordDetail .wd-learn-btn').length, 3);
+  d.querySelector('#wordDetail [data-learn-jump="meaning"]').click();
+  await sleep(80);
+  t.eq('뜻 버튼 → 뜻 확인으로 이동', APP.learn.hub(), 'meaning');
+
+  /* 🔠 소리 — CVC 4패밀리 20단어 */
+  APP.learn.setHub('cvc');
+  await sleep(100);
+  const cv = APP.learn.cvc();
+  t.eq('CVC 4패밀리', cv.families.length, 4);
+  t.eq('CVC 20단어', cv.words.length, 20);
+  t.eq('-at 패밀리', cv.families[0].id, '-at');
+  t.ok('rat·pin·cat·sat·can 포함', ['rat', 'pin', 'cat', 'sat', 'can'].every(w => cv.words.indexOf(w) >= 0), cv.words.join(','));
+  t.eq('소리 화면 단어 칩 20개', d.querySelectorAll('#cvcBoard .cvc-chip').length, 20);
+  t.eq('단어 분절 c · a · t + 라임', [...d.querySelectorAll('#cvcSplit .cvc-graph')].map(e => e.querySelector('b').textContent).join(''), 'cat-at');
+  t.eq('CVC 단어 음원 경로', APP.learn.cvcFile('word', 'cat'), './audio/cvc_cat.mp3');
+  t.eq('음소 음원 경로', APP.learn.cvcFile('ph', 'a'), './audio/cvc_ph_a.mp3');
+  t.eq('라임 음원 경로', APP.learn.cvcFile('rime', 'at'), './audio/cvc_rime_at.mp3');
+
+  /* 음원 38개가 저장소에 실제로 있음 */
+  const audioDir = path.join(repoDir(), 'audio');
+  const man = JSON.parse(fs.readFileSync(path.join(audioDir, 'cvc-audio.json'), 'utf8'));
+  const stems = fs.readdirSync(audioDir).filter(f => /^cvc_.*\.mp3$/.test(f));
+  t.eq('CVC 음원 38파일', stems.length, 38);
+  t.eq('manifest 38항목', Object.keys(man.files || {}).length, 38);
+  const missingFiles = [];
+  const tinyFiles = [];
+  Object.keys(man.files || {}).forEach(k => {
+    const p2 = path.join(audioDir, man.files[k] + '.mp3');
+    if (!fs.existsSync(p2)) return missingFiles.push(man.files[k]);
+    if (fs.statSync(p2).size < 1000) tinyFiles.push(man.files[k]);
+  });
+  t.eq('manifest 의 모든 mp3 가 있음', missingFiles, []);
+  t.eq('비어 있거나 잘린 파일 없음', tinyFiles, []);
+  t.ok('음원 QC — 음소 14개가 30~300ms', Object.keys(man.qc || {}).filter(k => k.indexOf('phone:') === 0).every(k => man.qc[k].dur >= 0.03 && man.qc[k].dur <= 0.30));
+  t.ok('음원 QC — 단어 20개가 250~1400ms', Object.keys(man.qc || {}).filter(k => k.indexOf('word:') === 0).every(k => man.qc[k].dur >= 0.25 && man.qc[k].dur <= 1.4));
+
+  /* CVC 표시 */
+  APP.learn.cvcPick('-in', 3);
+  await sleep(60);
+  t.eq('패밀리 이동 → tin', APP.learn.cvc().word, 'tin');
+  APP.learn.cvcMark('tin', true);
+  await sleep(60);
+  t.eq('✓ 읽었어요 → ok', APP.learn.cvcStatus('tin'), 'ok');
+  APP.learn.cvcMark('tin', false);
+  await sleep(60);
+  t.eq('🔁 다시 → practicing', APP.learn.cvcStatus('tin'), 'practicing');
+  t.ok('firstTry 가 false 로 남음', APP.learn.state().cvc.tin.firstTry === false);
+  t.ok('CVC 진행 pill 표시', /\d+ \/ 20/.test($('#cvcPill').textContent), $('#cvcPill').textContent);
+
+  /* 📖 읽기·말하기 — 5문장 + 한국어 질문 + 그림 3장 + 5초 힌트 */
+  APP.learn.setHub('read');
+  await sleep(100);
+  const rd = APP.learn.read();
+  t.eq('읽기 문장 5개', rd.length, 5);
+  t.ok('진단에 쓴 문장을 그대로 쓰지 않음', rd.indexOf('The cat sat on a mat.') < 0 && rd.indexOf('We can run to the park.') < 0, rd.join('|'));
+  t.ok('5~6단어 문장', rd.every(s => s.replace(/[.]/g, '').split(/\s+/).length >= 5 && s.replace(/[.]/g, '').split(/\s+/).length <= 6), rd.join('|'));
+  t.eq('그림 보기 3개', d.querySelectorAll('#rdCh [data-rd]').length, 3);
+  t.ok('한국어 이해 질문', /[?]$/.test($('#rdQ').textContent) && /[가-힣]/.test($('#rdQ').textContent), $('#rdQ').textContent);
+
+  APP.learn.readShow(0);
+  await sleep(5360);
+  t.eq('5초 무응답 → 그림 하나 줄인 힌트', d.querySelectorAll('#rdCh [data-rd]').length, 2);
+  const rc = APP.learn.readCur();
+  APP.learn.readPick(rc.ans);
+  await sleep(60);
+  t.eq('그림만 고름 → picked', APP.learn.comp()[0].answer, 'picked');
+  t.ok('힌트를 썼다고 기록', APP.learn.comp()[0].hinted === true);
+  t.ok('한 마디 칸이 열림', $('#rdSay').hidden === false);
+  APP.learn.readSaid();
+  await sleep(60);
+  t.eq('그림 + 한 마디 → said', APP.learn.comp()[0].answer, 'said');
+  t.eq('통과 → 읽기 ok', APP.learn.get('cat', 'read'), 'ok');
+
+  /* state.learn 이 구름으로 → 화이트리스트·빈 상태·병합 */
+  const p = APP.cloud.payload();
+  t.ok('구름 payload 에 learn 이 실림', !!p.learn && Array.isArray(p.learn.comp), Object.keys(p.learn || {}).join(','));
+  const fakeEmpty = { daily: {}, history: {}, dex: { unlocked: {} }, sight: { words: {} }, learn: { v: 1, words: {}, cvc: {}, comp: [] } };
+  t.ok('빈 learn 은 빈 상태로 판정', APP.cloud.empty(fakeEmpty) === true);
+  const onlyLearn = { daily: {}, history: {}, dex: { unlocked: {} }, sight: { words: {} }, learn: { v: 1, words: { cat: { listen: 'ok', read: 'unchecked', meaning: 'unchecked', u: 1 } }, cvc: {}, comp: [] } };
+  t.ok('learn 기록만 있는 기기는 빈 상태가 아님', APP.cloud.empty(onlyLearn) === false);
+  const keepRead = APP.learn.get('cat', 'read');
+  const patched = APP.learn.merge({ words: { cat: { listen: 'practicing', read: 'unchecked', meaning: 'unchecked', u: 1 } } });
+  t.ok('구름의 옛 레코드는 이 기기 기록을 덮지 않음', APP.learn.get('cat', 'read') === keepRead);
+  t.ok('이 기기가 더 새로우면 재푸시(patched)', patched === true);
+  const patched2 = APP.cloud.apply({ learn: { v: 1, words: { cat: { listen: 'practicing', read: 'unchecked', meaning: 'unchecked', u: 1 } } } });
+  t.ok('cloudApply 도 learn 병합 후 patched=true (재푸시)', patched2 === true);
+  const newer = Date.now() + 5000;
+  APP.cloud.apply({ learn: { v: 1, words: { kind: { listen: 'unchecked', read: 'unchecked', meaning: 'ok', u: newer } }, cvc: {}, comp: [] } });
+  t.eq('구름이 더 새로우면 그 값으로', APP.learn.get('kind', 'meaning'), 'ok');
+}
+
+/* ------------------------------------------------------------
+   11-b. 이관 1회 — sight.words → listen · baseline → meaning (원본 보존)
+------------------------------------------------------------ */
+{
+  const seeded = new JSDOM(inlineForJsdom(HTML), {
+    runScripts: 'dangerously',
+    pretendToBeVisual: true,
+    url: 'https://seohan.test/seohan-routine/index.html',
+    virtualConsole: new (jsdomModule().VirtualConsole)().sendTo(console, { omitJSDOMErrors: true }),
+    beforeParse(window) {
+      installStubs(window);
+      window.localStorage.setItem('seohan-numberblocks-routine-v1', JSON.stringify({
+        v: 7,
+        sight: {
+          words: {
+            pick: { st: 'known', ok: 2, no: 0, streak: 3, last: 'ok' },
+            clean: { st: 'weak', ok: 1, no: 1, streak: 0, last: 'no' }
+          },
+          extra: [], mode: 'listen', qr: {}, month: '2026-12'
+        }
+      }));
+      window.localStorage.setItem('seohan-baseline-v1', JSON.stringify({
+        v: 1,
+        last: { at: 1796500000000, cvc: [], sent: [], comp: [], sight: [{ w: 'pick', r: 'known' }, { w: 'carry', r: 'unsure' }] },
+        history: []
+      }));
+    }
+  });
+  await new Promise(res => { if (seeded.window.document.readyState === 'complete') res(); else seeded.window.addEventListener('load', res); setTimeout(res, 8000); });
+  await sleep(500);
+  const A2 = seeded.window.__seohanTest;
+  const changed = A2.learn.migrate();
+  await sleep(60);
+  t.ok('이관이 바뀐 것을 보고함', changed === true);
+  t.eq('sight known → listen ok', A2.learn.get('pick', 'listen'), 'ok');
+  t.eq('sight 시도 있음 → listen practicing', A2.learn.get('clean', 'listen'), 'practicing');
+  t.eq('baseline known → meaning ok', A2.learn.get('pick', 'meaning'), 'ok');
+  t.eq('baseline unsure → meaning practicing', A2.learn.get('carry', 'meaning'), 'practicing');
+  t.eq('출처를 baseline 으로 남김', A2.learn.state().words.carry.src, 'baseline');
+  t.ok('migratedAt 이 기록됨', A2.learn.state().migratedAt > 0);
+  t.eq('다시 부르면 실행 안 함', A2.learn.migrate(), false);
+  t.ok('원본 sight 기록은 그대로(2주 보존)', A2.getState().sight.words.pick.st === 'known');
+  seeded.window.close();
 }
 
 /* ------------------------------------------------------------
