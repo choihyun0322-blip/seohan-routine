@@ -10276,13 +10276,22 @@ function parseSmsText(text, extra) {
         const amt = num(it.amount || it.amt || it.price || it.금액);
         const merch = String(it.merchant || it.memo || it.name || it.가맹점 || "").trim();
         if (amt > 0) {
-          out.push({
+          /* 한 덩어리 JSON 안에 적은 선택 필드도 같이 읽는다(없으면 예전 그대로 추정) */
+          const jcat = inboxCat(it.cat != null ? it.cat : it.category) || guessCategory(merch + " " + raw, "");
+          const jitem = {
             amount: amt, memo: merch || "결제",
             date: it.date ? parseDateCell(it.date) || todayISO() : todayISO(),
             cardId: it.card ? matchCardId(it.card) : "",
-            cat: guessCategory(merch + " " + raw, ""),
-            fixed: catFixedDefault(guessCategory(merch + " " + raw, ""))
-          });
+            cat: jcat,
+            fixed: catFixedDefault(jcat)
+          };
+          if (inboxFlag(it.trial != null ? it.trial : it.isTrial)) {
+            jitem.isTrial = true;
+            if (it.payback != null) jitem.payback = it.payback;
+          }
+          const jowner = inboxOwner(it.owner);
+          if (jowner) jitem.owner = jowner;
+          out.push(jitem);
         } else if (it.raw || it.text) {
           parseSmsText(it.raw || it.text, extra).forEach(x => out.push(x));
         }
@@ -10336,6 +10345,36 @@ function parseSmsText(text, extra) {
   return out.slice(0, 5);
 }
 
+/* ---------- 인박스 선택 필드 (없으면 지금까지와 똑같이 동작) ----------
+   cat/category  카테고리 이름("아이") · 이모지 붙은 이름("🎁 아이") · 라벨("아이 크리스마스선물")
+                 — 읽히면 guessCategory 대신 그 카테고리로, 못 읽으면 그대로 추정에 맡긴다
+   trial/isTrial 🎁 체험단 토글(true/"true"/"1"/"y"/"체험단" …) · payback 있으면 그 금액, 없으면 3.3% 기본
+   owner         me(나)/spouse(배우자) */
+const INBOX_CATS_BYLEN = CAT_NAMES.slice().sort((a, b) => b.length - a.length);
+function inboxCat(v) {
+  const raw = String(v == null ? "" : v).trim();
+  if (!raw) return "";
+  if (CAT_BY[raw]) return raw;
+  const key = s => String(s || "").replace(/[^0-9A-Za-z가-힣]/g, "");
+  const want = key(raw);
+  if (!want) return "";
+  const same = CAT_NAMES.find(n => key(n) === want);
+  if (same) return same;
+  /* 구분자만 다른 이름(외식/배달)·이모지 붙은 이름은 위에서 걸리고, 라벨은 이름이 들어 있는지로 */
+  return INBOX_CATS_BYLEN.find(n => want.indexOf(key(n)) >= 0) || "";
+}
+function inboxFlag(v) {
+  if (v === true || v === 1) return true;
+  const s = String(v == null ? "" : v).trim().toLowerCase();
+  return /^(true|1|y|yes|on|🎁|체험단)$/.test(s);
+}
+function inboxOwner(v) {
+  const s = String(v == null ? "" : v).trim().toLowerCase();
+  if (/^(spouse|wife|husband|배우자|아내|남편|와이프)$/.test(s)) return "spouse";
+  if (/^(me|self|나|본인|내꺼|내것)$/.test(s)) return "me";
+  return "";
+}
+
 function ingestInboxItem(v, key) {
   let items = [];
   if (v == null) return 0;
@@ -10343,23 +10382,39 @@ function ingestInboxItem(v, key) {
   else if (typeof v === "object") {
     const rawText = v.raw || v.text || v.body || v.message || "";
     const amt = num(v.amount || v.amt || v.금액);
+    /* 선택 필드 — 없으면 빈 값이라 아래 어디에도 영향이 없다 */
+    const pick = {
+      cat: inboxCat(v.cat != null ? v.cat : v.category),
+      trial: inboxFlag(v.trial != null ? v.trial : v.isTrial),
+      payback: v.payback != null ? v.payback : null,
+      owner: inboxOwner(v.owner)
+    };
     if (amt > 0) {
       const merch = String(v.merchant || v.memo || v.name || v.가맹점 || "").trim() || "결제";
-      const cat = guessCategory(merch, "");
+      const cat = pick.cat || guessCategory(merch, "");
       items = [{
         amount: amt, memo: merch, date: v.date ? parseDateCell(v.date) || todayISO() : todayISO(),
         cardId: v.card ? matchCardId(v.card) : "", cat: cat, fixed: catFixedDefault(cat)
       }];
     }
     if (!items.length && rawText) items = parseSmsText(rawText);
+    /* 문자(raw)만 보낸 경우에도 같은 선택 필드를 따른다 */
+    items.forEach(it => {
+      if (pick.cat) { it.cat = pick.cat; it.fixed = catFixedDefault(pick.cat); }
+      if (pick.trial) { it.isTrial = true; if (pick.payback != null) it.payback = pick.payback; }
+      if (pick.owner) it.owner = pick.owner;
+    });
   }
   let n = 0;
   items.forEach(it => {
-    const t = addTxn({
+    const txn = {
       date: it.date || todayISO(), amount: it.amount, memo: it.memo,
       cat: it.cat, fixed: it.fixed, cardId: it.cardId || PAY_CASH,
       installment: !!it.installment, src: "shortcut"
-    });
+    };
+    if (it.isTrial) { txn.isTrial = true; if (it.payback != null) txn.payback = it.payback; }
+    if (it.owner) txn.owner = it.owner;
+    const t = addTxn(txn);
     if (t) n++;
   });
   return n;
