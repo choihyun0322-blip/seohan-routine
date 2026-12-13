@@ -2163,6 +2163,234 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 .rd-row-n{flex:0 0 auto; font-size:.76rem; font-weight:900; color:#a01a5f}
 .rd-row-t{flex:1 1 auto; font-size:.78rem; font-weight:700; line-height:1.25}
 .rd-row-s{flex:0 0 auto; font-size:.74rem; font-weight:900; color:#12693c}
+
+/* ============================================================
+   🔴 v6.1 포켓몬 도감 스킨 — 평일 아침 탭(#panelMorning) 전용
+   이 블록의 모든 규칙은 .panel-morning 안쪽으로만 적용됩니다.
+   (방과 후 · Sight Words · 주말 · 넘버블럭스 도감 · 벽시계 · 북클럽은 그대로)
+   ============================================================ */
+.panel-morning{
+  --pk-red:#DC0A2D; --pk-red-lt:#EE1515; --pk-yellow:#FFDE00; --pk-gold:#FFC107;
+  --pk-navy:#22304A; --pk-line:#E3EEFA;
+}
+
+/* ---- 카드 공통 : 도감 페이지 프레임 ---- */
+.panel-morning .card{
+  border:2px solid var(--pk-line); border-radius:20px; background:#fff;
+  box-shadow:0 3px 0 rgba(34,48,74,.05), 0 12px 26px rgba(34,48,74,.07);
+}
+.panel-morning .card-head h2::before{
+  content:""; flex:0 0 auto; align-self:center; width:.6rem; height:.6rem; border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 26%, var(--pk-navy) 26% 42%, transparent 43%),
+    linear-gradient(180deg, var(--pk-red-lt) 0 45%, var(--pk-navy) 45% 55%, #fff 55%);
+  box-shadow:0 0 0 1.5px rgba(34,48,74,.14);
+}
+
+/* ---- 히어로 : 트레이너 미션 ---- */
+.panel-morning .card-hero{
+  border-color:#E4EFFB;
+  background:linear-gradient(180deg,#ffffff 0%, #F3FAFF 100%);
+}
+.panel-morning .pk-band{
+  display:flex; align-items:center; gap:.45rem; min-width:0; min-height:2.15rem;
+  margin:0 0 .42rem; padding:.28rem .52rem .28rem .5rem;
+  border-radius:13px; color:#fff;
+  background:linear-gradient(120deg,#EE1515 0%, #DC0A2D 52%, #B3081F 100%);
+  box-shadow:0 2px 0 rgba(150,5,24,.34), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.panel-morning .pk-band-ball{
+  flex:0 0 auto; width:1.1rem; height:1.1rem; border-radius:50%; background:#fff;
+  display:grid; place-items:center; box-shadow:0 1px 3px rgba(60,6,16,.3);
+}
+.panel-morning .pk-band-ball::after{
+  content:""; width:.78rem; height:.78rem; border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 26%, var(--pk-navy) 26% 42%, transparent 43%),
+    linear-gradient(180deg,#EE1515 0 45%, var(--pk-navy) 45% 55%, #fff 55%);
+}
+.panel-morning .pk-band-title{
+  flex:1 1 auto; min-width:0; font-size:.75rem; font-weight:900; letter-spacing:-.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-shadow:0 1px 0 rgba(0,0,0,.14);
+}
+.panel-morning .pk-band-mon{
+  flex:0 0 auto; position:relative; width:1.55rem; height:1.55rem; border-radius:50%;
+  background:#fff; display:grid; place-items:center;
+  box-shadow:inset 0 0 0 1.5px rgba(34,48,74,.10), 0 1px 4px rgba(60,6,16,.3);
+}
+.panel-morning .pk-band-mon img{width:94%; height:94%; object-fit:contain; display:block}
+.panel-morning .pk-band-mon.pk-noimg::after{content:"⚡"; font-size:.85rem; line-height:1}
+
+.panel-morning .card-hero .hero-chip{
+  display:inline-flex; align-items:center; gap:.3rem;
+  background:linear-gradient(180deg,#FFF06B,#FFD400); color:#4A3200;
+  box-shadow:0 2px 0 rgba(186,150,0,.32);
+}
+.panel-morning .card-hero .hero-chip::before{
+  content:""; width:.55rem; height:.55rem; border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 26%, var(--pk-navy) 26% 44%, transparent 45%),
+    linear-gradient(180deg,#EE1515 0 45%, var(--pk-navy) 45% 55%, #fff 55%);
+}
+.panel-morning .card-hero .depart-chip{
+  background:linear-gradient(180deg,#2C3B57,#1B2740); color:#FFE45C;
+  box-shadow:0 2px 0 rgba(12,20,34,.42);
+}
+.panel-morning .card-hero .hero-big .num{color:var(--pk-red)}
+
+/* 몬스터볼 진행 바 — 채워지는 끝에 몬스터볼이 따라와요 */
+.panel-morning .card-hero .progress-track{
+  height:.88rem; background:#E9F1FA; overflow:visible;
+  box-shadow:inset 0 2px 4px rgba(34,48,74,.10);
+}
+.panel-morning .card-hero .progress-fill{
+  position:relative; border-radius:999px; animation:none;
+  background:linear-gradient(90deg,#FFE066 0%, #FFB300 48%, #EE1515 100%);
+}
+.panel-morning .card-hero .progress-fill::after{
+  content:""; position:absolute; top:50%; right:-.14rem; width:1.18rem; height:1.18rem; margin-top:-.59rem;
+  border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 24%, var(--pk-navy) 24% 38%, transparent 39%),
+    linear-gradient(180deg,#EE1515 0 45%, var(--pk-navy) 45% 55%, #fff 55%);
+  box-shadow:0 0 0 2px #fff, 0 2px 6px rgba(34,48,74,.3);
+}
+.panel-morning .card-hero .progress-pct{color:var(--pk-red)}
+/* 아직 시작 전(0%)에는 몬스터볼을 보여주지 않아요 */
+.panel-morning .card-hero.is-before .progress-fill::after{display:none}
+
+.panel-morning .card-hero .now-box{
+  background:linear-gradient(155deg,#FFFDF4,#FFF2C6); border-color:#FFC107;
+}
+.panel-morning .card-hero .now-badge{
+  background:linear-gradient(180deg,#EE1515,#C10620); box-shadow:0 2px 0 #9A0518;
+}
+/* 완료·다음 차례 상태의 초록·보라 배지는 그대로 둬요 */
+.panel-morning .card-hero .now-box.is-done .now-badge{
+  background:#22c55e; box-shadow:0 2px 0 #16a34a;
+}
+.panel-morning .card-hero .now-box.is-next .now-badge{
+  background:#a78bfa; box-shadow:0 2px 0 #8b5cf6;
+}
+
+/* ---- 아침 준비 루틴 : 트레이너 미션 보드 ---- */
+.panel-morning .card-morning{
+  border-color:#DFEDFB;
+  background:linear-gradient(180deg,#FFFFFF 0%, #F9FDFF 100%);
+}
+.panel-morning .card-morning .count-pill{
+  display:inline-flex; align-items:center; gap:.3rem;
+  background:linear-gradient(180deg,#EE1515,#C8102E); color:#fff;
+  box-shadow:0 2px 0 rgba(150,5,24,.34);
+}
+.panel-morning .card-morning .count-pill::before{
+  content:""; width:.6rem; height:.6rem; border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 26%, var(--pk-navy) 26% 44%, transparent 45%),
+    linear-gradient(180deg,#fff 0 45%, var(--pk-navy) 45% 55%, #F7FAFF 55%);
+}
+.panel-morning .card-morning .mini-progress{
+  height:.48rem; background:#E9F1FA; box-shadow:inset 0 1px 3px rgba(34,48,74,.10);
+}
+.panel-morning .card-morning .mini-progress span{
+  background:linear-gradient(90deg,#FFD400,#FF9F1C,#EE1515);
+}
+.panel-morning .card-morning .check-row{
+  background:#F6FBFF; border:2px solid #E4EFFA;
+  box-shadow:0 2px 0 rgba(34,48,74,.04);
+}
+.panel-morning .card-morning .check-row .pic{
+  box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.9);
+}
+.panel-morning .card-morning .check-row.done{
+  background:linear-gradient(180deg,#FFFDF1,#FFF3C6); border-color:#FFD84D;
+  box-shadow:0 3px 0 rgba(206,160,0,.22), 0 0 0 3px rgba(255,222,0,.16);
+}
+.panel-morning .card-morning .check-row.done .label{color:#4A3200}
+.panel-morning .card-morning .check-row.now{
+  border-color:#EE1515;
+  box-shadow:0 0 0 3px rgba(238,21,21,.16), 0 0 18px rgba(255,193,7,.34);
+}
+.panel-morning .card-morning .check-row.now .now-tag{
+  background:linear-gradient(180deg,#EE1515,#C10620); box-shadow:0 2px 0 #9A0518;
+}
+.panel-morning .card-morning .check-row.now .label{color:#8A1A00}
+
+/* 몬스터볼 → 포켓몬 포획 (오른쪽 위 도장 자리) */
+.panel-morning .card-morning .check-row .mark{
+  top:.45rem; right:.45rem; width:2.35rem; height:2.35rem;
+  background:transparent; border:0; box-shadow:none; border-radius:50%;
+}
+.panel-morning .card-morning .check-row .mark .nb{display:none}
+.panel-morning .card-morning .check-row .mark .ok{width:1.05rem; height:1.05rem}
+.panel-morning .pk-mon{position:absolute; inset:0; display:grid; place-items:center}
+.panel-morning .pk-ball{
+  position:absolute; inset:0; border-radius:50%;
+  background:
+    radial-gradient(circle at 50% 50%, #fff 0 21%, #2B3245 21% 33%, rgba(0,0,0,0) 34%),
+    linear-gradient(180deg,#EE1515 0 46%, #2B3245 46% 55%, #F7FAFF 55%);
+  box-shadow:inset -3px -4px 8px rgba(0,0,0,.16), inset 2px 3px 6px rgba(255,255,255,.34), 0 2px 5px rgba(34,48,74,.2);
+  transition:opacity .26s ease, transform .4s cubic-bezier(.2,1.4,.4,1);
+}
+.panel-morning .pk-art{
+  position:absolute; left:50%; top:50%; width:118%; height:118%;
+  object-fit:contain; pointer-events:none;
+  transform:translate(-50%,-50%) scale(.35); opacity:0;
+  transition:opacity .28s ease, transform .44s cubic-bezier(.2,1.5,.4,1);
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.95)) drop-shadow(0 2px 3px rgba(34,48,74,.24));
+}
+.panel-morning .check-row.done .pk-ball{opacity:0; transform:scale(.5) rotate(-30deg)}
+.panel-morning .check-row.done .pk-art{opacity:1; transform:translate(-50%,-50%) scale(1)}
+.panel-morning .check-row.just-done .pk-mon{animation:pkPop .58s cubic-bezier(.2,1.6,.4,1)}
+.panel-morning .check-row.just-done .pk-mon::after{
+  content:"✨"; position:absolute; right:-.5rem; top:-.55rem; font-size:.85rem;
+  animation:pkSpark .55s ease-out forwards;
+}
+.panel-morning .pk-mon.pk-fallback .pk-art{display:none}
+.panel-morning .check-row.done .pk-mon.pk-fallback::before{
+  content:attr(data-fallback); font-size:1.55rem; line-height:1;
+}
+@keyframes pkPop{0%{transform:scale(.62)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+@keyframes pkSpark{0%{opacity:0; transform:scale(.4) translateY(4px)}40%{opacity:1}100%{opacity:0; transform:scale(1.15) translateY(-7px)}}
+
+/* ---- 날씨 · 날짜 · 준비물 · 한마디도 도감 카드 톤으로 ---- */
+.panel-morning .card-date{background:linear-gradient(180deg,#FFFFFF,#F7FBFF)}
+.panel-morning .card-date .date-cell{background:#EFF7FF}
+.panel-morning .card-date .date-cell.today{
+  background:linear-gradient(180deg,#FFF6D6,#FFE79B); border-color:#FFD84D; box-shadow:0 4px 0 #EBC64A;
+}
+.panel-morning .card-weather{background:linear-gradient(180deg,#FFFFFF,#F5FBFF)}
+.panel-morning .card-weather .weather-clothes{background:#EAF4FF; color:#1B4E7A}
+.panel-morning .card-supplies{background:linear-gradient(180deg,#FFFFFF,#FFFCF0)}
+.panel-morning .card-supplies .supplies-today{
+  background:linear-gradient(180deg,#FFF4D2,#FFE9A8); color:#7A4A00;
+}
+.panel-morning .card-supplies .supply-chip{background:#FFFDF6; border-color:#F3E7C4}
+.panel-morning .card-affirm{background:linear-gradient(160deg,#FFFFFF,#FFF9E6); border-color:#F5E6B8}
+.panel-morning .card-affirm .affirm-text{color:#7A4A00}
+.panel-morning .card-affirm .affirm-text::before,
+.panel-morning .card-affirm .affirm-text::after{color:#E0B400}
+
+/* 아침 미션 올 클리어 — 띠가 금빛으로 */
+.panel-morning.pk-clear .pk-band{
+  background:linear-gradient(120deg,#FFD400 0%, #FFB000 55%, #FF8A00 100%); color:#3A2A00;
+  box-shadow:0 2px 0 rgba(190,120,0,.32), inset 0 1px 0 rgba(255,255,255,.5);
+  animation:pkClearPulse 2.6s ease-in-out infinite;
+}
+.panel-morning.pk-clear .pk-band-title{text-shadow:none}
+.panel-morning.pk-clear .pk-band-mon{box-shadow:0 0 0 2px #fff, 0 0 16px rgba(255,214,0,.95)}
+.panel-morning.pk-clear .card-morning{border-color:#FFD84D}
+@keyframes pkClearPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.07)}}
+
+@media (orientation:portrait){
+  .panel-morning .pk-band-title{font-size:.82rem}
+  .panel-morning .pk-band-mon{width:1.7rem; height:1.7rem}
+}
+/* 가로 태블릿은 히어로가 아주 낮아서 띠를 숨기고 테마 색만 남겨요 */
+@media (min-width:900px) and (orientation:landscape){
+  .panel-morning .pk-band{display:none}
+  .panel-morning .card-head h2::before{width:.52rem; height:.52rem}
+}
 </style>
 </head>
 <body>
@@ -2284,6 +2512,13 @@ main{flex:1 1 auto; min-height:0; overflow-y:auto; overflow-x:hidden; -webkit-ov
 
           <!-- 출발 카운트다운 + 지금 할 일 -->
           <section class="card card-hero" aria-labelledby="heroTitle">
+            <div class="pk-band">
+              <span class="pk-band-ball" aria-hidden="true"></span>
+              <span class="pk-band-title" data-i18n="pkMission">트레이너 서한의 아침 미션</span>
+              <span class="pk-band-mon" aria-hidden="true">
+                <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/25.png" alt="" width="48" height="48" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('pk-noimg'); this.remove();">
+              </span>
+            </div>
             <div class="hero-top">
               <h2 class="hero-chip" id="heroTitle">아침 준비</h2>
               <span class="depart-chip" id="departChip">출발 08:15</span>
@@ -14842,8 +15077,8 @@ function iconSVG(key) {
   ============================================================ */
   var STORAGE_KEY = 'seohan-numberblocks-routine-v1';
   var STORAGE_VERSION = 8;            /* v8: 📚 학습 허브 — state.learn(listen·read·meaning) + 숙제 스피킹 타일 정리 */
-  var APP_VERSION = '6.0.0';          /* v6.0: 📚 학습 허브(소리·뜻 확인·읽기·말하기) + 3칸 분리(state.learn) + 숙제 h7·Study ws5 잠금 해제 — 기존 루틴·도장·도감·듣기 변별·북클럽 그대로 (2026-12-06) */
-  var APP_BUILT = '2026-12-06';
+  var APP_VERSION = '6.1.0';          /* v6.1: 🔴 평일 아침 루틴 포켓몬 도감 스킨 — 몬스터볼 → 포켓몬 포획, 몬스터볼 진행 바. 다른 탭·도장·도감·데이터 로직은 v6.0 그대로 (2026-12-13) */
+  var APP_BUILT = '2026-12-13';
   var CELEBRATE_UNDO_MS = 10000;      /* 전체 완료 후 10초 안에 취소하면 축하·도감 해금을 되돌려요 */
   var UNDO_TTL = 90 * 1000;           /* 방금 취소한 체크는 90초 동안 원격 상태보다 우선해요 */
   var AUTO_TAB_MIN = 15 * 60;         /* 오후 3시부터는 방과 후 탭을 먼저 보여줘요 */
@@ -14946,6 +15181,7 @@ function iconSVG(key) {
       celebrateMealSub: '도감에 새 친구가 왔어요! 넘버블럭스 {n} 🧩',
       celebrateMealFull: '도감을 다 모았어요! 오늘도 최고예요!',
       heroMorningChip: '아침 준비',
+      pkMission: '트레이너 서한의 아침 미션',
       heroBeforeChip: '아침 준비 시작 전',
       departChip: '출발 {t}',
       heroBeforeFar: '아침에 다시 만나요!',
@@ -15295,6 +15531,7 @@ function iconSVG(key) {
       celebrateMealSub: 'A new friend joined the dex! Numberblock {n} 🧩',
       celebrateMealFull: 'You collected every Numberblock! Amazing!',
       heroMorningChip: 'Morning Prep',
+      pkMission: "Trainer Seohan's Morning Mission",
       heroBeforeChip: 'Before morning prep',
       departChip: 'Leave {t}',
       heroBeforeFar: 'See you in the morning!',
@@ -17852,6 +18089,57 @@ function iconSVG(key) {
     $('affirmText').textContent = AFFIRM[idx][isKo() ? 'ko' : 'en'];
   }
 
+  /* ============================================================
+     🔴 포켓몬 도감 스킨 (v6.1) — 평일 아침 루틴 타일 전용
+     체크 전에는 몬스터볼, 체크하면 포켓몬이 등장해요.
+     이미지는 PokeAPI 공식 아트워크 CDN에서 불러오고, 실패하면 이모지로 대신해요.
+  ============================================================ */
+  var PK_ART_BASE = 'https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/';
+  /* 아침 기본 항목별 친구 — 이불 정리:이브이 · 물:꼬부기 · 세수:고라파덕 · 밥:잠만보 · 옷:파이리 · 가방:피카츄 · 물통:토게피 */
+  var PK_MORNING_DEX = {
+    m1: [133, '🦊'], m2: [7, '💧'], m3: [54, '💦'], m4: [143, '😴'],
+    m5: [4, '🔥'], m6: [25, '⚡'], m7: [175, '🥚']
+  };
+  /* 설정에서 순서·개수를 바꾸거나 항목을 늘렸을 때 쓰는 예비 친구들 */
+  var PK_POOL = [[1, '🌱'], [4, '🔥'], [7, '💧'], [25, '⚡'], [39, '🎈'], [52, '🐱'],
+    [54, '💦'], [133, '🦊'], [143, '😴'], [175, '🥚'], [131, '🐢'], [59, '🐶']];
+
+  function pkDexEntry(it, idx) {
+    if (it && PK_MORNING_DEX[it.id]) return PK_MORNING_DEX[it.id];
+    return PK_POOL[idx % PK_POOL.length];
+  }
+
+  function pkDecorateMark(mark, it, idx) {
+    var entry = pkDexEntry(it, idx);
+    var mon = document.createElement('span');
+    mon.className = 'pk-mon';
+    mon.setAttribute('aria-hidden', 'true');
+    mon.setAttribute('data-fallback', entry[1]);
+
+    var ball = document.createElement('span');
+    ball.className = 'pk-ball';
+
+    var art = document.createElement('img');
+    art.className = 'pk-art';
+    art.alt = '';
+    art.width = 72;
+    art.height = 72;
+    art.loading = 'lazy';
+    art.decoding = 'async';
+    art.onerror = function () { mon.classList.add('pk-fallback'); if (art.parentNode) art.parentNode.removeChild(art); };
+    art.src = PK_ART_BASE + entry[0] + '.png';
+
+    mon.appendChild(ball);
+    mon.appendChild(art);
+    mark.appendChild(mon);
+  }
+
+  /* 아침 미션을 다 끝내면 히어로 띠가 금빛으로 바뀌어요 */
+  function pkSyncClear(all) {
+    var panel = $('panelMorning');
+    if (panel) panel.classList.toggle('pk-clear', !!all);
+  }
+
   function buildList(kind, container) {
     var items = itemsOf(kind);
     var bag = state.daily[kind] || {};
@@ -17892,6 +18180,8 @@ function iconSVG(key) {
       var tag = document.createElement('span');
       tag.className = 'now-tag';
       tag.textContent = L('nowTag');
+
+      if (kind === 'morning') pkDecorateMark(mark, it, i);
 
       btn.appendChild(pic);
       btn.appendChild(label);
@@ -17951,6 +18241,7 @@ function iconSVG(key) {
     noteEl.classList.toggle('all', all);
     noteEl.textContent = all ? kindText(kind, 'all')
       : (done ? kindText(kind, 'part').replace('{n}', String(total - done)) : kindText(kind, 'idle'));
+    if (kind === 'morning') pkSyncClear(all);
   }
 
   /* 준비물 문자열 → 항목 배열 */
